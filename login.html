@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to DZ Talent Bridge to access internship and recruitment opportunities.">
+
+    <title>Login | DZ Talent Bridge</title>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">
+            <img src="assets/images/logo.png" alt="DZ Talent Bridge logo">
+        </a>
+
+        <h1>DZ Talent Bridge</h1>
+
+        <p>Connecting Algerian talent with startup opportunities.</p>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html" aria-current="page">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Welcome Back</h2>
+
+        <p>Log in to your account to continue to DZ Talent Bridge.</p>
+
+        <section aria-labelledby="login-heading">
+            <h3 id="login-heading">Login to Your Account</h3>
+
+            <form action="#" method="post">
+
+                <fieldset>
+                    <legend>Select Your Account Type</legend>
+
+                    <div>
+                        <input
+                            type="radio"
+                            id="student"
+                            name="account-type"
+                            value="student"
+                            required
+                        >
+                        <label for="student">Student</label>
+                    </div>
+
+                    <div>
+                        <input
+                            type="radio"
+                            id="company"
+                            name="account-type"
+                            value="company"
+                        >
+                        <label for="company">Company</label>
+                    </div>
+
+                    <div>
+                        <input
+                            type="radio"
+                            id="administrator"
+                            name="account-type"
+                            value="administrator"
+                        >
+                        <label for="administrator">Administrator</label>
+                    </div>
+                </fieldset>
+
+                <div>
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <p>
+                    <a href="#" aria-label="Forgot your password?">
+                        Forgot password?
+                    </a>
+                </p>
+
+                <button type="submit">Log In</button>
+
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="register.html">Create an account</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DZ Talent Bridge. All rights reserved.</p>
+
+        <nav aria-label="Footer navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html" aria-current="page">Login</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Help</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+</body>
+</html>
+
