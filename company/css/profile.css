@@ -1,0 +1,97 @@
+/* =====================================================
+   profile.css  -  ONLY FOR profile.html
+   ===================================================== */
+
+/* big header card with the company logo */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 36px 44px;
+}
+
+.profile-info h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.profile-info .tagline {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.profile-info .address {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 8px 0 14px 0;
+}
+
+.profile-header .btn {
+  margin-left: auto;
+}
+
+/* two columns under the header */
+.profile-grid {
+  display: flex;
+  gap: 35px;
+  margin-top: 30px;
+  align-items: flex-start;
+}
+
+.col-wide   { flex: 65; }
+.col-narrow { flex: 35; }
+
+/* labels and values inside the info boxes */
+.info-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.info-value {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.info-big {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--coral);
+}
+
+.info-text {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+/* the 2 people on the right */
+.lead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 18px;
+}
+
+.lead-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.lead-role {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.lead-email {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.col-narrow .btn-block {
+  margin-top: 30px;
+}

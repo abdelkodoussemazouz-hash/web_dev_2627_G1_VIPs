@@ -1,0 +1,50 @@
+/* =====================================================
+   applicants.css  -  ONLY FOR applicants.html
+   ===================================================== */
+
+.applicants-card {
+  padding: 40px;
+}
+
+.applicants-card h2 {
+  font-size: 22px;
+}
+
+/* search box above the table */
+.filter-box {
+  width: 100%;
+  height: 46px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+  background: var(--glass-row);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.filter-box::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.filter-box:focus {
+  outline: none;
+  border-color: var(--coral);
+}
+
+.degree {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.faculty {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.stage {
+  font-size: 14px;
+  font-weight: 700;
+}

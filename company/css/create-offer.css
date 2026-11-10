@@ -1,0 +1,105 @@
+/* =====================================================
+   create-offer.css  -  ONLY FOR create-offer.html
+   ===================================================== */
+
+.form-card {
+  padding: 40px;
+}
+
+.form-card h2 {
+  font-size: 22px;
+}
+
+/* the 4 steps at the top */
+.stepper {
+  display: flex;
+  padding: 4px;
+  margin-bottom: 36px;
+  background: var(--glass-row);
+  border: 1px solid var(--glass-border);
+  border-radius: 23px;
+}
+
+.step {
+  flex: 1;
+  height: 38px;
+  line-height: 38px;
+  text-align: center;
+  border-radius: 19px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.step.active {              /* the step you are on */
+  background: linear-gradient(90deg, #F5B69E, #F7C8B6);
+  color: var(--navy);
+  font-weight: 800;
+}
+
+/* form layout */
+.form-row {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 28px;
+}
+
+.form-group {
+  flex: 1;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--soft);
+}
+
+/* inputs, dropdowns and the big text box */
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 15px 20px;
+  background: var(--glass-row);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+textarea {
+  height: 150px;
+  line-height: 1.7;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--soft);
+  resize: vertical;
+}
+
+select option {             /* so the dropdown list is readable */
+  background: #1B243B;
+  color: var(--white);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--coral);
+}
+
+.stipend {
+  color: var(--green-light) !important;
+  font-weight: 800 !important;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 20px;
+  margin-top: 36px;
+}
