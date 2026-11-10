@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In — FinDZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sign-in.css">
+</head>
+<body>
+  <main class="hero hero--auth">
+
+    <header class="topbar">
+      <a href="home.html" class="nav__logo" aria-label="FinDZ home"><img src="assets/logo.svg" alt="FinDZ"></a>
+      <a href="home.html" class="btn btn--ghost btn--sm">← Back to Home</a>
+    </header>
+
+    <div class="auth">
+      <section class="auth__intro">
+        <div class="tagrow">
+          <span class="badge"><i class="chip__dot chip__dot--green"></i>MESRS Accredited</span>
+          <span class="tagrow__text">69 Wilayas - National Portal</span>
+        </div>
+        <h1>Step into<br><span>Your Future</span><i class="dot"></i></h1>
+        <p class="hero__lead">
+          Access your verified student dossier, track PFE applications,<br>
+          and sign tripartite MESRS conventions across all 58 Wilayas.
+        </p>
+        <div class="stat">
+          <i class="stat__ring"></i>
+          <div>
+            <strong>+450 Verified internship opportunities in 2026</strong>
+            <span>115 companies and institutes Connected Across Algeria</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--signin" aria-labelledby="signin-title">
+        <h2 id="signin-title" class="card__title">Sign In to FinDZ<b>.</b></h2>
+        <p class="card__sub">Select your profile and access your national portal</p>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-active" role="tab" data-label="Student / Institutional email">Student</button>
+          <button type="button" class="tab" role="tab" data-label="Business email">Enterprise</button>
+          <button type="button" class="tab" role="tab" data-label="University email">University</button>
+        </div>
+
+        <form action="#" onsubmit="return false">
+          <label class="field">
+            <span class="field__label" id="email-label">Student / Institutional email</span>
+            <span class="input"><input type="email" placeholder="name@univ.edu.dz" autocomplete="email"></span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Password</span>
+            <span class="input"><input type="password" id="pw" placeholder="••••••••" autocomplete="current-password">
+              <button type="button" class="input__tag input__tag--btn" id="pw-toggle">Show</button></span>
+          </label>
+
+          <div class="row">
+            <label class="check"><input type="checkbox" checked><i></i>Remember this device</label>
+            <a href="#" class="link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">Sign In to FinDZ →</button>
+
+          <div class="or"><span>Or with</span></div>
+
+          <a href="#" class="btn btn--outline btn--block btn--progres"><i class="pdot">P</i>Instant Sign-In with PROGRES (MESRS)</a>
+
+          <p class="note">New student or industrial partner? <a href="sign-up.html" class="link">Create Account →</a></p>
+        </form>
+      </section>
+    </div>
+
+    <footer class="bar">
+      <p>Your journey to success starts with FinDZ. Welcome aboard!</p>
+      <p class="bar__meta"><b>69</b> Wilayas - National Ecosystem</p>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('is-active'); });
+        t.classList.add('is-active');
+        document.getElementById('email-label').textContent = t.dataset.label;
+      });
+    });
+    var pw = document.getElementById('pw'), tg = document.getElementById('pw-toggle');
+    tg.addEventListener('click', function () {
+      var show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      tg.textContent = show ? 'Hide' : 'Show';
+    });
+  </script>
+</body>
+</html>
