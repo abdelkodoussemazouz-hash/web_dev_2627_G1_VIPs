@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>National Directory | FinDZ Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <a class="logo" href="dashboard.html" aria-label="FinDZ admin home">fin<span>DZ</span><span class="logo-tag">ALGERIA</span></a>
+    <p class="role-badge">ADMIN PORTAL - MESRS VERIFIED</p>
+    <nav class="nav" aria-label="Admin navigation">
+        <a href="dashboard.html">National Overview</a>
+        <a href="users.html" aria-current="page">National Directory</a>
+        <a href="verifications.html">Company Accreditation</a>
+        <a href="offers.html">Offer Moderation</a>
+        <a href="reports.html">Disputes &amp; Claims</a>
+        <a href="feedback.html">Reviews &amp; Quality</a>
+    </nav>
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">YB</div>
+      <div>
+        <strong>MESRS National</strong>
+        <small>National Supervisor</small>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div>
+      <h1>National User Directory<i>.</i></h1>
+      <p>Certified accounts for students, faculty deans, and verified enterprises</p>
+    </div>
+    <div class="topbar-tools">
+      <label class="sr-only" for="search">Search</label>
+      <input class="search" id="search" type="search" placeholder="Search internships, roles...">
+      <span class="chip">Algiers</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="glass panel" aria-labelledby="dir-title">
+      <h2 class="panel-title" id="dir-title">National Directory Registry</h2>
+
+      <div class="tabs" role="tablist" aria-label="Filter users by role">
+        <button class="tab" role="tab" aria-selected="true" data-filter="all">All Users (2.4M)</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="student">Students (2.4M)</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="enterprise">Enterprises (3,450)</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="dean">University Deans (115)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="users-table">
+          <thead>
+            <tr>
+              <th scope="col">USER &amp; ID</th>
+              <th scope="col">ROLE &amp; AFFILIATION</th>
+              <th scope="col">WILAYA</th>
+              <th scope="col">STATUS</th>
+              <th scope="col">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-role="student">
+              <td><div class="person"><div class="avatar " aria-hidden="true">YB</div><div><strong>Yacine Benali</strong><small>ID: 202131048892 (PROGRES)</small></div></div></td>
+              <td>Student &middot; USTHB Faculty of Computing</td>
+              <td>16 - Algiers</td>
+              <td><span class="badge green">Certified Active</span></td>
+              <td><a class="btn" href="#">Manage &#8599;</a></td>
+            </tr>
+            <tr data-role="enterprise">
+              <td><div class="person"><div class="avatar peach" aria-hidden="true">SH</div><div><strong>Sonatrach Corporate R&amp;D</strong><small>NIF: 000016001234567</small></div></div></td>
+              <td>Enterprise &middot; National Energy Group</td>
+              <td>35 - Boumerd&egrave;s</td>
+              <td><span class="badge lavender">Accredited Tier A</span></td>
+              <td><a class="btn" href="#">Manage &#8599;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Role tabs: show only the rows that match the selected role
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+        });
+        var filter = tab.dataset.filter;
+        document.querySelectorAll('#users-table tbody tr').forEach(function (row) {
+          row.hidden = !(filter === 'all' || row.dataset.role === filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
