@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Notification Center — Real-time alerts regarding conventions, interviews, and academic approvals on finDZ.">
+    <title>Notifications | finDZ</title>
+
+    <!-- Student Stylesheet -->
+    <link rel="stylesheet" href="../css/student.css">
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- ==========================================
+             SIDEBAR NAVIGATION
+             ========================================== -->
+        <aside class="sidebar">
+
+            <!-- Logo -->
+            <div class="sidebar-logo">
+                <div class="logo-text">
+                    fin<span class="logo-dz">DZ</span>
+                    <span class="logo-badge">ALGERIA</span>
+                </div>
+            </div>
+
+            <!-- Role badge -->
+            <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
+
+            <!-- Nav Links -->
+            <nav class="sidebar-nav" aria-label="Student navigation">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="profile.html" class="nav-item">My Profile &amp; CV</a>
+                <a href="internships.html" class="nav-item">Internship Offers</a>
+                <a href="applications.html" class="nav-item">My Applications</a>
+                <a href="saved.html" class="nav-item">Saved Internships</a>
+                <a href="messages.html" class="nav-item">Direct Messages</a>
+                <a href="notifications.html" class="nav-item active">Notifications</a>
+            </nav>
+
+            <!-- Current User Badge -->
+            <div class="sidebar-user">
+                <div class="user-avatar">YB</div>
+                <div class="user-info">
+                    <div class="user-name">Yacine Benali</div>
+                    <div class="user-sub">USTHB — M2 AI Candidate</div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- ==========================================
+             MAIN WRAPPER (Top Header + Page Content)
+             ========================================== -->
+        <div class="main-wrapper">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 class="page-title">Notification Center<span>.</span></h1>
+                    <p class="page-subtitle">Real-time alerts regarding conventions, interviews, and academic approvals</p>
+                </div>
+
+                <div class="header-controls">
+                    <input type="search" class="header-search" placeholder="Search internships, roles..." aria-label="Search">
+                    <span class="header-location">Algiers</span>
+                    <a href="internships.html" class="btn-primary">+ Apply</a>
+                </div>
+            </header>
+
+
+            <!-- Page Main Content Area -->
+            <main class="content">
+
+                <!-- Main Glass Card Container -->
+                <div class="card p-32">
+
+                    <!-- Section Header -->
+                    <div class="flex items-center justify-between mb-20">
+                        <div>
+                            <h2 class="section-title" style="font-size: 22px;">All System Alerts</h2>
+                            <p class="section-subtitle" style="margin-bottom: 0;">Stay updated on your applications, convention progress, and recruiter communications.</p>
+                        </div>
+                        <button class="btn-ghost" style="padding: 9px 18px; font-size: 13px;">Mark All as Read ✓</button>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex gap-12 mb-24" style="flex-wrap: wrap;">
+                        <button class="btn-primary" style="padding: 8px 20px; font-size: 13px; border-radius: 18px;">All (5)</button>
+                        <button class="btn-ghost" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Conventions (2)</button>
+                        <button class="btn-ghost" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Interviews (2)</button>
+                        <button class="btn-ghost" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Academic (1)</button>
+                    </div>
+
+
+                    <!-- Notification Feed List -->
+                    <div class="flex flex-col gap-16">
+
+                        <!-- Notification 1: Certified Convention (High Priority / Success) -->
+                        <div class="saved-row" style="border: 1.5px solid #059669; background: rgba(5, 150, 105, 0.08); padding: 20px 24px;">
+                            <div class="company-avatar" style="background: #059669; width: 44px; height: 44px; font-size: 18px;">✓</div>
+                            <div class="saved-info">
+                                <div class="saved-company" style="font-size: 16.5px;">Sonatrach Tripartite Convention Certified by MESRS Rectorate</div>
+                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">Dean's office has validated your graduation PFE convention. Your official PDF is ready.</div>
+                                <div class="saved-deadline" style="color: #39866A; font-weight: 700; margin-top: 4px;">Today at 09:15 AM · Convention #DZ-SH-2026-0812</div>
+                            </div>
+                            <div>
+                                <a href="applications.html" class="btn-primary" style="padding: 11px 22px; font-size: 13.5px;">Download PDF ↗</a>
+                            </div>
+                        </div>
+
+                        <!-- Notification 2: Interview Invitation -->
+                        <div class="saved-row" style="padding: 20px 24px;">
+                            <div class="company-avatar" style="background: #2563EB; width: 44px; height: 44px; font-size: 16px;">📅</div>
+                            <div class="saved-info">
+                                <div class="saved-company" style="font-size: 16.5px;">Interview Invitation: Biopharm R&amp;D Chemoinformatics Team</div>
+                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">Dr. Karima Saidi has invited you to a video interview on Thursday, Nov 12 at 10:30 AM.</div>
+                                <div class="saved-deadline" style="color: #7B8CD0; font-weight: 700; margin-top: 4px;">Yesterday at 04:30 PM</div>
+                            </div>
+                            <div>
+                                <a href="applications.html" class="btn-primary" style="padding: 11px 22px; font-size: 13.5px;">View Schedule ↗</a>
+                            </div>
+                        </div>
+
+                        <!-- Notification 3: Recruiter Message -->
+                        <div class="saved-row" style="padding: 20px 24px;">
+                            <div class="company-avatar" style="background: #FF633E; width: 44px; height: 44px; font-size: 16px;">💬</div>
+                            <div class="saved-info">
+                                <div class="saved-company" style="font-size: 16.5px;">New Message from Dr. Amine Taleb (Sonatrach Research Lead)</div>
+                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">"Welcome to the laboratory Yacine. Let's align on GPU cluster credentials..."</div>
+                                <div class="saved-deadline" style="color: #F5B69E; font-weight: 700; margin-top: 4px;">2 days ago at 11:42 AM</div>
+                            </div>
+                            <div>
+                                <a href="messages.html" class="btn-ghost" style="padding: 11px 22px; font-size: 13.5px;">Open Chat 💬</a>
+                            </div>
+                        </div>
+
+                        <!-- Notification 4: Offer Received -->
+                        <div class="saved-row" style="padding: 20px 24px;">
+                            <div class="company-avatar" style="background: #F59E0B; width: 44px; height: 44px; font-size: 16px;">⚡</div>
+                            <div class="saved-info">
+                                <div class="saved-company" style="font-size: 16.5px;">Offer Received: Sonelgaz Distribution &amp; Grids</div>
+                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">Official internship offer published for Smart Grid SCADA PFE. Compensation: 38,000 DZD/month.</div>
+                                <div class="saved-deadline" style="color: #FBBF24; font-weight: 700; margin-top: 4px;">3 days ago at 02:15 PM · Offer valid for 4 days</div>
+                            </div>
+                            <div>
+                                <a href="applications.html" class="btn-primary" style="padding: 11px 22px; font-size: 13.5px;">Review Offer ↗</a>
+                            </div>
+                        </div>
+
+                        <!-- Notification 5: Academic Committee Approval -->
+                        <div class="saved-row" style="padding: 20px 24px;">
+                            <div class="company-avatar" style="background: #4B51B5; width: 44px; height: 44px; font-size: 16px;">🎓</div>
+                            <div class="saved-info">
+                                <div class="saved-company" style="font-size: 16.5px;">USTHB Department of Computer Science: PFE Subject Approved</div>
+                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">Prof. Karim Mansouri has accepted your thesis proposal on 3D Seismic Fault Segmentation.</div>
+                                <div class="saved-deadline" style="color: #A9A6DD; font-weight: 700; margin-top: 4px;">5 days ago at 10:00 AM · Academic Validation</div>
+                            </div>
+                            <div>
+                                <a href="profile.html" class="btn-ghost" style="padding: 11px 22px; font-size: 13.5px;">View Dossier ↗</a>
+                            </div>
+                        </div>
+
+                    </div><!-- /flex-col list -->
+
+                </div><!-- /card -->
+
+            </main>
+
+        </div><!-- /main-wrapper -->
+
+    </div><!-- /page-wrapper -->
+
+</body>
+</html>

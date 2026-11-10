@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Profile & Dossier for Mazouz Abdelkodousse — MESRS Verified academic and professional identity on finDZ.">
+  <title>Student Profile | finDZ</title>
+  <!-- Shared student stylesheet (Spatial Dark Glass design) -->
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body>
+  <!-- ══════════════════════════════════════════════════════
+       PAGE WRAPPER — holds sidebar + main content side by side
+       ══════════════════════════════════════════════════════ -->
+  <div class="page-wrapper">
+
+    <!-- ══════════════════════════════════════════════════
+         SIDEBAR — persistent navigation for the student portal
+         ══════════════════════════════════════════════════ -->
+    <aside class="sidebar">
+
+      <!-- Logo -->
+      <div class="sidebar-logo">
+        <div class="logo-text">fin<span class="logo-dz">DZ</span><span class="logo-badge">ALGERIA</span></div>
+      </div>
+
+      <!-- Role badge — indicates this is a verified student account -->
+      <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
+
+      <!-- Primary navigation links -->
+      <nav class="sidebar-nav" aria-label="Student navigation">
+        <a href="dashboard.html"      class="nav-item">Dashboard</a>
+        <a href="profile.html"        class="nav-item active">My Profile &amp; CV</a>
+        <a href="internships.html"    class="nav-item">Internship Offers</a>
+        <a href="applications.html"   class="nav-item">My Applications</a>
+        <a href="saved.html"          class="nav-item">Saved Internships</a>
+        <a href="messages.html"       class="nav-item">Direct Messages</a>
+        <a href="notifications.html"  class="nav-item">Notifications</a>
+      </nav>
+
+      <!-- Logged-in user card at the bottom of the sidebar -->
+      <div class="sidebar-user">
+        <div class="user-avatar">MA</div>
+        <div class="user-info">
+          <div class="user-name">Mazouz Abdelkodousse</div>
+          <div class="user-sub">ENSIA — 2nd Year AI</div>
+        </div>
+      </div>
+
+    </aside><!-- /sidebar -->
+
+    <!-- ══════════════════════════════════════════════════
+         MAIN WRAPPER — top header + scrollable page content
+         ══════════════════════════════════════════════════ -->
+    <div class="main-wrapper">
+
+      <!-- TOP HEADER — page title + search + action button -->
+      <header class="top-header">
+        <div class="header-title">
+          <div class="page-title">Student Profile &amp; Dossier<span>.</span></div>
+          <div class="page-subtitle">Official academic and professional identity · MESRS Verified</div>
+        </div>
+        <div class="header-controls">
+          <input type="search" class="header-search" placeholder="Search internships, roles...">
+          <span class="header-location">Wilaya 04 — Oum El Bouaghi </span>
+          <a href="internships.html" class="btn-primary">+ Apply</a>
+        </div>
+      </header>
+
+      <!-- ════════════════════════════════════════════════
+           MAIN CONTENT — 2-column profile layout
+           ════════════════════════════════════════════════ -->
+      <main class="content">
+
+        <!-- Profile layout: 500px left column | flexible right column -->
+        <div class="profile-layout">
+
+          <!-- ╔═══════════════════════════════════════╗
+               ║          LEFT COLUMN                  ║
+               ╚═══════════════════════════════════════╝ -->
+          <div class="flex flex-col gap-20">
+
+            <!-- ─────────────────────────────────────────
+                 CARD 1 — Identity Card
+                 Displays avatar, name, degree, university,
+                 key identifiers, and an edit button.
+                 ───────────────────────────────────────── -->
+            <div class="card p-28">
+
+              <!-- Profile avatar + headline info -->
+              <div class="profile-identity">
+                <!-- Avatar circle with initials; blue background matches ENSIA branding -->
+                <div class="profile-avatar" style="background-color: #2563EB;">MA</div>
+                <div>
+                  <h2 class="profile-name">Mazouz Abdelkodousse</h2>
+                  <p class="profile-degree">2nd Year Artificial Intelligence</p>
+                  <p class="profile-university">ENSIA · Class of 2026</p>
+                </div>
+              </div>
+
+              <!-- Inner card: official student identifiers -->
+              <div class="inner-card mt-20">
+
+                <!-- MESRS PROGRES student ID -->
+                <div>
+                  <p class="data-label">STUDENT ID (MESRS PROGRES)</p>
+                  <p class="data-value">202131048892 · Verified ✓</p>
+                </div>
+
+                <!-- Institutional e-mail address -->
+                <div>
+                  <p class="data-label">INSTITUTIONAL EMAIL</p>
+                  <p class="data-value">abdelkodousse.mazouz@ensia.edu.dz</p>
+                </div>
+
+                <!-- Home commune and wilaya -->
+                <div>
+                  <p class="data-label">RESIDENCE &amp; WILAYA</p>
+                  <p class="data-value">Dhalaa, Oum El Bouaghi (Wilaya 04)</p>
+                </div>
+
+              </div><!-- /inner-card (identity) -->
+
+              <!-- Edit profile CTA & CV Builder Link -->
+              <div class="flex flex-col gap-10 mt-20">
+                <button class="btn-primary w-full">Edit Profile Information ↗</button>
+                <a href="cv.html" class="btn-ghost w-full" style="text-align: center;">Open ATS CV Builder 📄</a>
+              </div>
+
+            </div><!-- /card (identity) -->
+
+
+            <!-- ─────────────────────────────────────────
+                 CARD 2 — Skills Card
+                 Lists verified technical competencies and
+                 language proficiency levels.
+                 ───────────────────────────────────────── -->
+            <div class="card p-28">
+
+              <!-- Section heading -->
+              <p class="section-title">Verified Technical Competencies</p>
+              <p class="section-subtitle">Validated via academic projects &amp; Git repositories.</p>
+
+              <!-- Skill badges — colour-coded by domain -->
+              <div class="card-tags">
+
+                <!-- Programming & ML frameworks -->
+                <span class="badge badge-green">
+                  <span class="badge-dot green"></span>Python / PyTorch ✓
+                </span>
+
+                <!-- Deep learning architectures -->
+                <span class="badge badge-indigo">
+                  <span class="badge-dot indigo"></span>Graph Neural Networks ✓
+                </span>
+
+                <!-- Computer vision & 3D data -->
+                <span class="badge badge-indigo">
+                  <span class="badge-dot indigo"></span>3D Computer Vision ✓
+                </span>
+
+                <!-- DevOps / deployment -->
+                <span class="badge badge-peach">
+                  <span class="badge-dot peach"></span>Docker &amp; MLOps ✓
+                </span>
+
+                <!-- Systems / high-performance computing -->
+                <span class="badge badge-green">
+                  <span class="badge-dot green"></span>C++ / CUDA ✓
+                </span>
+
+                <!-- Databases -->
+                <span class="badge badge-amber">
+                  <span class="badge-dot amber"></span>PostgreSQL / SQL ✓
+                </span>
+
+              </div><!-- /card-tags (skills) -->
+
+              <!-- Language proficiencies sub-section -->
+              <h3 style="font-size: 15px; font-weight: 800; margin-top: 24px; margin-bottom: 12px; color: #fff;">Language Proficiencies</h3>
+
+              <div class="inner-card mt-12">
+                <p class="data-value mb-12">
+                  Arabic : <span class="text-muted">Native Proficiency</span>
+                </p>
+                <p class="data-value mb-12">
+                  English : <span class="text-green">C1 Full Working Proficiency (IELTS 8.0)</span>
+                </p>
+                <p class="data-value mb-12">
+                  French : <span class="text-lavender">C1 Fluent Technical</span>
+                </p>
+              </div><!-- /inner-card (languages) -->
+
+            </div><!-- /card (skills) -->
+
+          </div><!-- /left column -->
+
+
+          <!-- ╔═══════════════════════════════════════╗
+               ║          RIGHT COLUMN                 ║
+               ╚═══════════════════════════════════════╝ -->
+          <div class="flex flex-col gap-20">
+
+            <!-- ─────────────────────────────────────────
+                 CARD 3 — Academic Cursus
+                 Timeline of degrees earned, with colours
+                 matching each institution's visual identity.
+                 ───────────────────────────────────────── -->
+            <div class="card p-28">
+
+              <p class="section-title">Academic Cursus &amp; Higher Education</p>
+
+              <!-- Entry 1 — Master's degree (current) -->
+              <div class="edu-entry">
+                <div class="edu-dot" style="background-color: #2563EB;"></div>
+                <div>
+                  <p class="edu-degree">Master in Artificial Intelligence &amp; Data Science (2024 – 2026)</p>
+                  <p class="text-accent">ENSIA (The National Higher School of Artificial Intelligence)</p>
+                  <p class="text-muted">Deep Learning, Graph Neural Nets, Computer Vision, High Performance Computing</p>
+                </div>
+              </div><!-- /edu-entry 1 -->
+
+              <!-- Entry 2 — Licence / Bachelor -->
+              <div class="edu-entry">
+                <div class="edu-dot" style="background-color: #059669;"></div>
+                <div>
+                  <p class="edu-degree">Licence (Bachelor) in Computer Science (2021 – 2024)</p>
+                  <p class="text-green">ENSIA (The National Higher School of Artificial Intelligence)</p>
+                  <p>Graduation Mention: Très Bien (16.40/20) · Ranked 3rd in Faculty Promotion</p>
+                </div>
+              </div><!-- /edu-entry 2 -->
+
+              <!-- Entry 3 — Baccalauréat -->
+              <div class="edu-entry">
+                <div class="edu-dot" style="background-color: #FF633E;"></div>
+                <div>
+                  <p class="edu-degree">Baccalauréat Mathématiques (2021)</p>
+                  <p class="text-accent">Lycée Colonel Amirouche · Mention Très Bien (17.20/20)</p>
+                </div>
+              </div><!-- /edu-entry 3 -->
+
+            </div><!-- /card (academic cursus) -->
+
+
+            <!-- ─────────────────────────────────────────
+                 CARD 4 — Thesis Abstract
+                 Official PFE thesis subject registered
+                 through MESRS and conducted with Sonatrach.
+                 ───────────────────────────────────────── -->
+            <div class="card p-28">
+
+              <p class="section-title">Registered PFE Thesis Subject (MESRS Approved)</p>
+
+              <!-- Thesis title -->
+              <p class="text-accent font-700 mt-8">
+                "Automated Fault Detection in Subsurface Seismic Cubes Using 3D Graph Convolutional Networks"
+              </p>
+
+              <!-- Abstract inner card with details and legal convention info -->
+              <div class="inner-card mt-16">
+
+                <p class="data-label">PROJECT ABSTRACT:</p>
+
+                <!-- Thesis abstract paragraph -->
+                <p class="text-primary mt-8">
+                  This research proposes an end-to-end deep learning pipeline for automated fault detection
+                  in 3D seismic volumes, targeting the operational challenges of subsurface interpretation
+                  at Sonatrach's exploration division. By representing seismic data as irregular 3D graphs
+                  and applying Graph Convolutional Networks, the system significantly reduces reliance on
+                  manual expert labeling — achieving a measured <strong>75% reduction in labeling time</strong>
+                  during prototype validation on real Algerian basin datasets.
+                </p>
+
+                <!-- Divider line -->
+                <hr style="border-top: 1px solid rgba(255,255,255,0.18); margin: 16px 0;">
+
+                <!-- Academic and industrial contacts, plus legal reference -->
+                <p class="data-value mb-8">
+                  Academic Thesis Mentor :
+                  <span class="text-lavender">Prof. Karim Mansouri, Dept. of Computer Science, ENSIA (The National Higher School of AI)</span>
+                </p>
+                <p class="data-value mb-8">
+                  Industrial Research Lead :
+                  <span class="text-accent">Dr. Amine Taleb, Head of Geophysics AI, Sonatrach R&amp;D</span>
+                </p>
+                <p class="data-value mb-8">
+                  Legal Agreement :
+                  <span class="text-green">Tripartite Convention No. MESRS-SH-2026-0812 (Signed &amp; Sealed)</span>
+                </p>
+
+              </div><!-- /inner-card (thesis) -->
+
+              <!-- Action buttons for thesis documents -->
+              <div class="flex gap-12 mt-20">
+                <button class="btn-primary">Download Thesis Brief PDF ↗</button>
+                <button class="btn-ghost">View Lab Facilities ↗</button>
+              </div>
+
+            </div><!-- /card (thesis) -->
+
+          </div><!-- /right column -->
+
+        </div><!-- /profile-layout -->
+
+      </main><!-- /content -->
+
+    </div><!-- /main-wrapper -->
+
+  </div><!-- /page-wrapper -->
+</body>
+</html>

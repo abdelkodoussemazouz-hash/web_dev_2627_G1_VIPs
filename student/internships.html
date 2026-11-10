@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       HEAD — Character set, viewport, SEO meta, page title, CSS
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse internship offers on finDZ — Algeria's student internship platform.">
+  <title>Browse Internships | finDZ</title>
+
+  <!-- Shared student portal stylesheet (Spatial Dark Glass design) -->
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       PAGE WRAPPER — Flex container holding sidebar + main content
+       ============================================================ -->
+  <div class="page-wrapper">
+
+    <!-- ============================================================
+         SIDEBAR — Brand logo, role badge, navigation links, user info
+         ============================================================ -->
+    <aside class="sidebar">
+
+      <!-- Logo: "fin" in white, "DZ" in accent colour, "ALGERIA" badge -->
+      <div class="sidebar-logo">
+        <div class="logo-text">fin<span class="logo-dz">DZ</span><span class="logo-badge">ALGERIA</span></div>
+      </div>
+
+      <!-- Verification badge shown beneath the logo -->
+      <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
+
+      <!-- Primary navigation — "internships.html" is the active page -->
+      <nav class="sidebar-nav" aria-label="Student navigation">
+        <a href="dashboard.html"    class="nav-item">Dashboard</a>
+        <a href="profile.html"      class="nav-item">My Profile &amp; CV</a>
+        <a href="internships.html"  class="nav-item active">Internship Offers</a><!-- ← active -->
+        <a href="applications.html" class="nav-item">My Applications</a>
+        <a href="saved.html"        class="nav-item">Saved Internships</a>
+        <a href="messages.html"     class="nav-item">Direct Messages</a>
+        <a href="notifications.html" class="nav-item">Notifications</a>
+      </nav>
+
+      <!-- Logged-in student quick-info (avatar initials + name/university) -->
+      <div class="sidebar-user">
+        <div class="user-avatar">MA</div>
+        <div class="user-info">
+          <div class="user-name">Mazouz Abdelkodousse</div>
+          <div class="user-sub">ENSIA — 2nd Year AI</div>
+        </div>
+      </div>
+
+    </aside><!-- /sidebar -->
+
+    <!-- ============================================================
+         MAIN WRAPPER — Top header + scrollable main content area
+         ============================================================ -->
+    <div class="main-wrapper">
+
+      <!-- ============================================================
+           TOP HEADER — Page title, subtitle, search bar, quick action
+           ============================================================ -->
+      <header class="top-header">
+
+        <!-- Left: descriptive page title + subtitle -->
+        <div class="header-title">
+          <div class="page-title">Explore Verified PFE Offers<span>.</span></div>
+          <div class="page-subtitle">Nationwide opportunities across all 58 Wilayas accredited by MESRS</div>
+        </div>
+
+        <!-- Right: global search input, Wilaya count label, quick apply CTA -->
+        <div class="header-controls">
+          <input type="search" class="header-search" placeholder="Search internships, roles...">
+          <span class="header-location">58 Wilayas</span>
+          <a href="internship-details.html" class="btn-primary">+ Apply</a>
+        </div>
+
+      </header><!-- /top-header -->
+
+      <!-- ============================================================
+           MAIN CONTENT — Filter bar + internship cards grid
+           ============================================================ -->
+      <main class="content">
+
+        <!-- ----------------------------------------------------------
+             FILTER BAR — Keyword search, Wilaya picker, Sector picker,
+             Level picker, and Apply button
+             ---------------------------------------------------------- -->
+        <div class="filter-bar">
+
+          <!-- Free-text keyword search -->
+          <input type="search" class="filter-search"
+                 placeholder="🔍  Keywords: AI, Geophysics, Telecom, Automation...">
+
+          <!-- Wilaya (province) filter — Algeria has 58 Wilayas -->
+          <select class="filter-select">
+            <option>📍 All 58 Wilayas</option>
+            <option>Algiers (Wilaya 16)</option>
+            <option>Oran (Wilaya 31)</option>
+            <option>Constantine (Wilaya 25)</option>
+            <option>Annaba (Wilaya 23)</option>
+            <option>Béjaïa (Wilaya 06)</option>
+            <option>Boumerdès (Wilaya 35)</option>
+            <option>Blida (Wilaya 09)</option>
+          </select>
+
+          <!-- Industry/sector filter -->
+          <select class="filter-select">
+            <option>🏢 All Sectors</option>
+            <option>Energy &amp; Technology</option>
+            <option>Biotechnology</option>
+            <option>Telecommunications</option>
+            <option>Industrial Automation</option>
+            <option>Finance &amp; Banking</option>
+            <option>Agriculture</option>
+          </select>
+
+          <!-- Academic level filter -->
+          <select class="filter-select">
+            <option>🎓 All Levels</option>
+            <option>Master PFE</option>
+            <option>Licence (L3)</option>
+            <option>Engineering</option>
+            <option>DUT / BTS</option>
+          </select>
+
+          <!-- Submit filters button -->
+          <button class="btn-primary" style="white-space:nowrap;">Apply Search Filters ↗</button>
+
+        </div><!-- /filter-bar -->
+
+        <!-- ----------------------------------------------------------
+             INTERNSHIP CARDS GRID — 2-column × 3-row = 6 offer cards
+             Each <article> represents one internship listing.
+             ---------------------------------------------------------- -->
+        <div class="internship-grid">
+
+          <!-- ======================================================
+               CARD 1 — Sonatrach: Deep Learning / Seismic Fault
+               ====================================================== -->
+          <article class="internship-card">
+
+            <!-- Card header: company avatar initials + company & offer titles -->
+            <div class="internship-card-header">
+              <div class="company-avatar" style="background:#2563EB;">SH</div>
+              <div class="internship-card-titles">
+                <div class="company-name">Sonatrach Exploration &amp; Production Division</div>
+                <div class="offer-title">Deep Learning for 3D Seismic Fault Segmentation</div>
+              </div>
+            </div>
+
+            <!-- Location · Duration · Level -->
+            <p class="card-meta">📍 Boumerdès (Central Lab) &nbsp;·&nbsp; ⏱️ 6 Months &nbsp;·&nbsp; 🎓 Master 2 / Engineering</p>
+
+            <!-- Stipend & convention type -->
+            <p class="card-stipend">Monthly Stipend: 45,000 DZD · Tripartite Convention Guaranteed</p>
+
+            <!-- Skill/domain badges + Details link -->
+            <div class="card-tags">
+              <span class="badge badge-indigo"><span class="badge-dot indigo"></span>AI &amp; Data</span>
+              <span class="badge badge-peach"><span class="badge-dot peach"></span>PyTorch</span>
+              <span class="badge badge-green"><span class="badge-dot green"></span>Geophysics</span>
+              <div class="card-action">
+                <a href="internship-details.html" class="btn-primary"
+                   style="padding:9px 20px; font-size:13px;">Details ↗</a>
+              </div>
+            </div>
+
+          </article><!-- /Card 1 -->
+
+          <!-- ======================================================
+               CARD 2 — Biopharm: Chemoinformatics & Molecular Dynamics
+               ====================================================== -->
+          <article class="internship-card">
+
+            <div class="internship-card-header">
+              <div class="company-avatar" style="background:#059669;">BP</div>
+              <div class="internship-card-titles">
+                <div class="company-name">Biopharm R&amp;D Division</div>
+                <div class="offer-title" style="color:#39866A;">
+                  Chemoinformatics &amp; Molecular Dynamics Modeling
+                </div>
+              </div>
+            </div>
+
+            <p class="card-meta">📍 Algiers (Oued Smar) &nbsp;·&nbsp; ⏱️ 6 Months &nbsp;·&nbsp; 🎓 Master 2 Biotech/AI</p>
+            <p class="card-stipend">Monthly Stipend: 38,000 DZD · Tripartite Convention Guaranteed</p>
+
+            <div class="card-tags">
+              <span class="badge badge-green"><span class="badge-dot green"></span>Biotech</span>
+              <span class="badge badge-indigo"><span class="badge-dot indigo"></span>Python</span>
+              <span class="badge badge-peach"><span class="badge-dot peach"></span>Pharma</span>
+              <div class="card-action">
+                <a href="internship-details.html" class="btn-primary"
+                   style="padding:9px 20px; font-size:13px;">Details ↗</a>
+              </div>
+            </div>
+
+          </article><!-- /Card 2 -->
+
+          <!-- ======================================================
+               CARD 3 — Djezzy: 5G Autonomous Network & Edge AI
+               ====================================================== -->
+          <article class="internship-card">
+
+            <div class="internship-card-header">
+              <div class="company-avatar" style="background:#E11D48;">DJ</div>
+              <div class="internship-card-titles">
+                <div class="company-name">Djezzy (Optimum Telecom Algérie)</div>
+                <div class="offer-title">5G Autonomous Network Optimization &amp; Edge AI</div>
+              </div>
+            </div>
+
+            <p class="card-meta">📍 Algiers (Dar El Beïda) &nbsp;·&nbsp; ⏱️ 5 Months &nbsp;·&nbsp; 🎓 Telecom / Computer Science</p>
+            <p class="card-stipend">Monthly Stipend: 40,000 DZD · Corporate Shuttle Included</p>
+
+            <div class="card-tags">
+              <span class="badge badge-peach"><span class="badge-dot peach"></span>5G Core</span>
+              <span class="badge badge-indigo"><span class="badge-dot indigo"></span>Edge Computing</span>
+              <div class="card-action">
+                <a href="internship-details.html" class="btn-primary"
+                   style="padding:9px 20px; font-size:13px;">Details ↗</a>
+              </div>
+            </div>
+
+          </article><!-- /Card 3 -->
+
+          <!-- ======================================================
+               CARD 4 — Sonelgaz: Smart Grid Fault Detection & SCADA
+               ====================================================== -->
+          <article class="internship-card">
+
+            <div class="internship-card-header">
+              <div class="company-avatar" style="background:#F59E0B;">SG</div>
+              <div class="internship-card-titles">
+                <div class="company-name">Sonelgaz Distribution &amp; Grids</div>
+                <div class="offer-title" style="color:#F59E0B;">
+                  Smart Grid Automated Fault Detection &amp; SCADA
+                </div>
+              </div>
+            </div>
+
+            <p class="card-meta">📍 Constantine (Ali Mendjeli) &nbsp;·&nbsp; ⏱️ 6 Months &nbsp;·&nbsp; 🎓 Electrical Eng.</p>
+            <p class="card-stipend">Monthly Stipend: 38,000 DZD · Housing Allowance Included</p>
+
+            <div class="card-tags">
+              <span class="badge badge-amber"><span class="badge-dot amber"></span>Smart Grids</span>
+              <span class="badge badge-green"><span class="badge-dot green"></span>IoT / SCADA</span>
+              <div class="card-action">
+                <a href="internship-details.html" class="btn-primary"
+                   style="padding:9px 20px; font-size:13px;">Details ↗</a>
+              </div>
+            </div>
+
+          </article><!-- /Card 4 -->
+
+          <!-- ======================================================
+               CARD 5 — Algérie Télécom: Optical Fiber & Cloud SDN
+               ====================================================== -->
+          <article class="internship-card">
+
+            <div class="internship-card-header">
+              <div class="company-avatar" style="background:#2563EB;">AT</div>
+              <div class="internship-card-titles">
+                <div class="company-name">Algérie Télécom R&amp;D</div>
+                <div class="offer-title" style="color:#A9A6DD;">
+                  National Optical Fiber Network &amp; Cloud SDN
+                </div>
+              </div>
+            </div>
+
+            <p class="card-meta">📍 Oran (Bir El Djir) &nbsp;·&nbsp; ⏱️ 5 Months &nbsp;·&nbsp; 🎓 Networks &amp; Systems</p>
+            <p class="card-stipend">Monthly Stipend: 35,000 DZD · Decree 13-306 Tripartite</p>
+
+            <div class="card-tags">
+              <span class="badge badge-indigo"><span class="badge-dot indigo"></span>Cloud SDN</span>
+              <span class="badge badge-green"><span class="badge-dot green"></span>Fiber Optic</span>
+              <div class="card-action">
+                <a href="internship-details.html" class="btn-primary"
+                   style="padding:9px 20px; font-size:13px;">Details ↗</a>
+              </div>
+            </div>
+
+          </article><!-- /Card 5 -->
+
+          <!-- ======================================================
+               CARD 6 — Cevital: Predictive Maintenance & Industrial IoT
+               ====================================================== -->
+          <article class="internship-card">
+
+            <div class="internship-card-header">
+              <div class="company-avatar" style="background:#E23E18;">CV</div>
+              <div class="internship-card-titles">
+                <div class="company-name">Cevital Agro-Industrie &amp; Supply</div>
+                <div class="offer-title">Predictive Maintenance &amp; Industrial IoT Automation</div>
+              </div>
+            </div>
+
+            <p class="card-meta">📍 Béjaïa Port Complex &nbsp;·&nbsp; ⏱️ 6 Months &nbsp;·&nbsp; 🎓 Automation / AI</p>
+            <p class="card-stipend">Monthly Stipend: 36,000 DZD · Corporate Cafeteria</p>
+
+            <div class="card-tags">
+              <span class="badge badge-peach"><span class="badge-dot peach"></span>Industrial IoT</span>
+              <span class="badge badge-amber"><span class="badge-dot amber"></span>Automation</span>
+              <div class="card-action">
+                <a href="internship-details.html" class="btn-primary"
+                   style="padding:9px 20px; font-size:13px;">Details ↗</a>
+              </div>
+            </div>
+
+          </article><!-- /Card 6 -->
+
+        </div><!-- /internship-grid -->
+
+      </main><!-- /content -->
+    </div><!-- /main-wrapper -->
+  </div><!-- /page-wrapper -->
+
+</body>
+</html>
