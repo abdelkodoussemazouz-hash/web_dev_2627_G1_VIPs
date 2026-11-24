@@ -1,4 +1,4 @@
-\# DZ Talent Bridge — Project Idea
+\# finDZ — Project Idea
 
 
 
@@ -6,7 +6,7 @@
 
 
 
-\*\*Project Name:\*\* DZ Talent Bridge
+\*\*Project Name:\*\* finDZ
 
 
 
@@ -14,7 +14,7 @@
 
 
 
-\*\*Target Audience:\*\* ENSIA students, Algerian startups, and platform administrators.
+\*\*Target Audience:\*\* ALGERIAN students, Algerian startups, and platform administrators.
 
 
 
@@ -22,7 +22,7 @@
 
 
 
-DZ Talent Bridge is a web platform designed to connect ENSIA students with Algerian startups offering internship opportunities. It provides a space where students can discover internships, present their skills, create CVs, and apply for opportunities, while companies can publish offers, review applications, and find suitable candidates.
+finDZ is a web platform designed to connect ENSIA students with Algerian startups offering internship opportunities. It provides a space where students can discover internships, present their skills, create CVs, and apply for opportunities, while companies can publish offers, review applications, and find suitable candidates.
 
 
 
