@@ -34,3 +34,11 @@
 .offers-card .btn-large {
   margin-top: 25px;
 }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .offers-card { padding: 24px; }
+  .offers-card .table { min-width: 900px; }   /* table scrolls sideways */
+}
+
+.offers-card .table { min-width: 900px; }

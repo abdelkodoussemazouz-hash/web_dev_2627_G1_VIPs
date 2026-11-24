@@ -1,0 +1,54 @@
+/* =====================================================
+   notifications.css  -  ONLY FOR notifications.html
+   ===================================================== */
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+}
+
+.notice-green {              /* important notice: green border */
+  border: 1.4px solid #059669;
+}
+
+.notice-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.notice-text {
+  flex: 1;                   /* takes all free space */
+  min-width: 0;
+}
+
+.notice-text h3 {
+  font-size: 16.5px;
+  font-weight: 800;
+}
+
+.notice-text p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+.notice-time {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .notice { flex-wrap: wrap; }
+  .notice .btn { margin-left: 50px; }
+}

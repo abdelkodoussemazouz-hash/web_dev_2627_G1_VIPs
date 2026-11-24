@@ -48,3 +48,11 @@
   font-size: 14px;
   font-weight: 700;
 }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .applicants-card { padding: 24px; }
+  .applicants-card .table { min-width: 900px; }   /* table scrolls sideways */
+}
+
+.applicants-card .table { min-width: 900px; }
