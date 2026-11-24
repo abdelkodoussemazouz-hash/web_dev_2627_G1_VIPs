@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Notification Center — Real-time alerts regarding conventions, interviews, and academic approvals on finDZ.">
+    <meta name="description" content="Notification Center â€” Real-time alerts regarding conventions, interviews, and academic approvals on finDZ.">
     <title>Notifications | finDZ</title>
 
     <!-- Student Stylesheet -->
-    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="css/student.css">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
             </div>
 
             <!-- Role badge -->
-            <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
+            <div class="sidebar-role-badge">STUDENT PORTAL â€” MESRS VERIFIED</div>
 
             <!-- Nav Links -->
             <nav class="sidebar-nav" aria-label="Student navigation">
@@ -45,7 +45,7 @@
                 <div class="user-avatar">MA</div>
                 <div class="user-info">
                     <div class="user-name">Mazouz Abdelkodousse</div>
-                    <div class="user-sub">ENSIA — 2nd Year AI</div>
+                    <div class="user-sub">ENSIA â€” 2nd Year AI</div>
                 </div>
             </div>
 
@@ -84,86 +84,19 @@
                             <h2 class="section-title" style="font-size: 22px;">All System Alerts</h2>
                             <p class="section-subtitle" style="margin-bottom: 0;">Stay updated on your applications, convention progress, and recruiter communications.</p>
                         </div>
-                        <button class="btn-ghost" style="padding: 9px 18px; font-size: 13px;">Mark All as Read ✓</button>
+                        <button id="mark-all-read" class="btn-ghost" style="padding: 9px 18px; font-size: 13px;">Mark All as Read âœ“</button>
                     </div>
 
                     <!-- Category Filter Pills -->
                     <div class="flex gap-12 mb-24" style="flex-wrap: wrap;">
-                        <button class="btn-primary" style="padding: 8px 20px; font-size: 13px; border-radius: 18px;">All (5)</button>
-                        <button class="btn-ghost" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Conventions (2)</button>
-                        <button class="btn-ghost" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Interviews (2)</button>
-                        <button class="btn-ghost" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Academic (1)</button>
+                        <button class="btn-primary notif-filter-pill" data-filter="all" style="padding: 8px 20px; font-size: 13px; border-radius: 18px;">All (<span id="notif-count">5</span>)</button>
+                        <button class="btn-ghost notif-filter-pill" data-filter="convention" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Conventions (2)</button>
+                        <button class="btn-ghost notif-filter-pill" data-filter="interview" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Interviews (2)</button>
+                        <button class="btn-ghost notif-filter-pill" data-filter="academic" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Academic (1)</button>
                     </div>
 
-
                     <!-- Notification Feed List -->
-                    <div class="flex flex-col gap-16">
-
-                        <!-- Notification 1: Certified Convention (High Priority / Success) -->
-                        <div class="saved-row" style="border: 1.5px solid #059669; background: rgba(5, 150, 105, 0.08); padding: 20px 24px;">
-                            <div class="company-avatar" style="background: #059669; width: 44px; height: 44px; font-size: 18px;">✓</div>
-                            <div class="saved-info">
-                                <div class="saved-company" style="font-size: 16.5px;">Sonatrach Tripartite Convention Certified by MESRS Rectorate</div>
-                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">Dean's office has validated your graduation PFE convention. Your official PDF is ready.</div>
-                                <div class="saved-deadline" style="color: #39866A; font-weight: 700; margin-top: 4px;">Today at 09:15 AM · Convention #DZ-SH-2026-0812</div>
-                            </div>
-                            <div>
-                                <a href="applications.html" class="btn-primary" style="padding: 11px 22px; font-size: 13.5px;">Download PDF ↗</a>
-                            </div>
-                        </div>
-
-                        <!-- Notification 2: Interview Invitation -->
-                        <div class="saved-row" style="padding: 20px 24px;">
-                            <div class="company-avatar" style="background: #2563EB; width: 44px; height: 44px; font-size: 16px;">📅</div>
-                            <div class="saved-info">
-                                <div class="saved-company" style="font-size: 16.5px;">Interview Invitation: Biopharm R&amp;D Chemoinformatics Team</div>
-                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">Dr. Karima Saidi has invited you to a video interview on Thursday, Nov 12 at 10:30 AM.</div>
-                                <div class="saved-deadline" style="color: #7B8CD0; font-weight: 700; margin-top: 4px;">Yesterday at 04:30 PM</div>
-                            </div>
-                            <div>
-                                <a href="applications.html" class="btn-primary" style="padding: 11px 22px; font-size: 13.5px;">View Schedule ↗</a>
-                            </div>
-                        </div>
-
-                        <!-- Notification 3: Recruiter Message -->
-                        <div class="saved-row" style="padding: 20px 24px;">
-                            <div class="company-avatar" style="background: #FF633E; width: 44px; height: 44px; font-size: 16px;">💬</div>
-                            <div class="saved-info">
-                                <div class="saved-company" style="font-size: 16.5px;">New Message from Dr. Amine Taleb (Sonatrach Research Lead)</div>
-                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">"Welcome to the laboratory Mazouz Abdelkodousse. Let's align on GPU cluster credentials..."</div>
-                                <div class="saved-deadline" style="color: #F5B69E; font-weight: 700; margin-top: 4px;">2 days ago at 11:42 AM</div>
-                            </div>
-                            <div>
-                                <a href="messages.html" class="btn-ghost" style="padding: 11px 22px; font-size: 13.5px;">Open Chat 💬</a>
-                            </div>
-                        </div>
-
-                        <!-- Notification 4: Offer Received -->
-                        <div class="saved-row" style="padding: 20px 24px;">
-                            <div class="company-avatar" style="background: #F59E0B; width: 44px; height: 44px; font-size: 16px;">⚡</div>
-                            <div class="saved-info">
-                                <div class="saved-company" style="font-size: 16.5px;">Offer Received: Sonelgaz Distribution &amp; Grids</div>
-                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">Official internship offer published for Smart Grid SCADA PFE. Compensation: 38,000 DZD/month.</div>
-                                <div class="saved-deadline" style="color: #FBBF24; font-weight: 700; margin-top: 4px;">3 days ago at 02:15 PM · Offer valid for 4 days</div>
-                            </div>
-                            <div>
-                                <a href="applications.html" class="btn-primary" style="padding: 11px 22px; font-size: 13.5px;">Review Offer ↗</a>
-                            </div>
-                        </div>
-
-                        <!-- Notification 5: Academic Committee Approval -->
-                        <div class="saved-row" style="padding: 20px 24px;">
-                            <div class="company-avatar" style="background: #4B51B5; width: 44px; height: 44px; font-size: 16px;">🎓</div>
-                            <div class="saved-info">
-                                <div class="saved-company" style="font-size: 16.5px;">ENSIA (The National Higher School of AI): PFE Subject Approved</div>
-                                <div class="saved-offer text-muted" style="font-weight: 500; font-size: 13.5px;">Prof. Karim Mansouri has accepted your thesis proposal on 3D Seismic Fault Segmentation.</div>
-                                <div class="saved-deadline" style="color: #A9A6DD; font-weight: 700; margin-top: 4px;">5 days ago at 10:00 AM · Academic Validation</div>
-                            </div>
-                            <div>
-                                <a href="profile.html" class="btn-ghost" style="padding: 11px 22px; font-size: 13.5px;">View Dossier ↗</a>
-                            </div>
-                        </div>
-
+                    <div class="flex flex-col gap-16" id="notif-list">
                     </div><!-- /flex-col list -->
 
                 </div><!-- /card -->
@@ -174,5 +107,11 @@
 
     </div><!-- /page-wrapper -->
 
+    <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/student.js" defer></script>
 </body>
 </html>
+
+
+

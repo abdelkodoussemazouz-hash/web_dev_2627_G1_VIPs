@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   
@@ -6,17 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Track your internship applications on finDZ.">
   <title>My Applications | finDZ</title>
-  <link rel="stylesheet" href="../css/student.css">
+  <link rel="stylesheet" href="css/student.css">
 </head>
 <body>
 
   <!-- ============================================================
-       PAGE WRAPPER — Outer flex container that holds sidebar + main
+       PAGE WRAPPER â€” Outer flex container that holds sidebar + main
        ============================================================ -->
   <div class="page-wrapper">
 
     <!-- ============================================================
-         SIDEBAR — Persistent left navigation panel
+         SIDEBAR â€” Persistent left navigation panel
          Contains: logo, role badge, nav links, and user identity block
          ============================================================ -->
     <aside class="sidebar">
@@ -27,7 +27,7 @@
       </div>
 
       <!-- Verification badge shown beneath the logo -->
-      <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
+      <div class="sidebar-role-badge">STUDENT PORTAL â€” MESRS VERIFIED</div>
 
       <!-- Primary navigation links; "active" marks the current page -->
       <nav class="sidebar-nav" aria-label="Student navigation">
@@ -45,19 +45,19 @@
         <div class="user-avatar">MA</div><!-- Initials avatar -->
         <div class="user-info">
           <div class="user-name">Mazouz Abdelkodousse</div>
-          <div class="user-sub">ENSIA — 2nd Year AI</div>
+          <div class="user-sub">ENSIA â€” 2nd Year AI</div>
         </div>
       </div>
 
     </aside><!-- /sidebar -->
 
     <!-- ============================================================
-         MAIN WRAPPER — Holds the top header and scrollable content area
+         MAIN WRAPPER â€” Holds the top header and scrollable content area
          ============================================================ -->
     <div class="main-wrapper">
 
       <!-- ============================================================
-           TOP HEADER — Page title, search bar, location tag, CTA button
+           TOP HEADER â€” Page title, search bar, location tag, CTA button
            ============================================================ -->
       <header class="top-header">
 
@@ -77,185 +77,53 @@
       </header><!-- /top-header -->
 
       <!-- ============================================================
-           MAIN CONTENT — Kanban pipeline board with 4 status columns
+           MAIN CONTENT â€” Kanban pipeline board with 4 status columns
            ============================================================ -->
       <main class="content">
 
         <!-- ============================================================
              KANBAN BOARD
              Four equal-width columns representing the application pipeline:
-             Submitted → Interviewing → Offer Received → Signed & Sealed
+             Submitted â†’ Interviewing â†’ Offer Received â†’ Signed & Sealed
              CSS class "kanban-board" sets up a 4-column CSS Grid layout.
              ============================================================ -->
         <div class="kanban-board">
 
-          <!-- ══════════════════════════════════════════════════════════
-               COLUMN 1 — SUBMITTED
-               Cards in this column have been sent but not yet reviewed
-               ══════════════════════════════════════════════════════════ -->
-          <div class="kanban-column">
-
-            <!-- Column header: colour dot + title with count -->
+          <!-- COLUMN 1 — SUBMITTED -->
+          <div class="kanban-column" id="col-submitted">
             <div class="kanban-column-header">
-              <div class="kanban-dot" style="background:#3B82F6;"></div><!-- Blue dot -->
-              <div class="kanban-col-title">Submitted (2)</div>
+              <div class="kanban-dot" style="background:#3B82F6;"></div>
+              <div class="kanban-col-title">Submitted (<span id="count-submitted">2</span>)</div>
             </div>
+            <div class="kanban-cards"></div>
+          </div>
 
-            <!-- ── Application card 1: Cevital ── -->
-            <div class="app-card">
-              <div class="app-company">Cevital Agro-Industrie</div>
-              <div class="app-offer text-accent">IoT Predictive Maintenance</div>
-              <div class="app-meta">Béjaïa Port · 36,000 DZD</div>
-              <div class="app-date">Submitted 3 days ago</div>
-              <!-- Status badge: indigo = under HR review -->
-              <span class="badge badge-indigo mt-8">
-                <span class="badge-dot indigo"></span>Under HR Review
-              </span>
-              <!-- Ghost button navigates to full offer details page -->
-              <a href="internship-details.html" class="btn-ghost mt-8 w-full"
-                 style="padding:9px; font-size:12px; text-align:center;">View Details</a>
-            </div><!-- /app-card -->
-
-            <!-- ── Application card 2: Algérie Télécom ── -->
-            <div class="app-card">
-              <div class="app-company">Algérie Télécom R&amp;D</div>
-              <div class="app-offer text-lavender">Cloud SDN &amp; Optical Fiber</div>
-              <div class="app-meta">Oran · 35,000 DZD</div>
-              <div class="app-date">Submitted 5 days ago</div>
-              <!-- Status badge: green = dossier validated (documents accepted) -->
-              <span class="badge badge-green mt-8">
-                <span class="badge-dot green"></span>Dossier Validated
-              </span>
-              <a href="internship-details.html" class="btn-ghost mt-8 w-full"
-                 style="padding:9px; font-size:12px; text-align:center;">View Details</a>
-            </div><!-- /app-card -->
-
-          </div><!-- /kanban-column: Submitted -->
-
-
-          <!-- ══════════════════════════════════════════════════════════
-               COLUMN 2 — INTERVIEWING
-               Cards here have scheduled or upcoming video interviews
-               ══════════════════════════════════════════════════════════ -->
-          <div class="kanban-column">
-
-            <!-- Column header: amber dot = in-progress stage -->
+          <!-- COLUMN 2 — INTERVIEWING -->
+          <div class="kanban-column" id="col-interviewing">
             <div class="kanban-column-header">
-              <div class="kanban-dot" style="background:#F59E0B;"></div><!-- Amber dot -->
-              <div class="kanban-col-title">Interviewing (2)</div>
+              <div class="kanban-dot" style="background:#F59E0B;"></div>
+              <div class="kanban-col-title">Interviewing (<span id="count-interviewing">2</span>)</div>
             </div>
+            <div class="kanban-cards"></div>
+          </div>
 
-            <!-- ── Interview card 1: Biopharm ── -->
-            <div class="app-card">
-              <div class="app-company">Biopharm R&amp;D Lab</div>
-              <div class="app-offer text-green-l">Chemoinformatics PFE</div>
-              <div class="app-meta">Algiers · 38,000 DZD</div>
-              <!-- Scheduled interview date/time -->
-              <div class="app-interview-time">📅 Nov 12, 10:30 AM</div>
-              <!-- Primary CTA: opens the video interview room -->
-              <a href="#" class="btn-primary mt-8 w-full"
-                 style="padding:11px; font-size:13px; border-radius:21px; text-align:center;">
-                Join Video Room ↗
-              </a>
-            </div><!-- /app-card -->
-
-            <!-- ── Interview card 2: Djezzy ── -->
-            <div class="app-card">
-              <div class="app-company">Djezzy (OTA)</div>
-              <div class="app-offer text-accent">5G Core Network AI</div>
-              <div class="app-meta">Algiers · 40,000 DZD</div>
-              <div class="app-interview-time">📅 Nov 15, 02:00 PM</div>
-              <a href="#" class="btn-primary mt-8 w-full"
-                 style="padding:11px; font-size:13px; border-radius:21px; text-align:center;">
-                Join Video Room ↗
-              </a>
-            </div><!-- /app-card -->
-
-          </div><!-- /kanban-column: Interviewing -->
-
-
-          <!-- ══════════════════════════════════════════════════════════
-               COLUMN 3 — OFFER RECEIVED
-               Student has an official offer pending acceptance/decline
-               ══════════════════════════════════════════════════════════ -->
-          <div class="kanban-column">
-
-            <!-- Column header: orange/coral dot = action required -->
+          <!-- COLUMN 3 — OFFER RECEIVED -->
+          <div class="kanban-column" id="col-offer">
             <div class="kanban-column-header">
-              <div class="kanban-dot" style="background:#FF633E;"></div><!-- Orange dot -->
-              <div class="kanban-col-title">Offer Received (1)</div>
+              <div class="kanban-dot" style="background:#FF633E;"></div>
+              <div class="kanban-col-title">Offer Received (<span id="count-offer">1</span>)</div>
             </div>
+            <div class="kanban-cards"></div>
+          </div>
 
-            <!-- ── Offer card: Sonelgaz ── -->
-            <div class="app-card">
-              <div class="app-company">Sonelgaz Automation</div>
-              <div class="app-offer text-amber">Smart Grid SCADA PFE</div>
-              <div class="app-meta">Constantine · 38,000 DZD</div>
-              <!-- Green text indicates the official offer letter is ready -->
-              <div class="app-date font-700" style="color:#48A886;">Official Letter Ready</div>
-              <!-- Urgency notice: offer expires soon -->
-              <div class="app-date">Expires in 4 days</div>
-              <!-- Primary action: open and review the official offer letter -->
-              <a href="#" class="btn-primary mt-8 w-full"
-                 style="padding:11px; font-size:13px; border-radius:21px; text-align:center;">
-                Review Offer Letter ↗
-              </a>
-              <!-- Secondary action: politely decline the offer -->
-              <button class="btn-ghost mt-8 w-full" style="padding:10px; font-size:12px;">
-                Decline Politely
-              </button>
-            </div><!-- /app-card -->
-
-          </div><!-- /kanban-column: Offer Received -->
-
-
-          <!-- ══════════════════════════════════════════════════════════
-               COLUMN 4 — SIGNED & SEALED
-               Convention is fully signed and certified by the rectorate
-               ══════════════════════════════════════════════════════════ -->
-          <div class="kanban-column">
-
-            <!-- Column header: green dot = completed/success state -->
+          <!-- COLUMN 4 — SIGNED & SEALED -->
+          <div class="kanban-column" id="col-signed">
             <div class="kanban-column-header">
-              <div class="kanban-dot" style="background:#059669;"></div><!-- Green dot -->
-              <div class="kanban-col-title">Signed &amp; Sealed (1)</div>
+              <div class="kanban-dot" style="background:#059669;"></div>
+              <div class="kanban-col-title">Signed & Sealed (<span id="count-signed">1</span>)</div>
             </div>
-
-            <!-- ── Accepted & signed card: Sonatrach ──
-                 CSS class "accepted" adds a green left-border accent -->
-            <div class="app-card accepted">
-
-              <!-- Card header row: green checkmark circle + company name + role -->
-              <div class="flex items-center gap-12 mb-8">
-                <!-- Circular green checkmark icon -->
-                <div style="width:36px; height:36px; border-radius:50%; background:#059669;
-                            display:flex; align-items:center; justify-content:center;
-                            font-size:16px; font-weight:900; color:#fff; flex-shrink:0;">✓</div>
-                <div>
-                  <div class="app-company">Sonatrach R&amp;D</div>
-                  <div class="app-offer text-accent">Seismic 3D Deep Learning</div>
-                </div>
-              </div>
-
-              <div class="app-meta">Boumerdès · 45,000 DZD</div>
-              <!-- Convention reference number -->
-              <div class="app-date text-green font-700">Convention #DZ-SH-2026</div>
-              <!-- Rectorate certification status -->
-              <div class="data-value" style="font-size:12px;">Rectorate Certified ✓</div>
-
-              <!-- Primary CTA: download the certified PDF convention -->
-              <a href="#" class="btn-primary mt-12 w-full"
-                 style="padding:12px; font-size:13px; border-radius:22px; text-align:center;">
-                Download Certified PDF ↗
-              </a>
-              <!-- Secondary action: view full contract details -->
-              <button class="btn-ghost mt-8 w-full" style="padding:10px; font-size:12px;">
-                View Contract Details
-              </button>
-
-            </div><!-- /app-card.accepted -->
-
-          </div><!-- /kanban-column: Signed & Sealed -->
+            <div class="kanban-cards"></div>
+          </div>
 
         </div><!-- /kanban-board -->
 
@@ -265,5 +133,11 @@
 
   </div><!-- /page-wrapper -->
 
+    <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/student.js" defer></script>
 </body>
 </html>
+
+
+

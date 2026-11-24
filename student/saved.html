@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <!-- ============================================================
-       HEAD — Character set, viewport, SEO description, and title
+       HEAD â€” Character set, viewport, SEO description, and title
        ============================================================ -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,17 +10,17 @@
   <title>Saved Internships | finDZ</title>
 
   <!-- Shared student stylesheet (Spatial Dark Glass design) -->
-  <link rel="stylesheet" href="../css/student.css">
+  <link rel="stylesheet" href="css/student.css">
 </head>
 <body>
 
   <!-- ============================================================
-       PAGE WRAPPER — Full-height flex container: sidebar + main
+       PAGE WRAPPER â€” Full-height flex container: sidebar + main
        ============================================================ -->
   <div class="page-wrapper">
 
     <!-- ============================================================
-         SIDEBAR — Persistent navigation rail on the left
+         SIDEBAR â€” Persistent navigation rail on the left
          ============================================================ -->
     <aside class="sidebar">
 
@@ -29,8 +29,8 @@
         <div class="logo-text">fin<span class="logo-dz">DZ</span><span class="logo-badge">ALGERIA</span></div>
       </div>
 
-      <!-- Portal identity badge — confirms MESRS verification status -->
-      <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
+      <!-- Portal identity badge â€” confirms MESRS verification status -->
+      <div class="sidebar-role-badge">STUDENT PORTAL â€” MESRS VERIFIED</div>
 
       <!-- Primary navigation links; "active" marks the current page -->
       <nav class="sidebar-nav" aria-label="Student navigation">
@@ -48,19 +48,19 @@
         <div class="user-avatar">MA</div>
         <div class="user-info">
           <div class="user-name">Mazouz Abdelkodousse</div>
-          <div class="user-sub">ENSIA — 2nd Year AI</div>
+          <div class="user-sub">ENSIA â€” 2nd Year AI</div>
         </div>
       </div>
 
     </aside><!-- /sidebar -->
 
     <!-- ============================================================
-         MAIN WRAPPER — Top header + scrollable content area
+         MAIN WRAPPER â€” Top header + scrollable content area
          ============================================================ -->
     <div class="main-wrapper">
 
       <!-- ============================================================
-           TOP HEADER — Page title, search bar, and quick-action button
+           TOP HEADER â€” Page title, search bar, and quick-action button
            ============================================================ -->
       <header class="top-header">
 
@@ -80,12 +80,12 @@
       </header><!-- /top-header -->
 
       <!-- ============================================================
-           MAIN CONTENT — Bookmarked internship list
+           MAIN CONTENT â€” Bookmarked internship list
            ============================================================ -->
       <main class="content">
 
         <!-- ============================================================
-             GLASS CARD — Wraps the entire saved-internships list
+             GLASS CARD â€” Wraps the entire saved-internships list
              p-32 adds 32 px internal padding via the utility class
              ============================================================ -->
         <div class="card p-32">
@@ -93,7 +93,7 @@
           <!-- Card heading row: title on the left, browse link on the right -->
           <div class="flex items-center justify-between mb-24">
             <div>
-              <h2 class="section-title">Bookmarked Opportunities (4)</h2>
+              <h2 class="section-title">Bookmarked Opportunities (<span id="saved-count">4</span>)</h2>
               <!-- Reminder to check requirements before deadlines -->
               <p class="section-subtitle" style="margin-bottom:0;">Review admission requirements before deadlines expire.</p>
             </div>
@@ -101,85 +101,8 @@
             <a href="internships.html" class="btn-ghost" style="padding:10px 20px; font-size:13px;">Browse More Offers</a>
           </div>
 
-          <!-- ============================================================
-               SAVED ROW 1 — Sonatrach (urgent: 3 days left)
-               Deadline text is styled in warm coral to signal urgency.
-               ============================================================ -->
-          <div class="saved-row">
-            <!-- Company initials avatar with Sonatrach blue background -->
-            <div class="company-avatar" style="background:#2563EB;">SH</div>
-
-            <!-- Offer details: company, role, location, and deadline -->
-            <div class="saved-info">
-              <div class="saved-company">Sonatrach Exploration &amp; Production · Central Geophysics Lab</div>
-              <div class="saved-offer text-accent">Deep Learning for 3D Seismic Fault Segmentation · 45,000 DZD/month</div>
-              <div class="saved-deadline">📍 Boumerdès &nbsp;·&nbsp; ⏰ Deadline: <strong style="color:#F5B69E;">3 Days Left (Nov 11, 2026)</strong></div>
-            </div>
-
-            <!-- Action buttons: apply or remove bookmark -->
-            <div class="flex gap-8">
-              <a href="internship-details.html" class="btn-primary" style="padding:11px 20px; font-size:13px;">Apply Now ↗</a>
-              <button class="btn-ghost" style="padding:11px 16px; font-size:13px;" title="Remove from saved">✕</button>
-            </div>
-          </div><!-- /saved-row 1 -->
-
-          <!-- ============================================================
-               SAVED ROW 2 — Biopharm (8 days left)
-               ============================================================ -->
-          <div class="saved-row">
-            <!-- Company initials avatar with Biopharm green background -->
-            <div class="company-avatar" style="background:#059669;">BP</div>
-
-            <div class="saved-info">
-              <div class="saved-company">Biopharm R&amp;D Division · Chemoinformatics &amp; Molecular Modeling</div>
-              <div class="saved-offer text-green-l">PFE: Machine Learning for Drug Formulation · 38,000 DZD/month</div>
-              <div class="saved-deadline">📍 Algiers (Oued Smar) &nbsp;·&nbsp; ⏰ Deadline: <strong>8 Days Left (Nov 16, 2026)</strong></div>
-            </div>
-
-            <div class="flex gap-8">
-              <a href="internship-details.html" class="btn-primary" style="padding:11px 20px; font-size:13px;">Apply Now ↗</a>
-              <button class="btn-ghost" style="padding:11px 16px; font-size:13px;" title="Remove from saved">✕</button>
-            </div>
-          </div><!-- /saved-row 2 -->
-
-          <!-- ============================================================
-               SAVED ROW 3 — Djezzy (12 days left)
-               ============================================================ -->
-          <div class="saved-row">
-            <!-- Company initials avatar with Djezzy red background -->
-            <div class="company-avatar" style="background:#E11D48;">DJ</div>
-
-            <div class="saved-info">
-              <div class="saved-company">Djezzy (Optimum Telecom Algérie) · 5G Intelligent Core Network</div>
-              <div class="saved-offer text-accent">PFE: Autonomous Traffic Steering &amp; Network Slicing · 40,000 DZD/month</div>
-              <div class="saved-deadline">📍 Algiers (Dar El Beïda) &nbsp;·&nbsp; ⏰ Deadline: <strong>12 Days Left (Nov 20, 2026)</strong></div>
-            </div>
-
-            <div class="flex gap-8">
-              <a href="internship-details.html" class="btn-primary" style="padding:11px 20px; font-size:13px;">Apply Now ↗</a>
-              <button class="btn-ghost" style="padding:11px 16px; font-size:13px;" title="Remove from saved">✕</button>
-            </div>
-          </div><!-- /saved-row 3 -->
-
-          <!-- ============================================================
-               SAVED ROW 4 — Sonelgaz (15 days left)
-               ============================================================ -->
-          <div class="saved-row">
-            <!-- Company initials avatar with Sonelgaz amber background -->
-            <div class="company-avatar" style="background:#F59E0B;">SG</div>
-
-            <div class="saved-info">
-              <div class="saved-company">Sonelgaz Grids · Smart Substation SCADA Automation</div>
-              <div class="saved-offer text-amber">PFE: IoT Grid Anomaly Detection · 38,000 DZD/month</div>
-              <div class="saved-deadline">📍 Constantine (Ali Mendjeli) &nbsp;·&nbsp; ⏰ Deadline: <strong>15 Days Left (Nov 23, 2026)</strong></div>
-            </div>
-
-            <div class="flex gap-8">
-              <a href="internship-details.html" class="btn-primary" style="padding:11px 20px; font-size:13px;">Apply Now ↗</a>
-              <button class="btn-ghost" style="padding:11px 16px; font-size:13px;" title="Remove from saved">✕</button>
-            </div>
-          </div><!-- /saved-row 4 -->
-
+          <div id="saved-list">
+          </div>
         </div><!-- /card -->
 
       </main><!-- /content -->
@@ -188,5 +111,11 @@
 
   </div><!-- /page-wrapper -->
 
+    <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/student.js" defer></script>
 </body>
 </html>
+
+
+
