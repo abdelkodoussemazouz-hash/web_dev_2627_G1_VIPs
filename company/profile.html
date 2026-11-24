@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,13 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enterprise Corporate Dossier - finDZ Company Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
-  <!-- shared css first, then the css of this page -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/profile.css">
 </head>
 <body>
 
-  <!-- ========== SIDEBAR (same on every page) ========== -->
   <aside class="sidebar">
     <div class="logo">
       <span class="logo-text">fin<span>DZ</span></span>
@@ -40,10 +39,8 @@
     </div>
   </aside>
 
-  <!-- ========== MAIN AREA ========== -->
   <div class="main">
 
-    <!-- top bar -->
     <header class="topbar">
       <div>
         <h1>Enterprise Corporate Dossier<span>.</span></h1>
@@ -56,40 +53,37 @@
       </div>
     </header>
 
-    <!-- page content -->
     <main class="content">
 
-      <!-- header card -->
       <section class="card profile-header">
         <div class="avatar avatar-lg bg-blue">SH</div>
         <div class="profile-info">
-          <h2>Sonatrach (National Hydrocarbon Corporation)</h2>
-          <p class="tagline">Leading African Energy Group · Central Research &amp; Development Division</p>
-          <p class="address">Headquarters: Djenane El Malik, Hydra, Algiers · Operational across all 58 Wilayas</p>
-          <span class="badge badge-green">MESRS Official Corporate Partner Accreditation Validated ✓</span>
+          <h2 id="company-name">Sonatrach (National Hydrocarbon Corporation)</h2>
+          <p class="tagline" id="company-tagline">Leading African Energy Group · Central Research &amp; Development Division</p>
+          <p class="address" id="company-address">Headquarters: Djenane El Malik, Hydra, Algiers · Operational across all 58 Wilayas</p>
+          <span class="badge badge-green" id="company-accreditation">MESRS Official Corporate Partner Accreditation Validated ✓</span>
         </div>
         <a href="#" class="btn btn-coral">Edit Profile ↗</a>
       </section>
 
       <section class="profile-grid">
 
-        <!-- left column -->
         <div class="card col-wide">
           <h2>Legal &amp; Tax Compliance Information</h2>
 
           <div class="box">
             <p class="info-label">COMMERCIAL REGISTRY (CNRC)</p>
-            <p class="info-value">RC No. 00B0012345 · Algiers Central Registry</p>
+            <p class="info-value" id="company-registry">RC No. 00B0012345 · Algiers Central Registry</p>
           </div>
 
           <div class="box">
             <p class="info-label">TAX IDENTIFICATION NUMBER (NIF)</p>
-            <p class="info-value">000016001234567 · Verified Active Compliance</p>
+            <p class="info-value" id="company-nif">000016001234567 · Verified Active Compliance</p>
           </div>
 
           <div class="box">
             <p class="info-label">NATIONAL INTERNSHIP &amp; PFE POLICY</p>
-            <p class="info-text">
+            <p class="info-text" id="company-policy">
               Annual hosting of over 1,200 trainees from all 115 Algerian higher education institutions.
               Full corporate catering, Saharan base accommodation, health insurance, and joint
               academic mentorship strictly compliant with Executive Decree No. 13-306.
@@ -98,11 +92,10 @@
 
           <div class="box">
             <p class="info-label">MESRS TRI-PARTY CONVENTIONS ISSUED</p>
-            <p class="info-big">428 Tripartite Conventions Validated in 2026 across Algeria</p>
+            <p class="info-big" id="company-conventions">428 Tripartite Conventions Validated in 2026 across Algeria</p>
           </div>
         </div>
 
-        <!-- right column -->
         <div class="card col-narrow">
           <h2>University Relations Leads</h2>
 
@@ -131,5 +124,7 @@
     </main>
 
   </div>
+<script src="js/data.js"></script>
+<script src="js/profile.js"></script>
 </body>
 </html>
