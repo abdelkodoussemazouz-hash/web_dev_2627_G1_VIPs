@@ -1,0 +1,118 @@
+/* =====================================================
+   verification.css  -  ONLY FOR verification.html
+   ===================================================== */
+
+/* top: green check + title */
+.verify-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.check-big {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #059669;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.verify-top h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.verify-top p {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* the 3 document cards */
+.pillars {
+  display: flex;
+  gap: 40px;
+}
+
+.pillar {
+  flex: 1;                  /* 3 equal columns */
+  padding: 24px;
+  background: var(--glass-row);
+  border: 1.4px solid #059669;
+  border-radius: 18px;
+}
+
+.pillar-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.check-small {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #059669;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pillar h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pillar .detail {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.pillar .status {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--green);
+  margin: 14px 0 26px 0;
+}
+
+/* bottom notice */
+.stamp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 50px;
+  padding: 36px;
+  background: var(--glass-row);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+}
+
+.stamp h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.stamp p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1300px) {
+  .pillars { flex-direction: column; gap: 24px; }
+  .stamp { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 800px) {
+  .verify-top { flex-direction: column; align-items: flex-start; }
+}
