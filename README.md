@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DZ Talent Bridge (FinDZ) — Web Development Project
 
 Welcome to **DZ Talent Bridge** (FinDZ), a web platform designed to connect ENSIA students with Algerian startups, industries, and research laboratories for verified internship and PFE opportunities across Algerian Wilayas.
@@ -84,3 +85,24 @@ In accordance with Week 8 (Task 4) instructions:
 ### 4. Authentication Preparation (`Public/js/auth.js`)
 - `findAccount(username, password)`: Searches `siteData.accounts` and returns the matching account object if credentials are correct, or `undefined` otherwise.
 - Console test logs verify valid accounts (`"ahmed123"`), wrong passwords, and non-existent users without using events or `createElement`.
+=======
+# web_dev_2627_G1_VIPs
+# FinDZ – Internship and PFE Platform
+
+## Project Description
+
+FinDZ is a web platform that connects university students with Algerian companies offering internships and PFE opportunities.
+
+The platform provides different interfaces for students, companies, and administrators.
+
+## Project Structure
+
+- `index.html`: Main homepage.
+- `login.html`: Login page.
+- `register.html`: Registration page.
+- `student/`: Student interface.
+- `company/`: Company interface.
+- `admin/`: Administrator interface.
+- `js/`: JavaScript files.
+- `assets/`: Images and other resources.
+>>>>>>> origin/main

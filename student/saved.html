@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       HEAD â€” Character set, viewport, SEO description, and title
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your saved internship opportunities on finDZ.">
+  <title>Saved Internships | finDZ</title>
+
+  <!-- Shared student stylesheet (Spatial Dark Glass design) -->
+  <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       PAGE WRAPPER â€” Full-height flex container: sidebar + main
+       ============================================================ -->
+  <div class="page-wrapper">
+
+    <!-- ============================================================
+         SIDEBAR â€” Persistent navigation rail on the left
+         ============================================================ -->
+    <aside class="sidebar">
+
+      <!-- Logo / brand wordmark -->
+      <div class="sidebar-logo">
+        <div class="logo-text">fin<span class="logo-dz">DZ</span><span class="logo-badge">ALGERIA</span></div>
+      </div>
+
+      <!-- Portal identity badge â€” confirms MESRS verification status -->
+      <div class="sidebar-role-badge">STUDENT PORTAL â€” MESRS VERIFIED</div>
+
+      <!-- Primary navigation links; "active" marks the current page -->
+      <nav class="sidebar-nav" aria-label="Student navigation">
+        <a href="dashboard.html"     class="nav-item">Dashboard</a>
+        <a href="profile.html"       class="nav-item">My Profile &amp; CV</a>
+        <a href="internships.html"   class="nav-item">Internship Offers</a>
+        <a href="applications.html"  class="nav-item">My Applications</a>
+        <a href="saved.html"         class="nav-item active">Saved Internships</a>
+        <a href="messages.html"      class="nav-item">Direct Messages</a>
+        <a href="notifications.html" class="nav-item">Notifications</a>
+      </nav>
+
+      <!-- Logged-in student identity block at the bottom of the sidebar -->
+      <div class="sidebar-user">
+        <div class="user-avatar">MA</div>
+        <div class="user-info">
+          <div class="user-name">Mazouz Abdelkodousse</div>
+          <div class="user-sub">ENSIA â€” 2nd Year AI</div>
+        </div>
+      </div>
+
+    </aside><!-- /sidebar -->
+
+    <!-- ============================================================
+         MAIN WRAPPER â€” Top header + scrollable content area
+         ============================================================ -->
+    <div class="main-wrapper">
+
+      <!-- ============================================================
+           TOP HEADER â€” Page title, search bar, and quick-action button
+           ============================================================ -->
+      <header class="top-header">
+
+        <!-- Left: descriptive page title and subtitle -->
+        <div class="header-title">
+          <div class="page-title">Saved Internships &amp; Bookmarks<span>.</span></div>
+          <div class="page-subtitle">Keep track of upcoming deadlines and opportunities of interest</div>
+        </div>
+
+        <!-- Right: search input, location indicator, and primary CTA -->
+        <div class="header-controls">
+          <input type="search" class="header-search" placeholder="Search internships, roles...">
+          <span class="header-location">58 Wilayas</span>
+          <a href="internships.html" class="btn-primary">+ Apply</a>
+        </div>
+
+      </header><!-- /top-header -->
+
+      <!-- ============================================================
+           MAIN CONTENT â€” Bookmarked internship list
+           ============================================================ -->
+      <main class="content">
+
+        <!-- ============================================================
+             GLASS CARD â€” Wraps the entire saved-internships list
+             p-32 adds 32 px internal padding via the utility class
+             ============================================================ -->
+        <div class="card p-32">
+
+          <!-- Card heading row: title on the left, browse link on the right -->
+          <div class="flex items-center justify-between mb-24">
+            <div>
+              <h2 class="section-title">Bookmarked Opportunities (<span id="saved-count">4</span>)</h2>
+              <!-- Reminder to check requirements before deadlines -->
+              <p class="section-subtitle" style="margin-bottom:0;">Review admission requirements before deadlines expire.</p>
+            </div>
+            <!-- Ghost button links back to the full offer browser -->
+            <a href="internships.html" class="btn-ghost" style="padding:10px 20px; font-size:13px;">Browse More Offers</a>
+          </div>
+
+          <div id="saved-list">
+          </div>
+        </div><!-- /card -->
+
+      </main><!-- /content -->
+
+    </div><!-- /main-wrapper -->
+
+  </div><!-- /page-wrapper -->
+
+    <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/student.js" defer></script>
+</body>
+</html>
+
+
+

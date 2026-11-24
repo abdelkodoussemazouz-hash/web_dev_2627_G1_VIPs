@@ -1,0 +1,168 @@
+/* =====================================================
+   messages.css  -  ONLY FOR messages.html
+   ===================================================== */
+
+/* two columns: contacts (left) + chat (right) */
+.messages-grid {
+  display: flex;
+  gap: 35px;
+  align-items: stretch;
+}
+
+.contacts { flex: 26; }
+.chat     { flex: 74; display: flex; flex-direction: column; }
+
+/* contact list */
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 15px;
+  background: var(--glass-row);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.contact:hover {
+  border-color: var(--coral);
+}
+
+.contact.active {            /* chat that is open */
+  background: rgba(255, 99, 62, 0.12);
+  border-color: var(--coral);
+}
+
+.contact-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.contact.active .contact-name {
+  font-weight: 800;
+}
+
+.contact-role {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 3px 0;
+}
+
+.contact-last {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* chat header */
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.chat-head h2 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.chat-head p {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* messages */
+.chat-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 30px 0;
+  min-height: 380px;
+}
+
+.bubble {
+  max-width: 600px;
+  padding: 18px 24px;
+  border-radius: 18px;
+}
+
+.bubble p {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.bubble small {
+  display: block;
+  margin-top: 10px;
+  font-size: 11.5px;
+}
+
+.bubble-in {                 /* message received */
+  align-self: flex-start;
+  background: var(--glass-row);
+  border: 1px solid var(--glass-border);
+}
+
+.bubble-in small {
+  color: var(--muted);
+}
+
+.bubble-out {                /* message sent */
+  align-self: flex-end;
+  background: linear-gradient(135deg, #F5B69E, #F7C8B6);
+  color: var(--navy);
+}
+
+.bubble-out small {
+  color: rgba(20, 27, 45, 0.7);
+}
+
+/* write a reply */
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px;
+  background: var(--glass-row);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 20px;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.chat-input input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.chat-input input:focus {
+  outline: none;
+}
+
+.chat-input .btn {
+  padding: 0 34px;
+}
+
+@media (max-width: 1100px) {
+  .messages-grid { flex-direction: column; }
+  .messages-grid > div { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .bubble { max-width: 100%; }
+  .chat-input .btn { padding: 0 20px; }
+}
