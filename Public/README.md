@@ -70,3 +70,26 @@ Demonstrates Task 4 requirements:
 ## 3. Authentication Function (`js/auth.js`)
 - Function `findAccount(username, password)` returns the account object if both username and password match an entry in `siteData.accounts`, or `undefined` otherwise.
 - Tested and verified in console output.
+
+---
+
+## 4. Login Simulation (Task 5 — js/login.js)
+- Form submission intercepts the submit event with preventDefault().
+- Validates credentials using indAccount(username, password).
+- If credentials are invalid, an inline error message is displayed inside <p id="login-error" role="alert"> without using lert().
+- Verifies profile role against active tab (Student vs Enterprise) and redirects to:
+  - ../student/dashboard.html for Student accounts.
+  - ../company/dashboard.html for Enterprise accounts.
+
+---
+
+## 5. Registration Simulation (Task 6 — js/signup.js)
+- **Validation Rules**:
+  1. **Password Length**: Passwords must be at least 6 characters long.
+  2. **Password Confirmation**: Password and Confirm Password fields must match.
+  3. **Unique Email**: The email must not already exist in siteData.accounts.
+- **Submission Action**:
+  - Valid registration pushes a new account object to siteData.accounts.
+  - Automatically redirects to the corresponding portal:
+    - ../student/dashboard.html for new students.
+    - ../company/dashboard.html for new enterprises.
