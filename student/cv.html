@@ -1,228 +1,224 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ============================================================
-       HEAD â€” Page metadata, viewport settings, and stylesheet link
-       ============================================================ -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Build and export your professional CV on finDZ.">
   <title>CV Builder | finDZ</title>
-  <!-- Shared student portal stylesheet (Spatial Dark Glass design) -->
   <link rel="stylesheet" href="css/student.css">
 </head>
 <body>
 
-  <!-- ============================================================
-       PAGE WRAPPER â€” Full-height flex container: sidebar + main
-       ============================================================ -->
   <div class="page-wrapper">
 
-    <!-- ============================================================
-         SIDEBAR â€” Fixed left navigation present on every student page.
-         Only the "active" class changes depending on the current page.
-         ============================================================ -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+      <a href="dashboard.html" class="sidebar-logo" aria-label="finDZ Home">
+        <img src="../logo/official.svg" alt="finDZ Logo" class="sidebar-logo-img">
+        <span class="logo-badge" style="transform:none; margin-left:0;">ALGERIA</span>
+      </a>
 
-      <!-- Logo / brand mark -->
-      <div class="sidebar-logo">
-        <div class="logo-text">fin<span class="logo-dz">DZ</span><span class="logo-badge">ALGERIA</span></div>
-      </div>
+      <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
 
-      <!-- Portal identity badge (MESRS = Algerian Ministry of Higher Education) -->
-      <div class="sidebar-role-badge">STUDENT PORTAL â€” MESRS VERIFIED</div>
-
-      <!-- Primary navigation links -->
       <nav class="sidebar-nav" aria-label="Student navigation">
-        <a href="dashboard.html"    class="nav-item">Dashboard</a>
-        <!-- "active" marks the current page so it gets the highlighted style -->
-        <a href="profile.html"      class="nav-item active">My Profile &amp; CV</a>
-        <a href="internships.html"  class="nav-item">Internship Offers</a>
-        <a href="applications.html" class="nav-item">My Applications</a>
-        <a href="saved.html"        class="nav-item">Saved Internships</a>
-        <a href="messages.html"     class="nav-item">Direct Messages</a>
+        <a href="dashboard.html"     class="nav-item">Dashboard</a>
+        <a href="profile.html"       class="nav-item active">My Profile &amp; CV</a>
+        <a href="internships.html"   class="nav-item">Internship Offers</a>
+        <a href="applications.html"  class="nav-item">My Applications</a>
+        <a href="saved.html"         class="nav-item">Saved Internships</a>
+        <a href="messages.html"      class="nav-item">Direct Messages</a>
         <a href="notifications.html" class="nav-item">Notifications</a>
       </nav>
 
-      <!-- Logged-in user card at the bottom of the sidebar -->
       <div class="sidebar-user">
-        <div class="user-avatar">MA</div><!-- Initials avatar -->
+        <div class="user-avatar">MA</div>
         <div class="user-info">
           <div class="user-name">Mazouz Abdelkodousse</div>
-          <div class="user-sub">ENSIA â€” 2nd Year AI</div>
+          <div class="user-sub">ENSIA — 2nd Year AI</div>
         </div>
       </div>
-
     </aside><!-- /sidebar -->
 
-
-    <!-- ============================================================
-         MAIN WRAPPER â€” Scrollable right-hand content area
-         ============================================================ -->
+    <!-- MAIN WRAPPER -->
     <div class="main-wrapper">
 
-      <!-- ============================================================
-           TOP HEADER â€” Page title, search bar, location tag, CTA button
-           ============================================================ -->
+      <!-- TOP HEADER -->
       <header class="top-header">
-        <div class="header-title">
-          <div class="page-title">ATS Resume Builder<span>.</span></div>
-          <div class="page-subtitle">Export verified ATS-compliant CV with official MESRS authenticity QR stamp</div>
+        <div class="flex items-center gap-12">
+          <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
+          <div class="header-title">
+            <h1 class="page-title">ATS Resume Builder<span>.</span></h1>
+            <p class="page-subtitle">Export verified ATS-compliant CV with official MESRS authenticity QR stamp</p>
+          </div>
         </div>
         <div class="header-controls">
-          <input type="search" class="header-search" placeholder="Search internships, roles...">
-          <span class="header-location">Wilaya 16 â€” Algiers</span>
+          <input type="search" class="header-search" placeholder="Search internships, roles..." aria-label="Search">
+          <span class="header-location">Wilaya 16 — Algiers</span>
           <a href="internships.html" class="btn-primary">+ Apply</a>
         </div>
       </header><!-- /top-header -->
 
-
-      <!-- ============================================================
-           MAIN CONTENT â€” CV Builder split layout
-           Left  â†’ section editor form
-           Right â†’ live A4 CV preview
-           ============================================================ -->
+      <!-- MAIN CONTENT -->
       <main class="content">
-
-        <!-- cv-layout: CSS grid with two columns â€” 600px editor | 1fr preview -->
         <div class="cv-layout">
 
-          <!-- ========================================================
-               LEFT COLUMN â€” Resume Section Editor Panel
-               Students fill in their information using tabbed forms.
-               ======================================================== -->
+          <!-- LEFT COLUMN: Resume Section Editor Panel -->
           <div class="card p-28">
-            <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center justify-between mb-8" style="gap: 10px; flex-wrap: wrap;">
               <h2 class="section-title" style="margin-bottom: 0;">Resume Sections Editor</h2>
-              <a href="profile.html" class="btn-ghost" style="padding: 6px 14px; font-size: 12px;">â† View Profile</a>
+              <a href="profile.html" class="btn-ghost" style="padding: 6px 14px; font-size: 12px;">← View Profile</a>
             </div>
-            <p class="section-subtitle">Configure your professional profile sections.</p>
+            <p class="section-subtitle">Configure your professional profile sections. Changes update your live preview &amp; profile.</p>
 
-            <!-- Tab switcher â€” each tab reveals a different form group -->
-            <div class="tab-bar mb-24">
-              <button class="tab-btn active">Contact</button>
-              <button class="tab-btn">Education</button>
-              <button class="tab-btn">Projects</button>
-              <button class="tab-btn">Skills</button>
+            <!-- Tab switcher -->
+            <div class="tab-bar mb-24" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="contact" role="tab">Contact</button>
+              <button type="button" class="tab-btn" data-tab="education" role="tab">Education</button>
+              <button type="button" class="tab-btn" data-tab="projects" role="tab">Projects</button>
+              <button type="button" class="tab-btn" data-tab="skills" role="tab">Skills</button>
             </div>
 
-            <!-- Contact tab form fields -->
-            <div class="flex flex-col gap-20">
-
-              <!-- Full name field -->
+            <!-- TAB 1: Contact -->
+            <div class="cv-tab-panel flex flex-col gap-20" id="tab-contact">
               <div class="form-group">
-                <label class="form-label">Full Name</label>
-                <input type="text" class="form-input" value="Mazouz Abdelkodousse" placeholder="Your full name">
+                <label class="form-label" for="cv-name">Full Name</label>
+                <input type="text" id="cv-name" class="form-input" value="Mazouz Abdelkodousse" placeholder="Your full name" required>
               </div>
 
-              <!-- Professional headline (kept short for ATS scanners) -->
               <div class="form-group">
-                <label class="form-label">Headline Title (ATS Optimized)</label>
-                <input type="text" class="form-input" value="M2 Artificial Intelligence &amp; Data Science Candidate" placeholder="Your professional headline">
+                <label class="form-label" for="cv-headline">Headline Title (ATS Optimized)</label>
+                <input type="text" id="cv-headline" class="form-input" value="M2 Artificial Intelligence &amp; Data Science Candidate" placeholder="Your professional headline" required>
               </div>
 
-              <!-- Free-text professional summary / objective statement -->
               <div class="form-group">
-                <label class="form-label">Professional Summary</label>
-                <textarea class="form-textarea" placeholder="Write a short professional summary...">Master candidate in AI at ENSIA (The National Higher School of AI) specializing in 3D computer vision and graph neural networks. Actively pursuing graduation PFE internship at Sonatrach R&amp;D with full MESRS tripartite convention.</textarea>
+                <label class="form-label" for="cv-summary">Professional Summary</label>
+                <textarea id="cv-summary" class="form-textarea" placeholder="Write a short professional summary...">Master candidate in AI at ENSIA (The National Higher School of AI) specializing in 3D computer vision and graph neural networks. Actively pursuing graduation PFE internship at Sonatrach R&amp;D with full MESRS tripartite convention.</textarea>
               </div>
 
-              <!-- University / institution -->
               <div class="form-group">
-                <label class="form-label">Academic Institution</label>
-                <input type="text" class="form-input" value="ENSIA (The National Higher School of AI, Algiers)" placeholder="Your university">
+                <label class="form-label" for="cv-institution">Academic Institution</label>
+                <input type="text" id="cv-institution" class="form-input" value="ENSIA (The National Higher School of AI, Algiers)" placeholder="Your university" required>
               </div>
 
-              <!-- Institutional email (.dz domain convention in Algeria) -->
               <div class="form-group">
-                <label class="form-label">Email Address</label>
-                <input type="email" class="form-input" value="abdelkodousse.mazouz@ensia.edu.dz" placeholder="your@email.dz">
+                <label class="form-label" for="cv-email">Email Address</label>
+                <input type="email" id="cv-email" class="form-input" value="abdelkodousse.mazouz@ensia.edu.dz" placeholder="your@email.dz" required>
               </div>
 
-              <!-- Algerian phone number (+213 country code) -->
               <div class="form-group">
-                <label class="form-label">Phone Number</label>
-                <input type="tel" class="form-input" value="+213 (0) 550 12 34 56" placeholder="+213 ...">
+                <label class="form-label" for="cv-phone">Phone Number</label>
+                <input type="tel" id="cv-phone" class="form-input" value="+213 (0) 550 12 34 56" placeholder="+213 ...">
               </div>
+            </div>
 
-              <!-- Save / sync button â€” updates the live preview on the right -->
-              <button class="btn-primary w-full" style="padding: 15px;">
-                Save &amp; Update Live Preview â†—
-              </button>
+            <!-- TAB 2: Education -->
+            <div class="cv-tab-panel flex flex-col gap-20" id="tab-education" style="display:none;">
+              <div class="form-group">
+                <label class="form-label" for="cv-edu1-title">Current Degree</label>
+                <input type="text" id="cv-edu1-title" class="form-input" value="Master in Artificial Intelligence &amp; Data Science">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cv-edu1-detail">GPA, Rank &amp; Major</label>
+                <input type="text" id="cv-edu1-detail" class="form-input" value="GPA: 16.85/20 · Rank: 2nd / 120 Students · Major: Deep Learning">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cv-edu2-title">Previous Degree</label>
+                <input type="text" id="cv-edu2-title" class="form-input" value="Licence (Bachelor) in Computer Science">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cv-edu2-detail">Mention &amp; Faculty</label>
+                <input type="text" id="cv-edu2-detail" class="form-input" value="ENSIA (The National Higher School of AI) · Mention Très Bien (16.40/20)">
+              </div>
+            </div>
 
-            </div><!-- /contact form fields -->
+            <!-- TAB 3: Projects -->
+            <div class="cv-tab-panel flex flex-col gap-20" id="tab-projects" style="display:none;">
+              <div class="form-group">
+                <label class="form-label" for="cv-proj-title">Flagship Project / PFE Title</label>
+                <input type="text" id="cv-proj-title" class="form-input" value="3D Seismic Fault Segmentation with Graph Neural Networks (Sonatrach PFE)">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cv-proj-b1">Key Achievement 1</label>
+                <textarea id="cv-proj-b1" class="form-textarea" style="min-height:80px;">Designed end-to-end PyTorch GNN pipeline processing 200GB+ 3D seismic cubes.</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cv-proj-b2">Key Achievement 2</label>
+                <textarea id="cv-proj-b2" class="form-textarea" style="min-height:80px;">Outperformed U-Net baselines by +4.2% IoU score on Saharan field surveys.</textarea>
+              </div>
+            </div>
+
+            <!-- TAB 4: Skills -->
+            <div class="cv-tab-panel flex flex-col gap-20" id="tab-skills" style="display:none;">
+              <div class="form-group">
+                <label class="form-label" for="cv-skill-langs">Programming Languages</label>
+                <input type="text" id="cv-skill-langs" class="form-input" value="Python, C++, SQL">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cv-skill-fw">AI &amp; Engineering Frameworks</label>
+                <input type="text" id="cv-skill-fw" class="form-input" value="PyTorch, PyTorch Geometric, OpenCV">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cv-skill-tools">Tools &amp; Infrastructure</label>
+                <input type="text" id="cv-skill-tools" class="form-input" value="Docker, Git, MLflow, PostgreSQL">
+              </div>
+            </div>
+
+            <button type="button" id="cv-save-btn" class="btn-primary w-full mt-20" style="padding: 15px;">
+              Save &amp; Update Live Preview ↗
+            </button>
           </div><!-- /left editor card -->
 
-
-          <!-- ========================================================
-               RIGHT COLUMN â€” Live A4 CV Preview
-               Displays a white "paper" card styled like a real CV.
-               ======================================================== -->
+          <!-- RIGHT COLUMN: Live A4 CV Preview -->
           <div>
-
-            <!-- cv-preview: white A4-style card with print-ready layout -->
             <div class="cv-preview">
 
-              <!-- CV Header: name, headline, contact line -->
-              <h1>MAZOUZ ABDELKODOUSSE</h1>
-              <p class="cv-headline">AI Research Candidate Â· ENSIA (The National Higher School of AI)</p>
-              <p class="cv-contact">abdelkodousse.mazouz@ensia.edu.dz Â· +213 (0) 550 12 34 56 Â· Algiers, Algeria</p>
+              <h2 id="cv-preview-name" style="font-size:28px; font-weight:900; letter-spacing:-0.5px; color:#0A0F1D; margin-bottom:4px;">MAZOUZ ABDELKODOUSSE</h2>
+              <p class="cv-headline" id="cv-preview-headline">M2 Artificial Intelligence &amp; Data Science Candidate · ENSIA</p>
+              <p class="cv-contact" id="cv-preview-contact">abdelkodousse.mazouz@ensia.edu.dz · +213 (0) 550 12 34 56 · Algiers, Algeria</p>
 
-              <!-- Visual separator between header and body -->
               <hr class="cv-divider">
 
-
-              <!-- ---- EDUCATION SECTION ---- -->
+              <!-- EDUCATION -->
               <h3 class="cv-section-title">Education</h3>
               <hr class="cv-section-line">
 
-              <!-- Master's degree entry -->
               <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
-                <p class="cv-entry-title">Master in Artificial Intelligence &amp; Data Science</p>
-                <span style="font-size:12px; color:#64748B;">2024 â€“ 2026</span>
+                <p class="cv-entry-title" id="cv-preview-edu1-title">Master in Artificial Intelligence &amp; Data Science</p>
+                <span style="font-size:12px; color:#64748B;">2024 – 2026</span>
               </div>
-              <p class="cv-entry-school">ENSIA (The National Higher School of Artificial Intelligence)</p>
-              <p class="cv-entry-detail" style="margin-bottom:16px;">GPA: 16.85/20 Â· Rank: 2nd / 120 Students Â· Major: Deep Learning</p>
+              <p class="cv-entry-school" id="cv-preview-institution">ENSIA (The National Higher School of AI, Algiers)</p>
+              <p class="cv-entry-detail" id="cv-preview-edu1-detail" style="margin-bottom:16px;">GPA: 16.85/20 · Rank: 2nd / 120 Students · Major: Deep Learning</p>
 
-              <!-- Bachelor's degree entry -->
               <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
-                <p class="cv-entry-title">Licence (Bachelor) in Computer Science</p>
-                <span style="font-size:12px; color:#64748B;">2021 â€“ 2024</span>
+                <p class="cv-entry-title" id="cv-preview-edu2-title">Licence (Bachelor) in Computer Science</p>
+                <span style="font-size:12px; color:#64748B;">2021 – 2024</span>
               </div>
-              <p class="cv-entry-school" style="margin-bottom:16px;">ENSIA (The National Higher School of AI) Â· Faculty of Computer Science Â· Mention TrÃ¨s Bien (16.40/20)</p>
+              <p class="cv-entry-school" id="cv-preview-edu2-detail" style="margin-bottom:16px;">ENSIA (The National Higher School of AI) · Mention Très Bien (16.40/20)</p>
 
-
-              <!-- ---- PROJECTS SECTION ---- -->
+              <!-- PROJECTS -->
               <h3 class="cv-section-title" style="margin-top:16px;">Key Engineering &amp; Research Projects</h3>
               <hr class="cv-section-line">
 
-              <!-- PFE (graduation project) entry with Sonatrach â€” Algeria's national energy company -->
-              <p class="cv-entry-title">3D Seismic Fault Segmentation with Graph Neural Networks (Sonatrach PFE)</p>
-              <p class="cv-bullet">Designed end-to-end PyTorch GNN pipeline processing 200GB+ 3D seismic cubes.</p>
-              <p class="cv-bullet" style="margin-bottom:16px;">Outperformed U-Net baselines by +4.2% IoU score on Saharan field surveys.</p>
+              <p class="cv-entry-title" id="cv-preview-proj-title">3D Seismic Fault Segmentation with Graph Neural Networks (Sonatrach PFE)</p>
+              <p class="cv-bullet" id="cv-preview-proj-b1">Designed end-to-end PyTorch GNN pipeline processing 200GB+ 3D seismic cubes.</p>
+              <p class="cv-bullet" id="cv-preview-proj-b2" style="margin-bottom:16px;">Outperformed U-Net baselines by +4.2% IoU score on Saharan field surveys.</p>
 
-
-              <!-- ---- TECHNICAL SKILLS SECTION ---- -->
+              <!-- TECHNICAL SKILLS -->
               <h3 class="cv-section-title" style="margin-top:16px;">Technical Skills</h3>
               <hr class="cv-section-line">
 
-              <!-- Skills grouped by category for ATS keyword parsing -->
-              <p style="font-size:12px; color:#334155; margin-bottom:4px;"><strong>Languages:</strong> Python, C++, SQL</p>
-              <p style="font-size:12px; color:#334155; margin-bottom:4px;"><strong>Frameworks:</strong> PyTorch, PyTorch Geometric, OpenCV</p>
-              <p style="font-size:12px; color:#334155; margin-bottom:16px;"><strong>Tools:</strong> Docker, Git, MLflow, PostgreSQL</p>
+              <p style="font-size:12px; color:#334155; margin-bottom:4px;"><strong>Languages:</strong> <span id="cv-preview-langs">Python, C++, SQL</span></p>
+              <p style="font-size:12px; color:#334155; margin-bottom:4px;"><strong>Frameworks:</strong> <span id="cv-preview-fw">PyTorch, PyTorch Geometric, OpenCV</span></p>
+              <p style="font-size:12px; color:#334155; margin-bottom:16px;"><strong>Tools:</strong> <span id="cv-preview-tools">Docker, Git, MLflow, PostgreSQL</span></p>
 
-
-              <!-- ---- QR / EXPORT STRIP ---- -->
-              <!-- Strip at the bottom: QR placeholder, verification text, PDF export button -->
+              <!-- QR / EXPORT STRIP -->
               <div class="cv-qr-strip">
-                <!-- Placeholder box where the MESRS QR code will render -->
                 <div class="cv-qr-box"></div>
                 <div>
-                  <p class="cv-qr-title">MESRS OFFICIAL VERIFIED RESUME Â· 2026</p>
+                  <p class="cv-qr-title">MESRS OFFICIAL VERIFIED RESUME · 2026</p>
                   <p class="cv-qr-sub">Scan to verify authentic academic cursus via central PROGRES ledger.</p>
                 </div>
-                <!-- Triggers PDF generation / download -->
-                <button class="btn-cv-export">Export PDF â†—</button>
+                <button type="button" id="cv-export-btn" class="btn-cv-export">Export PDF ↗</button>
               </div>
 
             </div><!-- /cv-preview -->
@@ -234,10 +230,7 @@
     </div><!-- /main-wrapper -->
   </div><!-- /page-wrapper -->
 
-    <script src="js/data.js" defer></script>
-  <script src="js/auth.js" defer></script>
+  <script src="js/data.js" defer></script>
   <script src="js/student.js" defer></script>
 </body>
 </html>
-
-
