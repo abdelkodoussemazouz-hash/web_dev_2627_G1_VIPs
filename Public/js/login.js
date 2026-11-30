@@ -51,21 +51,53 @@ function setupLoginForm() {
     // Call the authentication helper from auth.js
     const matchedAccount = findAccount(username, password);
 
-    if (matchedAccount) {
-      // Clear any previous error and navigate to home page
-      if (errorElement) {
-        errorElement.textContent = "";
-        errorElement.style.display = "none";
-      }
-      window.location.href = "home.html";
-    } else {
-      // Display error message without using browser alert()
+    // Check if credentials are incorrect
+    if (!matchedAccount) {
       if (errorElement) {
         errorElement.textContent = "Invalid username or password. Please try again.";
         errorElement.style.display = "block";
       }
       passwordInput.value = "";
       passwordInput.focus();
+      return;
+    }
+
+    // Check which profile tab is active (Student or Enterprise)
+    const activeTab = document.querySelector(".tab.is-active");
+    const isStudentTab = activeTab ? activeTab.textContent.includes("Student") : true;
+
+    // Reject if trying to log in under Student tab with a non-student account
+    if (isStudentTab && matchedAccount.role !== "student") {
+      if (errorElement) {
+        errorElement.textContent = "Access denied: This account is not a student account.";
+        errorElement.style.display = "block";
+      }
+      passwordInput.value = "";
+      passwordInput.focus();
+      return;
+    }
+
+    // Reject if trying to log in under Enterprise tab with a non-enterprise account
+    if (!isStudentTab && matchedAccount.role !== "company") {
+      if (errorElement) {
+        errorElement.textContent = "Access denied: This account is not an enterprise account.";
+        errorElement.style.display = "block";
+      }
+      passwordInput.value = "";
+      passwordInput.focus();
+      return;
+    }
+
+    // Clear any previous error and redirect to the dashboard
+    if (errorElement) {
+      errorElement.textContent = "";
+      errorElement.style.display = "none";
+    }
+
+    if (matchedAccount.role === "student") {
+      window.location.href = "../student/dashboard.html";
+    } else {
+      window.location.href = "../company/dashboard.html";
     }
   });
 }
