@@ -57,13 +57,56 @@
 
       <section class="card profile-header">
         <div class="avatar avatar-lg bg-blue">SH</div>
+
         <div class="profile-info">
           <h2 id="company-name">Sonatrach (National Hydrocarbon Corporation)</h2>
           <p class="tagline" id="company-tagline">Leading African Energy Group · Central Research &amp; Development Division</p>
           <p class="address" id="company-address">Headquarters: Djenane El Malik, Hydra, Algiers · Operational across all 58 Wilayas</p>
           <span class="badge badge-green" id="company-accreditation">MESRS Official Corporate Partner Accreditation Validated ✓</span>
         </div>
-        <a href="#" class="btn btn-coral">Edit Profile ↗</a>
+
+        <button type="button" id="edit-profile-btn" class="btn btn-coral">
+          Edit Profile
+        </button>
+      </section>
+
+      <section class="card form-section" id="profile-form-section" style="display: none;">
+        <h2>Edit Company Information</h2>
+        <p>Update your company's information.</p>
+
+        <form id="profile-form">
+
+          <div class="form-field">
+            <label for="edit-name">Company Full Name</label>
+            <input type="text" id="edit-name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-tagline">Company Tagline</label>
+            <input type="text" id="edit-tagline" required>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-city">City</label>
+            <input type="text" id="edit-city" required>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-headquarters">Headquarters</label>
+            <input type="text" id="edit-headquarters" required>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-area">Operational Area</label>
+            <input type="text" id="edit-area" required>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-coral">Save Changes</button>
+            <button type="button" id="cancel-edit-btn" class="btn">Cancel</button>
+          </div>
+
+        </form>
       </section>
 
       <section class="profile-grid">
@@ -99,32 +142,50 @@
         <div class="card col-narrow">
           <h2>University Relations Leads</h2>
 
-          <div class="box lead">
-            <div class="avatar avatar-md bg-blue">NB</div>
-            <div>
-              <p class="lead-name">Nadia Benali</p>
-              <p class="lead-role text-coral">Head of Academic Partnerships</p>
-              <p class="lead-email">nadia.benali@sonatrach.dz</p>
-            </div>
-          </div>
+          <div id="leads-list"></div>
 
-          <div class="box lead">
-            <div class="avatar avatar-md bg-green">AT</div>
-            <div>
-              <p class="lead-name">Dr. Amine Taleb</p>
-              <p class="lead-role text-green">R&amp;D AI Lab Director (Boumerdès)</p>
-              <p class="lead-email">amine.taleb@sonatrach.dz</p>
-            </div>
-          </div>
+          <button type="button" id="add-lead-btn" class="btn btn-coral btn-large btn-block">
+            + Add Department Lead
+          </button>
 
-          <a href="#" class="btn btn-coral btn-large btn-block">+ Add Department Lead ↗</a>
+          <form id="lead-form" class="form-section" style="display: none;">
+
+            <h3>Add Department Lead</h3>
+
+            <div class="form-field">
+              <label for="lead-name">Full Name</label>
+              <input type="text" id="lead-name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="lead-role">Job Title / Role</label>
+              <input type="text" id="lead-role" required>
+            </div>
+
+            <div class="form-field">
+              <label for="lead-email">Email Address</label>
+              <input type="email" id="lead-email" required>
+            </div>
+
+            <div class="form-field">
+              <label for="lead-department">Department</label>
+              <input type="text" id="lead-department" required>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-coral">Add Lead</button>
+              <button type="button" id="cancel-lead-btn" class="btn">Cancel</button>
+            </div>
+
+          </form>
         </div>
 
       </section>
     </main>
 
   </div>
-<script src="js/data.js"></script>
-<script src="js/profile.js"></script>
+
+  <script src="js/data.js"></script>
+  <script src="js/profile.js"></script>
 </body>
 </html>
