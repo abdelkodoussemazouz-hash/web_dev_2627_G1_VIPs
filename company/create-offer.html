@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,13 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Post New PFE / Internship Offer - finDZ Company Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
-  <!-- shared css first, then the css of this page -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/create-offer.css">
 </head>
 <body>
-
-  <!-- ========== SIDEBAR (same on every page) ========== -->
   <aside class="sidebar">
     <div class="logo">
       <span class="logo-text">fin<span>DZ</span></span>
@@ -40,10 +38,7 @@
     </div>
   </aside>
 
-  <!-- ========== MAIN AREA ========== -->
   <div class="main">
-
-    <!-- top bar -->
     <header class="topbar">
       <div>
         <h1>Post New PFE / Internship Offer<span>.</span></h1>
@@ -56,13 +51,10 @@
       </div>
     </header>
 
-    <!-- page content -->
     <main class="content">
-
       <section class="card form-card">
         <h2>PFE Offer Details &amp; Academic Requirements</h2>
 
-        <!-- the 4 steps -->
         <div class="stepper">
           <div class="step active">1. Mission Overview</div>
           <div class="step">2. Academic Criteria</div>
@@ -70,7 +62,7 @@
           <div class="step">4. Review &amp; Publish</div>
         </div>
 
-        <form>
+        <form id="create-offer-form">
           <div class="form-row">
             <div class="form-group">
               <label for="title">INTERNSHIP / PFE SUBJECT TITLE</label>
@@ -124,7 +116,8 @@
         </form>
       </section>
     </main>
-
   </div>
+<script src="js/data.js"></script>
+<script src="js/create-offer.js"></script>
 </body>
 </html>

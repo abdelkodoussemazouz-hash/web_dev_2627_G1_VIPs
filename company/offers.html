@@ -8,14 +8,12 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Shared CSS first, then page CSS -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/offers.css">
 </head>
 
 <body>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
 
     <div class="logo">
@@ -46,10 +44,8 @@
 
   </aside>
 
-  <!-- MAIN AREA -->
   <div class="main">
 
-    <!-- TOP BAR -->
     <header class="topbar">
 
       <div>
@@ -58,8 +54,10 @@
       </div>
 
       <div class="topbar-right">
+
         <input
           type="text"
+          id="offer-search"
           class="search-box"
           placeholder="Search internships, roles..."
         >
@@ -69,124 +67,48 @@
         <a href="create-offer.html" class="btn btn-coral">
           + Apply
         </a>
+
       </div>
 
     </header>
 
-    <!-- PAGE CONTENT -->
     <main class="content">
 
       <section class="card offers-card">
 
-        <div>
-          <h2 id="offers-heading">Current PFE Postings</h2>
-          <p id="offer-count">Loading offers...</p>
+        <div class="offers-header">
+          <div>
+            <h2 id="offers-heading">Current PFE Postings</h2>
+            <p id="offer-count">Loading offers...</p>
+          </div>
+
+          <select id="status-filter" class="search-box">
+            <option value="All">All Offers</option>
+            <option value="Active">Active</option>
+            <option value="Draft">Draft</option>
+          </select>
         </div>
 
-        <table class="table">
+        <div class="table-container">
 
-          <thead>
-            <tr>
-              <th>MISSION TITLE &amp; DEPARTMENT</th>
-              <th>APPLICANTS</th>
-              <th>STATUS</th>
-              <th>DEADLINE</th>
-              <th class="right">ACTIONS</th>
-            </tr>
-          </thead>
+          <table class="table">
 
-          <tbody>
+            <thead>
+              <tr>
+                <th>MISSION TITLE &amp; DEPARTMENT</th>
+                <th>APPLICANTS</th>
+                <th>STATUS</th>
+                <th>DEADLINE</th>
+                <th class="right">ACTIONS</th>
+              </tr>
+            </thead>
 
-            <tr class="offer-row">
-              <td>
-                <p class="offer-title">
-                  3D Seismic Fault Segmentation with Graph Neural Networks
-                </p>
-                <p class="offer-dept text-coral">
-                  Geophysics AI Lab · Boumerdès · 45,000 DZD/mo
-                </p>
-              </td>
+            <tbody id="offers-list">
+            </tbody>
 
-              <td class="offer-count">
-                42 Candidates (8 Shortlisted)
-              </td>
+          </table>
 
-              <td>
-                <span class="offer-status badge badge-green">
-                  Active · Open
-                </span>
-              </td>
-
-              <td class="offer-date">Dec 15, 2026</td>
-
-              <td class="right">
-                <a href="applicants.html" class="btn btn-coral btn-small">
-                  Review ATS ↗
-                </a>
-              </td>
-            </tr>
-
-            <tr class="offer-row">
-              <td>
-                <p class="offer-title">
-                  Reservoir Simulation Acceleration via Physics-Informed ML
-                </p>
-                <p class="offer-dept text-blue">
-                  Petroleum Engineering · Hassi Messaoud · 45,000 DZD/mo
-                </p>
-              </td>
-
-              <td class="offer-count">
-                28 Candidates (4 Shortlisted)
-              </td>
-
-              <td>
-                <span class="offer-status badge badge-green">
-                  Active · Open
-                </span>
-              </td>
-
-              <td class="offer-date">Dec 20, 2026</td>
-
-              <td class="right">
-                <a href="applicants.html" class="btn btn-coral btn-small">
-                  Review ATS ↗
-                </a>
-              </td>
-            </tr>
-
-            <tr class="offer-row">
-              <td>
-                <p class="offer-title">
-                  Automated Natural Gas Pipeline Corrosion Detection (IoT)
-                </p>
-                <p class="offer-dept text-green">
-                  Pipelines Division · Arzew / Skikda · 42,000 DZD/mo
-                </p>
-              </td>
-
-              <td class="offer-count">
-                19 Candidates (3 Shortlisted)
-              </td>
-
-              <td>
-                <span class="offer-status badge badge-green">
-                  Active · Open
-                </span>
-              </td>
-
-              <td class="offer-date">Jan 05, 2027</td>
-
-              <td class="right">
-                <a href="applicants.html" class="btn btn-coral btn-small">
-                  Review ATS ↗
-                </a>
-              </td>
-            </tr>
-
-          </tbody>
-
-        </table>
+        </div>
 
         <a href="create-offer.html" class="btn btn-coral btn-large">
           + Publish New PFE Offer ↗
@@ -198,7 +120,6 @@
 
   </div>
 
-  <!-- JavaScript: data must load before the page script -->
   <script src="js/data.js"></script>
   <script src="js/offers.js"></script>
 

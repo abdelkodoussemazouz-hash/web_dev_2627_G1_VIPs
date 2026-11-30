@@ -1,6 +1,5 @@
-/* =====================================================
-   offers.css  -  ONLY FOR offers.html
-   ===================================================== */
+
+/* Main offers card */
 
 .offers-card {
   padding: 40px;
@@ -9,6 +8,20 @@
 .offers-card h2 {
   font-size: 22px;
 }
+
+.offers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.offers-header select {
+  max-width: 180px;
+}
+
+/* Offer information */
 
 .offer-title {
   font-size: 16.5px;
@@ -31,14 +44,58 @@
   color: var(--muted);
 }
 
+/* Table */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.offers-card .table {
+  min-width: 1000px;
+}
+
+.offer-row td {
+  vertical-align: middle;
+}
+
+/* Action buttons */
+
+.offer-row .btn-small {
+  margin: 3px;
+  white-space: nowrap;
+}
+
+/* Empty search result */
+
+.empty-message {
+  text-align: center;
+  padding: 35px !important;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Publish button */
+
 .offers-card .btn-large {
   margin-top: 25px;
 }
 
-/* ---------- smaller screens ---------- */
-@media (max-width: 1100px) {
-  .offers-card { padding: 24px; }
-  .offers-card .table { min-width: 900px; }   /* table scrolls sideways */
-}
+/* Smaller screens */
 
-.offers-card .table { min-width: 900px; }
+@media (max-width: 1100px) {
+
+  .offers-card {
+    padding: 24px;
+  }
+
+  .offers-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .offers-header select {
+    max-width: 100%;
+  }
+
+}
