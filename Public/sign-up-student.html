@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="sign-up.css">
   <link rel="stylesheet" href="sign-up-student.css">
   <script src="js/data.js" defer></script>
+  <script src="js/signup.js" defer></script>
 </head>
 <body class="night">
   <div class="page">
@@ -33,12 +34,12 @@
         <h1 id="student-title" class="card__title">Create Student Account<b>.</b></h1>
         <p class="card__sub">Connect directly with leading Algerian startups, industrial groups, and PFE recruiters.</p>
 
-        <form action="#" method="post" class="signup-grid">
+        <form id="student-signup-form" class="signup-grid">
           
           <label class="field">
             <span class="field__label">Full Name</span>
             <span class="input">
-              <input type="text" placeholder="e.g. Yacine Benali" required autocomplete="name">
+              <input type="text" id="student-name" placeholder="e.g. Yacine Benali" required autocomplete="name">
             </span>
           </label>
 
@@ -100,23 +101,25 @@
           <label class="field">
             <span class="field__label">Institutional or Student Email</span>
             <span class="input">
-              <input type="email" placeholder="student@ensia.edu.dz" required autocomplete="email">
+              <input type="email" id="student-email" placeholder="student@ensia.edu.dz" required autocomplete="email">
             </span>
           </label>
 
           <label class="field">
             <span class="field__label">Create Password</span>
             <span class="input">
-              <input type="password" placeholder="••••••••" required autocomplete="new-password">
+              <input type="password" id="student-password" placeholder="••••••••" required autocomplete="new-password">
             </span>
           </label>
 
           <label class="field">
             <span class="field__label">Confirm Password</span>
             <span class="input">
-              <input type="password" placeholder="••••••••" required autocomplete="new-password">
+              <input type="password" id="student-confirm-password" placeholder="••••••••" required autocomplete="new-password">
             </span>
           </label>
+
+          <p id="student-signup-error" class="signup-error" role="alert" style="display: none;"></p>
 
           <div class="field field--full">
             <label class="check">
