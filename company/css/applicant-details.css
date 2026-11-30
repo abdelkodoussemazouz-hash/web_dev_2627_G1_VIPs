@@ -1,0 +1,163 @@
+/* =====================================================
+   applicant-details.css  -  ONLY FOR applicant-details.html
+   ===================================================== */
+
+/* two columns: dossier (left) + agreement (right) */
+.details-grid {
+  display: flex;
+  gap: 35px;
+  align-items: flex-start;
+}
+
+.details-left  { flex: 68; }
+.details-right { flex: 32; }
+
+/* candidate header */
+.candidate-head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.avatar-xl {
+  width: 88px;
+  height: 88px;
+  font-size: 22px;
+}
+
+.candidate-head h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.candidate-head .degree {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.candidate-head .rank {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* boxes with lists */
+.box-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.line {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.verified {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--green);
+  margin-top: 6px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 30px 0 16px 0;
+}
+
+/* score lines: text on the left, score on the right */
+.score-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.score-line:last-child {
+  margin-bottom: 0;
+}
+
+.score {
+  color: var(--green);
+  white-space: nowrap;
+}
+
+/* agreement card (right) */
+.details-right .subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin: -12px 0 24px 0;
+}
+
+.agreement-box {
+  border: 1.4px solid #059669;
+}
+
+.agreement-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.check-small {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #059669;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.agreement-head h3 {
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.agreement-head p {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  margin-top: 2px;
+}
+
+.agreement-list p {
+  font-size: 13px;
+  color: var(--soft);
+  margin-bottom: 10px;
+}
+
+.agreement-list p:last-child {
+  margin-bottom: 0;
+}
+
+.agreement-list b {
+  color: var(--white);
+}
+
+.details-right .btn-block {
+  margin-top: 12px;
+}
+
+@media (max-width: 1300px) {
+  .details-grid { flex-direction: column; }
+  .details-grid > div { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .candidate-head { flex-direction: column; align-items: flex-start; }
+  .score-line { flex-direction: column; gap: 2px; }
+}

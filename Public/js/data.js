@@ -32,7 +32,7 @@ const siteData = {
   ],
 
   wilayas: [
-    { id: 1, name: "Algiers", opportunities: 200, active: true },
+    { id: 1, name: "Algiers", opportunities: 400, active: true },
     { id: 2, name: "Oran", opportunities: 100, active: false },
     { id: 3, name: "Constantine", opportunities: 50, active: false },
     { id: 4, name: "Boumerdes", opportunities: 25, active: false },

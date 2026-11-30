@@ -1,0 +1,496 @@
+/* =====================================================
+   style.css  -  SHARED BY ALL 6 PAGES
+   Contains: colors, body, sidebar, top bar, cards,
+   buttons, badges, avatars and tables.
+   ===================================================== */
+
+/* ---------- 1. COLORS (variables) ---------- */
+:root {
+  --navy: #141B2D;
+  --coral: #F5B69E;
+  --lavender: #A9A6DD;
+  --periwinkle: #7B8CD0;
+  --indigo: #3B3F94;
+  --green: #39866A;
+  --green-light: #48A886;
+  --white: #FFFFFF;
+  --muted: #94A3B8;
+  --soft: #CBD5E1;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-row: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- 2. RESET + BODY ---------- */
+* {
+  box-sizing: border-box;   /* padding is included in the width */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: #141B2D;      /* safety color behind the gradient */
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--white);
+  min-height: 100vh;
+  /* dark blue gradient + 3 soft colored glows */
+  background:
+    radial-gradient(circle at 80% 20%, rgba(245, 182, 158, 0.22), transparent 30%),
+    radial-gradient(circle at 15% 45%, rgba(59, 63, 148, 0.40), transparent 35%),
+    radial-gradient(circle at 55% 90%, rgba(69, 97, 181, 0.28), transparent 35%),
+    linear-gradient(135deg, #141B2D, #1B243B 50%, #24304F);
+  background-attachment: fixed;
+}
+
+/* ---------- 3. SIDEBAR (left menu) ---------- */
+.sidebar {
+  position: fixed;          /* stays in place when you scroll */
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100vh;
+  background: rgba(20, 27, 45, 0.88);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 28px 24px;
+  display: flex;            /* items stack top to bottom */
+  flex-direction: column;
+  overflow-y: auto;         /* scroll if the screen is too short */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.logo-text {
+  font-size: 28px;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.logo-text span {
+  color: var(--lavender);
+}
+
+.logo-tag {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--coral);
+  background: rgba(245, 182, 158, 0.25);
+  border: 1px solid var(--coral);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.role-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--soft);
+  margin-bottom: 24px;
+}
+
+.nav-link {
+  position: relative;
+  display: block;
+  padding: 14px 20px 14px 40px;
+  margin-bottom: 6px;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--white);
+}
+
+/* the page you are on */
+.nav-link.active {
+  background: rgba(245, 182, 158, 0.16);
+  border-color: var(--coral);
+  color: var(--white);
+  font-weight: 800;
+}
+
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.user-card {
+  margin-top: auto;         /* pushes the card to the bottom */
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+}
+
+.user-name {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.user-role {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- 4. MAIN AREA + TOP BAR ---------- */
+.main {
+  margin-left: 300px;       /* leaves space for the sidebar */
+}
+
+.topbar {
+  height: 80px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(20, 27, 45, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.topbar h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.topbar h1 span {
+  color: var(--coral);
+}
+
+.topbar p {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-box {
+  width: 300px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: var(--glass);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.search-box::placeholder {
+  color: var(--muted);
+}
+
+.city {
+  width: 130px;
+  height: 44px;
+  line-height: 42px;
+  text-align: center;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: var(--glass);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.content {
+  padding: 25px 40px 40px 40px;
+}
+
+/* ---------- 5. CARDS (glass boxes) ---------- */
+.card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 16px 30px rgba(10, 15, 29, 0.35);
+  overflow-x: auto;
+  min-width: 0;             /* lets cards shrink inside flex rows */
+}
+
+.card h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+/* small boxes inside a card */
+.box {
+  background: var(--glass-row);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+
+/* ---------- 6. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  height: 46px;
+  line-height: 46px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 23px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-coral {
+  background: var(--coral);
+  color: var(--navy);
+  box-shadow: 0 4px 12px rgba(20, 27, 45, 0.4);
+}
+
+.btn-glass {
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  color: var(--white);
+  line-height: 44px;        /* 46 minus the 2px border */
+  font-weight: 700;
+}
+
+.btn-small {
+  height: 44px;
+  line-height: 44px;
+}
+
+.btn-large {
+  height: 52px;
+  line-height: 52px;
+  border-radius: 26px;
+}
+
+.btn-block {                /* button as wide as its parent */
+  display: block;
+  width: 100%;
+}
+
+/* ---------- 7. BADGES (small colored pills) ---------- */
+.badge {
+  display: inline-block;
+  padding: 5px 14px 5px 26px;
+  position: relative;
+  border-radius: 13px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.badge::before {            /* the little dot */
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+}
+
+.badge-green {
+  background: rgba(57, 134, 106, 0.30);
+  border: 1px solid var(--green);
+  color: var(--green-light);
+}
+
+.badge-green::before {
+  background: var(--green-light);
+}
+
+.badge-purple {
+  background: rgba(59, 63, 148, 0.35);
+  border: 1px solid var(--indigo);
+  color: var(--lavender);
+}
+
+.badge-purple::before {
+  background: var(--lavender);
+}
+
+/* ---------- 8. AVATARS (circles with initials) ---------- */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.avatar-sm { width: 40px;  height: 40px;  font-size: 12px; }
+.avatar-md { width: 44px;  height: 44px;  font-size: 13px; }
+.avatar-lg { width: 104px; height: 104px; font-size: 30px; }
+
+.bg-indigo { background: #3B3F94; }
+.bg-blue   { background: #2563EB; }
+.bg-green  { background: #059669; }
+.bg-amber  { background: #D97706; }
+.bg-orange { background: #FF633E; }
+
+/* ---------- 9. TABLES ---------- */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;   /* space between the rows */
+}
+
+.table th {
+  text-align: left;
+  padding: 12px 20px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: var(--glass-row);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.table th:first-child {
+  border-left: 1px solid var(--glass-border);
+  border-radius: 10px 0 0 10px;
+}
+
+.table th:last-child {
+  border-right: 1px solid var(--glass-border);
+  border-radius: 0 10px 10px 0;
+}
+
+.table td {
+  padding: 16px 20px;
+  background: var(--glass-row);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.table td:first-child {
+  border-left: 1px solid var(--glass-border);
+  border-radius: 16px 0 0 16px;
+}
+
+.table td:last-child {
+  border-right: 1px solid var(--glass-border);
+  border-radius: 0 16px 16px 0;
+}
+
+.table .right {             /* put text/button on the right */
+  text-align: right;
+}
+
+.person {                   /* avatar + name side by side */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.person-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.person-info {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* ---------- 10. SMALL HELPERS ---------- */
+.text-coral { color: var(--coral); }
+.text-green { color: var(--green); }
+.text-blue  { color: var(--periwinkle); }
+.text-amber { color: #F59E0B; }
+
+
+/* =====================================================
+   11. SMALLER SCREENS (laptops, tablets, phones)
+   ===================================================== */
+
+/* short screens (small laptops): tighter menu */
+@media (max-height: 800px) {
+  .sidebar { padding: 20px 20px; }
+  .logo { margin-bottom: 20px; }
+  .role-badge { margin-bottom: 14px; }
+  .nav-link { padding: 10px 20px 10px 40px; margin-bottom: 4px; }
+  .user-card { margin-top: 16px; padding: 10px 14px; }
+}
+
+/* narrow screens: smaller sidebar and top bar */
+@media (max-width: 1400px) {
+  .sidebar { width: 250px; }
+  .main { margin-left: 250px; }
+  .content { padding: 20px 24px 30px 24px; }
+  .topbar { padding: 0 24px; }
+  .search-box { width: 200px; }
+  .logo-text { font-size: 24px; }
+}
+
+@media (max-width: 1100px) {
+  .search-box { display: none; }
+}
+
+/* phones and small tablets: sidebar goes on top */
+@media (max-width: 900px) {
+  body { background-attachment: scroll; }
+  .sidebar { position: static; width: 100%; height: auto; padding: 16px 20px; overflow: visible; }
+  .sidebar nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+  .nav-link { white-space: nowrap; flex-shrink: 0; margin-bottom: 0; padding: 10px 18px 10px 34px; }
+  .nav-link.active::before { left: 14px; }
+  .logo { margin-bottom: 14px; }
+  .role-badge { margin-bottom: 14px; }
+  .topbar h1 { font-size: 20px; }
+  .user-card { display: none; }
+  .main { margin-left: 0; }
+  .topbar { height: auto; flex-wrap: wrap; gap: 12px; padding: 16px 24px; }
+  .city { display: none; }
+}
+
+/* very small phones */
+@media (max-width: 600px) {
+  .content { padding: 16px; }
+  .content .card { padding: 20px; }
+  .topbar { padding: 14px 16px; }
+  .topbar-right { width: 100%; }
+  .topbar-right .btn { width: 100%; }
+  .btn-large { padding: 0 20px; }
+}

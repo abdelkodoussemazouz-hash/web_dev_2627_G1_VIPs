@@ -1,58 +1,45 @@
 "use strict";
 
 /**
- * DZ Talent Bridge (FinDZ) — Public Home Script
- * - Dynamic list rendering with createElement, textContent, classList, append
- * - Wilayas, Internships & Universities dynamic data rendering
- * - Smooth auto-scrolling for main navbar links
- * - Scroll spy: dynamically highlights active navbar link on scroll
- * - Dynamic statistics calculation
+ * Public Home Page Script — FinDZ (DZ Talent Bridge)
+ * Generates dynamic cards for Wilayas, Internships, and Universities from siteData.
  */
 
-// Containers
-const wilayaListContainer = document.querySelector("#wilaya-list");
-const internshipsListContainer = document.querySelector("#internships-list");
-const universitiesListContainer = document.querySelector("#universities-list");
 
-// Stats Elements
-const totalOpportunitiesEl = document.querySelector("#total-opportunities");
-const totalWilayasEl = document.querySelector("#total-wilayas");
-const avgOpportunitiesEl = document.querySelector("#avg-opportunities");
-const navUniversitiesCountEl = document.querySelector("#nav-universities-count");
-const barWilayasCountEl = document.querySelector("#bar-wilayas-count");
-const barOpportunitiesCountEl = document.querySelector("#bar-opportunities-count");
-const logoImg = document.querySelector(".nav__logo img");
-
-// Navbar Links
-const navLinks = document.querySelectorAll(".nav__links a");
+// --- WILAYAS SECTION ---
 
 /**
- * Creates a single wilaya element.
- * Uses: createElement, textContent, classList, append.
+ * Builds a single interactive wilaya chip element.
+ * Displays the wilaya name, opportunities count, and handles click selection.
  */
 function createWilayaElement(wilaya) {
+  // Main chip container
   const li = document.createElement("li");
   li.classList.add("chip", "wilaya-card");
   if (wilaya.active) {
     li.classList.add("is-active");
   }
   li.dataset.id = wilaya.id;
-  li.title = `Opportunities in ${wilaya.name}: ${wilaya.opportunities}`;
+  li.title = `Opportunities in ${wilaya.name}: ${wilaya.opportunities.toLocaleString()}`;
 
+  // Indicator dot for the active wilaya
   const dot = document.createElement("i");
   dot.classList.add("chip__dot");
 
+  // Wilaya name label
   const nameSpan = document.createElement("span");
   nameSpan.classList.add("wilaya-name");
   nameSpan.textContent = wilaya.name;
 
+  // Opportunity count label
   const countSpan = document.createElement("span");
   countSpan.classList.add("wilaya-opportunities");
   countSpan.textContent = ` (${wilaya.opportunities.toLocaleString()})`;
 
+  // Assemble chip elements
   li.append(dot, nameSpan, countSpan);
 
-  // Click event: changes data state and re-renders wilayas
+  // User click interaction: activates the selected wilaya and updates stats
   li.addEventListener("click", () => {
     siteData.wilayas.forEach((item) => {
       item.active = item.id === wilaya.id;
@@ -64,60 +51,73 @@ function createWilayaElement(wilaya) {
 }
 
 /**
- * Renders the wilaya chips into #wilaya-list.
+ * Renders all wilaya chips into the #wilaya-list container.
  */
 function renderWilayas() {
-  if (!wilayaListContainer) return;
-  wilayaListContainer.innerHTML = "";
+  const container = document.querySelector("#wilaya-list");
+  if (!container) return;
 
-  if (typeof siteData === "undefined" || !Array.isArray(siteData.wilayas)) return;
+  // Clear existing items before rebuilding
+  container.innerHTML = "";
 
+  if (!siteData || !Array.isArray(siteData.wilayas)) return;
+
+  // Create and append each wilaya chip
   siteData.wilayas.forEach((wilaya) => {
-    const el = createWilayaElement(wilaya);
-    wilayaListContainer.append(el);
+    const chip = createWilayaElement(wilaya);
+    container.append(chip);
   });
 
-  // Append "+ More" chip
+  // Append button that scrolls to internship missions
   const moreLi = document.createElement("li");
   moreLi.classList.add("chip", "chip--more");
+
   const moreLink = document.createElement("a");
   moreLink.href = "#internships";
   moreLink.textContent = "+ Explore All Missions →";
   moreLink.addEventListener("click", (e) => {
     e.preventDefault();
     const target = document.querySelector("#internships");
-    if (target) target.scrollIntoView({ behavior: "smooth" });
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
   });
-  moreLi.append(moreLink);
-  wilayaListContainer.append(moreLi);
 
+  moreLi.append(moreLink);
+  container.append(moreLi);
+
+  // Update dynamic numbers in hero and footer
   updateSummaryStatistics();
 }
 
+
+// --- INTERNSHIPS SECTION ---
+
 /**
- * Creates a single internship card element.
- * Uses: createElement, textContent, classList, append.
+ * Builds a single internship offer card.
+ * Displays position title, hiring entity, wilaya, monthly stipend, and remaining spots.
  */
 function createInternshipCard(offer) {
+  // Main card container
   const card = document.createElement("article");
   card.classList.add("internship-card");
   card.dataset.id = offer.id;
 
-  // Header row
+  // Card header with category tag and location
   const header = document.createElement("div");
   header.classList.add("internship-card__header");
 
-  const typeSpan = document.createElement("span");
-  typeSpan.classList.add("internship-card__type");
-  typeSpan.textContent = offer.type;
+  const typeBadge = document.createElement("span");
+  typeBadge.classList.add("internship-card__type");
+  typeBadge.textContent = offer.type;
 
-  const wilayaSpan = document.createElement("span");
-  wilayaSpan.classList.add("internship-card__wilaya");
-  wilayaSpan.textContent = `📍 ${offer.wilaya}`;
+  const wilayaTag = document.createElement("span");
+  wilayaTag.classList.add("internship-card__wilaya");
+  wilayaTag.textContent = `📍 ${offer.wilaya}`;
 
-  header.append(typeSpan, wilayaSpan);
+  header.append(typeBadge, wilayaTag);
 
-  // Body content
+  // Position title and recruiting company
   const title = document.createElement("h3");
   title.classList.add("internship-card__title");
   title.textContent = offer.title;
@@ -126,7 +126,7 @@ function createInternshipCard(offer) {
   company.classList.add("internship-card__company");
   company.textContent = offer.company;
 
-  // Footer row
+  // Card footer with stipend and remaining spots
   const footer = document.createElement("div");
   footer.classList.add("internship-card__footer");
 
@@ -140,80 +140,108 @@ function createInternshipCard(offer) {
 
   footer.append(stipend, spots);
 
+  // Assemble full card
   card.append(header, title, company, footer);
   return card;
 }
 
 /**
- * Renders the internships list into #internships-list.
+ * Renders all internship cards into the #internships-list container.
  */
 function renderInternships() {
-  if (!internshipsListContainer) return;
-  internshipsListContainer.innerHTML = "";
+  const container = document.querySelector("#internships-list");
+  if (!container) return;
 
-  if (typeof siteData === "undefined" || !Array.isArray(siteData.internships)) return;
+  container.innerHTML = "";
+
+  if (!siteData || !Array.isArray(siteData.internships)) return;
 
   siteData.internships.forEach((offer) => {
     const card = createInternshipCard(offer);
-    internshipsListContainer.append(card);
+    container.append(card);
   });
 }
 
+
+// --- UNIVERSITIES SECTION ---
+
 /**
- * Creates a single university card element.
+ * Builds a single university partner card.
+ * Displays institution name, campus wilaya, and student enrollment.
  */
 function createUniversityCard(univ) {
+  // Main card container
   const card = document.createElement("article");
   card.classList.add("university-card");
   card.dataset.id = univ.id;
 
+  // University name
   const name = document.createElement("h3");
   name.classList.add("university-card__name");
   name.textContent = univ.name;
 
+  // Information footer with location and student count
   const meta = document.createElement("div");
   meta.classList.add("university-card__meta");
 
-  const wilayaSpan = document.createElement("span");
-  wilayaSpan.classList.add("university-card__wilaya");
-  wilayaSpan.textContent = `📍 ${univ.wilaya}`;
+  const wilayaTag = document.createElement("span");
+  wilayaTag.classList.add("university-card__wilaya");
+  wilayaTag.textContent = `📍 ${univ.wilaya}`;
 
-  const studentsSpan = document.createElement("span");
-  studentsSpan.textContent = `${univ.students.toLocaleString()} students`;
+  const studentsTag = document.createElement("span");
+  studentsTag.textContent = `${univ.students.toLocaleString()} students`;
 
-  meta.append(wilayaSpan, studentsSpan);
+  meta.append(wilayaTag, studentsTag);
+
+  // Assemble card
   card.append(name, meta);
   return card;
 }
 
 /**
- * Renders the universities list into #universities-list.
+ * Renders all university partner cards into the #universities-list container.
  */
 function renderUniversities() {
-  if (!universitiesListContainer) return;
-  universitiesListContainer.innerHTML = "";
+  const container = document.querySelector("#universities-list");
+  if (!container) return;
 
-  if (typeof siteData === "undefined" || !Array.isArray(siteData.universities)) return;
+  container.innerHTML = "";
+
+  if (!siteData || !Array.isArray(siteData.universities)) return;
 
   siteData.universities.forEach((univ) => {
     const card = createUniversityCard(univ);
-    universitiesListContainer.append(card);
+    container.append(card);
   });
 }
 
+
+// --- DYNAMIC STATISTICS ---
+
 /**
- * Updates summary statistics computed from siteData.
+ * Calculates global opportunity metrics and writes them to the HTML slots.
  */
 function updateSummaryStatistics() {
-  if (typeof siteData === "undefined" || !Array.isArray(siteData.wilayas)) return;
+  if (!siteData || !Array.isArray(siteData.wilayas)) return;
 
+  // Calculate sum, count, and average from wilayas data
   const totalOpps = siteData.wilayas.reduce((sum, item) => sum + item.opportunities, 0);
   const totalCount = siteData.wilayas.length;
   const avgOpps = totalCount > 0 ? Math.round(totalOpps / totalCount) : 0;
   const totalUniversities = Array.isArray(siteData.universities) ? siteData.universities.length : 0;
 
+  // Find currently active wilaya
   const activeWilaya = siteData.wilayas.find((w) => w.active);
 
+  // Target DOM elements
+  const totalOpportunitiesEl = document.querySelector("#total-opportunities");
+  const totalWilayasEl = document.querySelector("#total-wilayas");
+  const avgOpportunitiesEl = document.querySelector("#avg-opportunities");
+  const navUniversitiesCountEl = document.querySelector("#nav-universities-count");
+  const barWilayasCountEl = document.querySelector("#bar-wilayas-count");
+  const barOpportunitiesCountEl = document.querySelector("#bar-opportunities-count");
+
+  // Write calculated numbers into elements
   if (totalOpportunitiesEl) totalOpportunitiesEl.textContent = totalOpps.toLocaleString();
   if (totalWilayasEl) totalWilayasEl.textContent = totalCount;
   if (avgOpportunitiesEl) avgOpportunitiesEl.textContent = avgOpps.toLocaleString();
@@ -224,18 +252,19 @@ function updateSummaryStatistics() {
       ? `${totalOpps.toLocaleString()} (${activeWilaya.name}: ${activeWilaya.opportunities.toLocaleString()})`
       : totalOpps.toLocaleString();
   }
-
-  if (logoImg) {
-    logoImg.alt = "FinDZ Platform - DZ Talent Bridge";
-  }
 }
 
+
+// --- NAVIGATION & SCROLL INTERACTIONS ---
+
 /**
- * Auto-scroll and smooth navigation for navbar links.
+ * Enables smooth auto-scrolling when clicking navigation bar links.
  */
 function setupAutoScroll() {
   const scrollAnchors = document.querySelectorAll('a[href^="#"]');
+  const navLinks = document.querySelectorAll(".nav__links a");
 
+  // Smooth scroll click handler
   scrollAnchors.forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
       const targetId = this.getAttribute("href");
@@ -244,12 +273,9 @@ function setupAutoScroll() {
       const targetSection = document.querySelector(targetId);
       if (targetSection) {
         e.preventDefault();
-        targetSection.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
+        targetSection.scrollIntoView({ behavior: "smooth" });
 
-        // Update active class immediately on click
+        // Highlight clicked link
         navLinks.forEach((link) => link.classList.remove("is-active"));
         if (this.classList.contains("nav-link")) {
           this.classList.add("is-active");
@@ -258,7 +284,7 @@ function setupAutoScroll() {
     });
   });
 
-  // Scroll spy: Update active navbar link on scroll
+  // Scroll spy: highlights the active section link as the user scrolls
   const sections = document.querySelectorAll("section[id]");
   window.addEventListener("scroll", () => {
     let currentId = "";
@@ -283,8 +309,11 @@ function setupAutoScroll() {
   });
 }
 
+
+// --- MAIN ENTRY POINT ---
+
 /**
- * Main render function
+ * Populates all dynamic sections on the home page.
  */
 function render() {
   renderWilayas();
@@ -292,6 +321,13 @@ function render() {
   renderUniversities();
 }
 
-// Initialize on DOM load
-render();
-setupAutoScroll();
+// Start rendering when DOM is ready
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => {
+    render();
+    setupAutoScroll();
+  });
+} else {
+  render();
+  setupAutoScroll();
+}
