@@ -103,16 +103,20 @@ h1, h2, p { margin: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  min-height: 96px;
-  margin: 0 calc(var(--gutter) * -1);
-  padding: 0 var(--gutter);
-  background: linear-gradient(180deg, rgba(27, 37, 71, .78), rgba(27, 37, 71, .45));
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  gap: 24px;
+  min-height: 70px;
+  margin-top: 22px;
+  padding: 10px 34px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  border-radius: var(--r-pill);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
 }
 .nav__logo { display: inline-flex; align-items: center; }
 .nav__logo img { height: 46px; width: auto; }
+.nav__actions { display: flex; align-items: center; gap: 12px; }
+.peach { color: var(--peach); font-weight: 700; }
 
 /* ---------- 6. LAYOUT: INTRO + CARD ---------- */
 .auth {
@@ -238,7 +242,7 @@ h1, h2, p { margin: 0; }
 /* tabs */
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 4px;
   margin-top: 26px;
   padding: 4px;
@@ -367,6 +371,19 @@ h1, h2, p { margin: 0; }
 .link { font-size: 12px; font-weight: 700; color: var(--peach); transition: color .2s ease; }
 .link:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 
+/* inline login error (role="alert") */
+.login-error {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, .12);
+  border: 1px solid rgba(255, 107, 107, .35);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 14px;
+  text-align: center;
+}
+
 /* "OR WITH" divider */
 .or { position: relative; display: flex; justify-content: center; margin: 18px 0; }
 .or::before {
@@ -459,7 +476,7 @@ h1, h2, p { margin: 0; }
 
 @media (max-width: 600px) {
   .hero { padding: 0 14px 16px; }
-  .topbar { min-height: 76px; }
+  .topbar { padding: 10px 18px; border-radius: 28px; flex-wrap: wrap; }
   .nav__logo img { height: 38px; }
   .auth { padding-top: 24px; }
   .stat { padding: 14px 18px; border-radius: 20px; }
