@@ -106,21 +106,21 @@ Each page has one responsible owner and one different reviewer.
 
 |---|---|---|---|---|---|
 
-| Student Dashboard | `student/dashboard.html` | Member 2 | Member 3 | Yes (KPI stats & profile) | In progress (Lab 6 connected) |
+| Student Dashboard | `student/dashboard.html` | Member 2 | Member 3 | Yes (KPI stats & profile) | Complete (Lab 6 done — JS connected) |
 
-| Student Profile | `student/profile.html` | Member 2 | Member 3 | Yes (profile data & competencies) | In progress (Lab 6 connected) |
+| Student Profile | `student/profile.html` | Member 2 | Member 3 | Yes (profile data & competencies) | Complete (Lab 6 done — JS connected) |
 
-| CV Builder | `student/cv.html` | Member 2 | Member 3 | Yes (form validation & export) | In progress (Lab 6 connected) |
+| CV Builder | `student/cv.html` | Member 2 | Member 3 | Yes (form validation & export) | Complete (Lab 6 done — JS connected) |
 
-| Browse Internships | `student/internships.html` | Member 2 | Member 3 | Yes (internships list, search & filters) | In progress (Lab 6 connected) |
+| Browse Internships | `student/internships.html` | Member 2 | Member 3 | Yes (internships list, search & filters) | Complete (Lab 6 done — JS connected) |
 
-| Internship Details | `student/internship-details.html` | Member 2 | Member 3 | Yes (offer details & application modal) | In progress (Lab 6 connected) |
+| Internship Details | `student/internship-details.html` | Member 2 | Member 3 | Yes (offer details & application modal) | Complete (Lab 6 done — JS connected) |
 
-| Applications | `student/applications.html` | Member 2 | Member 3 | Yes (Kanban pipeline & status tracking) | In progress (Lab 6 connected) |
+| Applications | `student/applications.html` | Member 2 | Member 3 | Yes (Kanban pipeline & status tracking) | Complete (Lab 6 done — JS connected) |
 
-| Saved Internships | `student/saved.html` | Member 2 | Member 3 | Yes (saved offers list & bookmark removal) | In progress (Lab 6 connected) |
+| Saved Internships | `student/saved.html` | Member 2 | Member 3 | Yes (saved offers list & bookmark removal) | Complete (Lab 6 done — JS connected) |
 
-| Notifications | `student/notifications.html` | Member 2 | Member 3 | Yes (alerts list & category filters) | In progress (Lab 6 connected) |
+| Notifications | `student/notifications.html` | Member 2 | Member 3 | Yes (alerts list & category filters) | Complete (Lab 6 done — JS connected) |
 
 
 
@@ -523,5 +523,6 @@ At the end of the project, the team should have:
 
 
 \*\*Team Agreement:\*\* All members are responsible for respecting the assigned tasks, deadlines, naming conventions, and Git workflow. Any change to page ownership or responsibilities must be discussed and agreed upon by the team.
+
 
 

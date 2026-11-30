@@ -1,277 +1,122 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Direct Messages â€” Communicate with startup mentors, recruiters, and university supervisors on finDZ.">
-    <title>Direct Messages | finDZ</title>
-
-    <!-- Student Stylesheet -->
-    <link rel="stylesheet" href="css/student.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Direct Messages — Communicate with startup mentors, recruiters, and university supervisors on finDZ.">
+  <title>Direct Messages | finDZ</title>
+  <link rel="stylesheet" href="css/student.css">
 </head>
 <body>
 
-    <div class="page-wrapper">
+  <div class="page-wrapper">
 
-        <!-- ==========================================
-             SIDEBAR NAVIGATION
-             ========================================== -->
-        <aside class="sidebar">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <a href="dashboard.html" class="sidebar-logo" aria-label="finDZ Home">
+        <img src="../logo/official.svg" alt="finDZ Logo" class="sidebar-logo-img">
+        <span class="logo-badge" style="transform:none; margin-left:0;">ALGERIA</span>
+      </a>
 
-            <!-- Logo -->
-            <div class="sidebar-logo">
-                <div class="logo-text">
-                    fin<span class="logo-dz">DZ</span>
-                    <span class="logo-badge">ALGERIA</span>
-                </div>
+      <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
+
+      <nav class="sidebar-nav" aria-label="Student navigation">
+        <a href="dashboard.html"     class="nav-item">Dashboard</a>
+        <a href="profile.html"       class="nav-item">My Profile &amp; CV</a>
+        <a href="internships.html"   class="nav-item">Internship Offers</a>
+        <a href="applications.html"  class="nav-item">My Applications</a>
+        <a href="saved.html"         class="nav-item">Saved Internships</a>
+        <a href="messages.html"      class="nav-item active">Direct Messages</a>
+        <a href="notifications.html" class="nav-item">Notifications</a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-avatar">MA</div>
+        <div class="user-info">
+          <div class="user-name">Mazouz Abdelkodousse</div>
+          <div class="user-sub">ENSIA — 2nd Year AI</div>
+        </div>
+      </div>
+    </aside><!-- /sidebar -->
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrapper">
+
+      <!-- TOP HEADER -->
+      <header class="top-header">
+        <div class="flex items-center gap-12">
+          <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
+          <div class="header-title">
+            <h1 class="page-title">Direct Messages<span>.</span></h1>
+            <p class="page-subtitle">Communicate with recruiters, startup founders, and academic thesis mentors</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <input type="search" class="header-search" placeholder="Search conversations..." aria-label="Search conversations">
+          <span class="header-location">Algiers</span>
+          <a href="internships.html" class="btn-primary">+ Apply</a>
+        </div>
+      </header><!-- /top-header -->
+
+      <!-- MAIN CONTENT -->
+      <main class="content">
+        <div class="card messages-layout">
+
+          <!-- LEFT PANE: Conversations List -->
+          <div class="contacts-pane">
+            <div class="mb-16">
+              <input type="search" id="contact-search" class="form-input" placeholder="🔍 Search contacts &amp; mentors..." aria-label="Search contacts" style="padding: 10px 16px; font-size: 13px; border-radius: 14px;">
             </div>
 
-            <!-- Role Badge -->
-            <div class="sidebar-role-badge">STUDENT PORTAL â€” MESRS VERIFIED</div>
+            <div class="data-label mb-12">Active Conversations</div>
 
-            <!-- Nav Links -->
-            <nav class="sidebar-nav" aria-label="Student navigation">
-                <a href="dashboard.html" class="nav-item">Dashboard</a>
-                <a href="profile.html" class="nav-item">My Profile &amp; CV</a>
-                <a href="internships.html" class="nav-item">Internship Offers</a>
-                <a href="applications.html" class="nav-item">My Applications</a>
-                <a href="saved.html" class="nav-item">Saved Internships</a>
-                <a href="messages.html" class="nav-item active">Direct Messages</a>
-                <a href="notifications.html" class="nav-item">Notifications</a>
-            </nav>
+            <!-- Contacts List (populated dynamically by student.js) -->
+            <div class="contacts-list" id="contacts-list"></div>
+          </div><!-- /left pane -->
 
-            <!-- Student User Badge -->
-            <div class="sidebar-user">
-                <div class="user-avatar">MA</div>
-                <div class="user-info">
-                    <div class="user-name">Mazouz Abdelkodousse</div>
-                    <div class="user-sub">ENSIA â€” 2nd Year AI</div>
+          <!-- RIGHT PANE: Chat Area -->
+          <div class="chat-pane">
+
+            <!-- Chat Header -->
+            <div class="chat-header">
+              <div class="flex items-center gap-14">
+                <div class="company-avatar" id="chat-header-avatar" style="background: #2563EB; width: 46px; height: 46px; font-size: 16px;">AT</div>
+                <div>
+                  <div id="chat-header-name" style="font-size: 16px; font-weight: 800; color: #fff;">Dr. Amine Taleb</div>
+                  <div id="chat-header-role" class="text-accent" style="font-size: 12.5px; font-weight: 700;">Head of Geophysics AI · Sonatrach Exploration &amp; Production</div>
                 </div>
+              </div>
+
+              <div class="flex items-center gap-10">
+                <span class="badge badge-green"><span class="badge-dot green"></span><span id="chat-header-badge">Convention #DZ-SH-2026</span></span>
+                <a href="internship-details.html?id=1" id="chat-header-link" class="btn-ghost" style="padding: 8px 16px; font-size: 12px;">Offer Details ↗</a>
+              </div>
             </div>
 
-        </aside>
+            <!-- Messages Stream (populated dynamically by student.js) -->
+            <div class="chat-messages" id="chat-messages"></div>
 
+            <!-- Chat Input Box -->
+            <div class="chat-input-bar">
+              <button type="button" id="attach-btn" class="btn-ghost" style="padding: 12px 14px; font-size: 14px; border-radius: 14px;" title="Attach file or convention PDF" aria-label="Attach file">
+                📎
+              </button>
+              <input type="text" class="form-input message-input" placeholder="Type a message..." aria-label="Type a message" style="flex: 1; padding: 12px 18px; font-size: 13.5px; border-radius: 14px;">
+              <button type="button" class="btn-primary send-btn" style="padding: 12px 24px; font-size: 13.5px; border-radius: 14px;">
+                Send ↗
+              </button>
+            </div>
 
-        <!-- ==========================================
-             MAIN WRAPPER (Top Header + Messaging)
-             ========================================== -->
-        <div class="main-wrapper">
+          </div><!-- /right pane -->
 
-            <!-- Top Header -->
-            <header class="top-header">
-                <div class="header-title">
-                    <h1 class="page-title">Direct Messages<span>.</span></h1>
-                    <p class="page-subtitle">Communicate with recruiters, startup founders, and academic thesis mentors</p>
-                </div>
+        </div><!-- /card -->
+      </main><!-- /content -->
 
-                <div class="header-controls">
-                    <input type="search" class="header-search" placeholder="Search conversations..." aria-label="Search">
-                    <span class="header-location">Algiers</span>
-                    <a href="internships.html" class="btn-primary">+ Apply</a>
-                </div>
-            </header>
+    </div><!-- /main-wrapper -->
+  </div><!-- /page-wrapper -->
 
-
-            <!-- Page Main Content Area -->
-            <main class="content">
-
-                <!-- 2-Pane Messaging Card -->
-                <div class="card" style="display: grid; grid-template-columns: 360px 1fr; min-height: 740px;">
-
-                    <!-- LEFT PANE: Conversations List -->
-                    <div style="border-right: 1.4px solid var(--card-border); padding: 24px; display: flex; flex-direction: column;">
-
-                        <!-- Contacts Search -->
-                        <div class="mb-16">
-                            <input type="search" class="form-input" placeholder="ðŸ” Search contacts &amp; mentors..." style="padding: 10px 16px; font-size: 13px; border-radius: 14px;">
-                        </div>
-
-                        <div class="data-label mb-12">Active Conversations</div>
-
-                        <!-- Contacts List -->
-                        <div class="flex flex-col gap-8" style="overflow-y: auto; flex: 1;">
-
-                            <!-- Conversation 1 (Active) -->
-                            <div class="inner-card flex items-center gap-12" style="background: rgba(245, 182, 158, 0.14); border-color: var(--accent); cursor: pointer; padding: 14px;">
-                                <div class="company-avatar" style="background: #2563EB; width: 44px; height: 44px; font-size: 15px;">AT</div>
-                                <div style="flex: 1; min-width: 0;">
-                                    <div class="flex items-center justify-between">
-                                        <div style="font-size: 14px; font-weight: 800; color: #fff;">Dr. Amine Taleb</div>
-                                        <span style="font-size: 11px; color: var(--accent); font-weight: 700;">10:45 AM</span>
-                                    </div>
-                                    <div class="text-accent" style="font-size: 12px; font-weight: 700;">Sonatrach R&amp;D Lead</div>
-                                    <p class="text-muted" style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;">
-                                        Our lab coordinator will grant you cluster access...
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Conversation 2 -->
-                            <div class="inner-card flex items-center gap-12" style="cursor: pointer; padding: 14px;">
-                                <div class="company-avatar" style="background: #059669; width: 44px; height: 44px; font-size: 15px;">KS</div>
-                                <div style="flex: 1; min-width: 0;">
-                                    <div class="flex items-center justify-between">
-                                        <div style="font-size: 14px; font-weight: 800; color: #fff;">Dr. Karima Saidi</div>
-                                        <span style="font-size: 11px; color: var(--text-muted);">Yesterday</span>
-                                    </div>
-                                    <div style="font-size: 12px; font-weight: 700; color: #48A886;">Biopharm R&amp;D Team</div>
-                                    <p class="text-muted" style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;">
-                                        Looking forward to our interview on Nov 12...
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Conversation 3 -->
-                            <div class="inner-card flex items-center gap-12" style="cursor: pointer; padding: 14px;">
-                                <div class="company-avatar" style="background: #E11D48; width: 44px; height: 44px; font-size: 15px;">DJ</div>
-                                <div style="flex: 1; min-width: 0;">
-                                    <div class="flex items-center justify-between">
-                                        <div style="font-size: 14px; font-weight: 800; color: #fff;">Djezzy Talent Acquisition</div>
-                                        <span style="font-size: 11px; color: var(--text-muted);">2d ago</span>
-                                    </div>
-                                    <div class="text-accent" style="font-size: 12px; font-weight: 700;">5G Core Team (OTA)</div>
-                                    <p class="text-muted" style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;">
-                                        Your video room link has been generated.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Conversation 4 -->
-                            <div class="inner-card flex items-center gap-12" style="cursor: pointer; padding: 14px;">
-                                <div class="company-avatar" style="background: #4B51B5; width: 44px; height: 44px; font-size: 15px;">KM</div>
-                                <div style="flex: 1; min-width: 0;">
-                                    <div class="flex items-center justify-between">
-                                        <div style="font-size: 14px; font-weight: 800; color: #fff;">Prof. Karim Mansouri</div>
-                                        <span style="font-size: 11px; color: var(--text-muted);">3d ago</span>
-                                    </div>
-                                    <div class="text-lavender" style="font-size: 12px; font-weight: 700;">ENSIA Academic Mentor</div>
-                                    <p class="text-muted" style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;">
-                                        I signed the rectorate thesis agreement form.
-                                    </p>
-                                </div>
-                            </div>
-
-                        </div><!-- /contacts list -->
-
-                    </div><!-- /left pane -->
-
-
-                    <!-- RIGHT PANE: Chat Area -->
-                    <div style="display: flex; flex-direction: column; height: 100%;">
-
-                        <!-- Chat Header -->
-                        <div style="padding: 20px 28px; border-bottom: 1.4px solid var(--card-border); display: flex; align-items: center; justify-content: space-between;">
-                            <div class="flex items-center gap-14">
-                                <div class="company-avatar" style="background: #2563EB; width: 46px; height: 46px; font-size: 16px;">AT</div>
-                                <div>
-                                    <div style="font-size: 16px; font-weight: 800; color: #fff;">Dr. Amine Taleb</div>
-                                    <div class="text-accent" style="font-size: 12.5px; font-weight: 700;">Head of Geophysics AI Â· Sonatrach Exploration &amp; Production</div>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-10">
-                                <span class="badge badge-green"><span class="badge-dot green"></span>Convention #DZ-SH-2026</span>
-                                <a href="internship-details.html" class="btn-ghost" style="padding: 8px 16px; font-size: 12px;">Offer Details â†—</a>
-                            </div>
-                        </div>
-
-                        <!-- Messages Stream -->
-                        <div style="padding: 28px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 18px;">
-
-                            <!-- Date Divider -->
-                            <div style="text-align: center; margin: 4px 0;">
-                                <span style="background: rgba(255, 255, 255, 0.06); padding: 4px 14px; border-radius: 12px; font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px;">
-                                    YESTERDAY
-                                </span>
-                            </div>
-
-                            <!-- Message 1 (Mentor) -->
-                            <div class="flex items-start gap-12" style="max-width: 75%;">
-                                <div class="company-avatar" style="background: #2563EB; width: 34px; height: 34px; font-size: 12px; margin-top: 4px;">AT</div>
-                                <div>
-                                    <div class="inner-card" style="padding: 14px 18px; border-radius: 4px 18px 18px 18px;">
-                                        <p style="font-size: 13.5px; color: #fff; line-height: 1.6;">
-                                            Assalam alaykum Mazouz Abdelkodousse. We reviewed your ENSIA (The National Higher School of AI) dossier and your 3D Computer Vision background is exactly what we need for the BoumerdÃ¨s seismic fault project.
-                                        </p>
-                                    </div>
-                                    <span style="font-size: 11px; color: var(--text-muted); margin-left: 6px; margin-top: 4px; display: inline-block;">03:15 PM</span>
-                                </div>
-                            </div>
-
-                            <!-- Message 2 (Student) -->
-                            <div class="flex items-start gap-12" style="max-width: 75%; margin-left: auto; flex-direction: row-reverse;">
-                                <div class="user-avatar" style="width: 34px; height: 34px; font-size: 12px; margin-top: 4px;">MA</div>
-                                <div style="text-align: right;">
-                                    <div style="background: rgba(245, 182, 158, 0.22); border: 1.2px solid var(--accent); padding: 14px 18px; border-radius: 18px 4px 18px 18px; text-align: left;">
-                                        <p style="font-size: 13.5px; color: #fff; line-height: 1.6;">
-                                            Wa alaykum assalam Dr. Taleb! Thank you for the opportunity. I have already started reading the SEG-Y volumetric format documentation and have verified my PROGRES registration.
-                                        </p>
-                                    </div>
-                                    <span style="font-size: 11px; color: var(--text-muted); margin-right: 6px; margin-top: 4px; display: inline-block;">03:45 PM Â· Delivered âœ“</span>
-                                </div>
-                            </div>
-
-                            <!-- Date Divider -->
-                            <div style="text-align: center; margin: 4px 0;">
-                                <span style="background: rgba(255, 255, 255, 0.06); padding: 4px 14px; border-radius: 12px; font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px;">
-                                    TODAY
-                                </span>
-                            </div>
-
-                            <!-- Message 3 (Mentor) -->
-                            <div class="flex items-start gap-12" style="max-width: 75%;">
-                                <div class="company-avatar" style="background: #2563EB; width: 34px; height: 34px; font-size: 12px; margin-top: 4px;">AT</div>
-                                <div>
-                                    <div class="inner-card" style="padding: 14px 18px; border-radius: 4px 18px 18px 18px;">
-                                        <p style="font-size: 13.5px; color: #fff; line-height: 1.6;">
-                                            Excellent. The Dean's office at ENSIA (The National Higher School of AI) has ratified our tripartite convention. Our lab coordinator will grant you access to our A100 GPU computing cluster by Sunday.
-                                        </p>
-                                    </div>
-                                    <span style="font-size: 11px; color: var(--text-muted); margin-left: 6px; margin-top: 4px; display: inline-block;">10:20 AM</span>
-                                </div>
-                            </div>
-
-                            <!-- Message 4 (Student) -->
-                            <div class="flex items-start gap-12" style="max-width: 75%; margin-left: auto; flex-direction: row-reverse;">
-                                <div class="user-avatar" style="width: 34px; height: 34px; font-size: 12px; margin-top: 4px;">MA</div>
-                                <div style="text-align: right;">
-                                    <div style="background: rgba(245, 182, 158, 0.22); border: 1.2px solid var(--accent); padding: 14px 18px; border-radius: 18px 4px 18px 18px; text-align: left;">
-                                        <p style="font-size: 13.5px; color: #fff; line-height: 1.6;">
-                                            Understood, thank you Dr. Taleb. I've prepared my PyTorch Geometric environment and will be ready for the orientation session.
-                                        </p>
-                                    </div>
-                                    <span style="font-size: 11px; color: var(--text-muted); margin-right: 6px; margin-top: 4px; display: inline-block;">10:45 AM Â· Delivered âœ“</span>
-                                </div>
-                            </div>
-
-                        </div><!-- /messages stream -->
-
-
-                        <!-- Chat Input Box -->
-                        <div style="padding: 18px 24px; border-top: 1.4px solid var(--card-border); background: rgba(20, 27, 45, 0.6); display: flex; align-items: center; gap: 12px;">
-                            <button class="btn-ghost" style="padding: 12px 14px; font-size: 14px; border-radius: 14px;" title="Attach file or convention PDF">
-                                ðŸ“Ž
-                            </button>
-                            <input type="text" class="form-input" placeholder="Type a message to Dr. Amine Taleb..." style="flex: 1; padding: 12px 18px; font-size: 13.5px; border-radius: 14px;">
-                            <button class="btn-primary" style="padding: 12px 24px; font-size: 13.5px; border-radius: 14px;">
-                                Send â†—
-                            </button>
-                        </div>
-
-                    </div><!-- /right pane -->
-
-                </div><!-- /card -->
-
-            </main>
-
-        </div><!-- /main-wrapper -->
-
-    </div><!-- /page-wrapper -->
-
-    <script src="js/data.js" defer></script>
-  <script src="js/auth.js" defer></script>
+  <script src="js/data.js" defer></script>
   <script src="js/student.js" defer></script>
 </body>
 </html>
-
-
