@@ -4,14 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sonatrach Recruiter Portal - finDZ Company Portal</title>
+  <title>Company Dashboard - FinDZ</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/dashboard.css">
 </head>
+
 <body>
 
   <aside class="sidebar">
+
     <div class="logo">
       <span class="logo-text">fin<span>DZ</span></span>
       <span class="logo-tag">ALGERIA</span>
@@ -31,153 +34,151 @@
     </nav>
 
     <div class="user-card">
-      <div class="avatar avatar-md bg-indigo">YB</div>
+      <div class="avatar avatar-md bg-indigo" id="user-avatar"></div>
       <div>
-        <p class="user-name">Sonatrach HR</p>
+        <p class="user-name" id="user-name"></p>
         <p class="user-role">Verified Recruiter</p>
       </div>
     </div>
+
   </aside>
 
   <div class="main">
 
     <header class="topbar">
+
       <div>
-        <h1>Sonatrach Recruiter Portal<span>.</span></h1>
-        <p>Central R&amp;D Division · MESRS Accreditation No. DZ-ENT-2026-0042</p>
+        <h1 id="company-title"></h1>
+        <p id="company-description"></p>
       </div>
+
       <div class="topbar-right">
-        <input type="text" class="search-box" placeholder="Search internships, roles...">
-        <div class="city">Boumerdès</div>
-        <a href="#" class="btn btn-coral">+ Apply</a>
+
+        <input
+          type="text"
+          id="dashboard-search"
+          class="search-box"
+          placeholder="Search students, specialties, institutions..."
+        >
+
+        <div class="city" id="company-city"></div>
+
+        <a href="create-offer.html" class="btn btn-coral">
+          + Post Offer
+        </a>
+
       </div>
+
     </header>
 
     <main class="content">
 
       <section class="stats">
+
         <div class="card stat-card">
-          <p class="stat-label"><span class="dot dot-lavender"></span>ACTIVE OFFERS</p>
-          <p class="stat-number">12</p>
+          <p class="stat-label">
+            <span class="dot dot-lavender"></span>
+            ACTIVE OFFERS
+          </p>
+          <p class="stat-number" id="active-offers"></p>
           <p class="stat-sub">PFE &amp; Summer 2026</p>
         </div>
+
         <div class="card stat-card">
-          <p class="stat-label"><span class="dot dot-coral"></span>APPLICATIONS</p>
-          <p class="stat-number">184</p>
-          <p class="stat-sub">+32 this week</p>
+          <p class="stat-label">
+            <span class="dot dot-coral"></span>
+            APPLICATIONS
+          </p>
+          <p class="stat-number" id="total-applications"></p>
+          <p class="stat-sub" id="weekly-applications"></p>
         </div>
+
         <div class="card stat-card">
-          <p class="stat-label"><span class="dot dot-yellow"></span>INTERVIEWS</p>
-          <p class="stat-number">14</p>
+          <p class="stat-label">
+            <span class="dot dot-yellow"></span>
+            INTERVIEWS
+          </p>
+          <p class="stat-number" id="total-interviews"></p>
           <p class="stat-sub">Scheduled this month</p>
         </div>
+
         <div class="card stat-card">
-          <p class="stat-label"><span class="dot dot-green"></span>SIGNED CONVENTIONS</p>
-          <p class="stat-number">28</p>
+          <p class="stat-label">
+            <span class="dot dot-green"></span>
+            SIGNED CONVENTIONS
+          </p>
+          <p class="stat-number" id="signed-conventions"></p>
           <p class="stat-sub">Transmitted to Rectorates</p>
         </div>
+
       </section>
 
-   
       <section class="card banner">
-  <div class="banner-icon">⚡</div>
-  <div>
-    <h3 id="campaign-title">2026 PFE Recruitment Campaign</h3>
-    <p id="campaign-message"></p>
-    <p id="campaign-deadline"></p>
-  </div>
-  <a href="create-offer.html" class="btn btn-coral">+ Post New Offer ↗</a>
-</section>
+
+        <div class="banner-icon">⚡</div>
+
+        <div>
+          <h3 id="campaign-title"></h3>
+          <p id="campaign-message"></p>
+          <p id="campaign-deadline"></p>
+        </div>
+
+        <a href="create-offer.html" class="btn btn-coral">
+          + Post New Offer ↗
+        </a>
+
+      </section>
+
       <section class="dashboard-grid">
 
         <div class="card panel-wide">
+
           <h2>Recent Applications Received</h2>
-          <table class="table">
-            <tr>
-              <th>CANDIDATE &amp; SPECIALTY</th>
-              <th>INSTITUTION</th>
-              <th>MATCH SCORE</th>
-            </tr>
-            <tr>
-              <td>
-                <div class="person">
-                  <div class="avatar avatar-sm bg-blue">YB</div>
-                  <div>
-                    <p class="person-name">Yacine Benali</p>
-                    <p class="person-info">Master 2 AI · 3D Seismic Vision Capstone</p>
-                  </div>
-                </div>
-              </td>
-              <td class="institution">USTHB Algiers</td>
-              <td><span class="badge badge-green">98% Match</span></td>
-            </tr>
-            <tr>
-              <td>
-                <div class="person">
-                  <div class="avatar avatar-sm bg-green">SK</div>
-                  <div>
-                    <p class="person-name">Sarah Kaci</p>
-                    <p class="person-info">Embedded Systems Engineering</p>
-                  </div>
-                </div>
-              </td>
-              <td class="institution">ESI Oued Smar</td>
-              <td><span class="badge badge-green">95% Match</span></td>
-            </tr>
-            <tr>
-              <td>
-                <div class="person">
-                  <div class="avatar avatar-sm bg-amber">MB</div>
-                  <div>
-                    <p class="person-name">Mehdi Boumediene</p>
-                    <p class="person-info">Chemical &amp; Petroleum Engineering</p>
-                  </div>
-                </div>
-              </td>
-              <td class="institution">Univ. Oran 1</td>
-              <td><span class="badge badge-purple">89% Match</span></td>
-            </tr>
-            <tr>
-              <td>
-                <div class="person">
-                  <div class="avatar avatar-sm bg-orange">AZ</div>
-                  <div>
-                    <p class="person-name">Amina Zerrouki</p>
-                    <p class="person-info">Industrial Automation &amp; SCADA</p>
-                  </div>
-                </div>
-              </td>
-              <td class="institution">Univ. Constantine 2</td>
-              <td><span class="badge badge-green">92% Match</span></td>
-            </tr>
-          </table>
+
+          <div class="dashboard-table-container">
+
+            <table class="table">
+
+              <thead>
+                <tr>
+                  <th>CANDIDATE &amp; SPECIALTY</th>
+                  <th>INSTITUTION</th>
+                  <th>MATCH SCORE</th>
+                </tr>
+              </thead>
+
+              <tbody id="recent-applications-list"></tbody>
+
+            </table>
+
+          </div>
+
         </div>
 
         <div class="card panel-narrow">
+
           <h2>Conventions In Progress</h2>
 
-          <div class="box agreement agreement-ready">
-            <h4>Agreement #DZ-SH-2026-0812</h4>
-            <p class="status text-green">Ready for Electronic Signature ✓</p>
-            <p class="intern">Intern: Yacine Benali (USTHB)</p>
-          </div>
+          <div id="agreements-list"></div>
 
-          <div class="box agreement">
-            <h4>Agreement #DZ-SH-2026-0941</h4>
-            <p class="status text-coral">Awaiting Rectorate Signature</p>
-            <p class="intern">Intern: Sarah Kaci (ESI)</p>
-          </div>
+          <a href="notifications.html" class="btn btn-coral btn-large btn-block">
+            Sign Tripartite Conventions ↗
+          </a>
 
-          <a href="notifications.html" class="btn btn-coral btn-large btn-block">Sign Tripartite Conventions ↗</a>
-          <a href="#" class="btn btn-glass btn-block">Export Monthly Report ↗</a>
+          <a href="#" class="btn btn-glass btn-block">
+            Export Monthly Report ↗
+          </a>
+
         </div>
 
       </section>
+
     </main>
 
   </div>
 
   <script src="js/data.js"></script>
   <script src="js/dashboard.js"></script>
+
 </body>
 </html>

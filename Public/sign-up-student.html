@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration — FinDZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="sign-up.css">
+  <link rel="stylesheet" href="sign-up-student.css">
+  <script src="js/data.js" defer></script>
+</head>
+<body class="night">
+  <div class="page">
+
+    <header class="nav">
+      <a href="home.html" class="nav__logo" aria-label="FinDZ home"><img src="assets/logo.svg" alt="FinDZ"></a>
+      <div class="nav__actions">
+        <a href="home.html" class="btn btn--ghost btn--sm">← Back to Home</a>
+        <a href="sign-in.html" class="btn btn--ghost btn--sm">Already Registered? <span class="peach">Log In</span></a>
+      </div>
+    </header>
+
+    <main class="form-wrapper">
+      <section class="card card--signup" aria-labelledby="student-title">
+        <div class="tagrow">
+          <span class="badge"><i class="chip__dot"></i>Student Onboarding</span>
+          <span class="tagrow__text">58 Wilayas • Academic Portal</span>
+        </div>
+
+        <h1 id="student-title" class="card__title">Create Student Account<b>.</b></h1>
+        <p class="card__sub">Connect directly with leading Algerian startups, industrial groups, and PFE recruiters.</p>
+
+        <form action="#" method="post" class="signup-grid">
+          
+          <label class="field">
+            <span class="field__label">Full Name</span>
+            <span class="input">
+              <input type="text" placeholder="e.g. Yacine Benali" required autocomplete="name">
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Wilaya of Residence</span>
+            <span class="input input--select">
+              <select required>
+                <option value="" disabled selected>Select your Wilaya</option>
+                <option value="16">16 - Algiers</option>
+                <option value="31">31 - Oran</option>
+                <option value="25">25 - Constantine</option>
+                <option value="19">19 - Setif</option>
+                <option value="35">35 - Boumerdes</option>
+                <option value="15">15 - Tizi Ouzou</option>
+                <option value="30">30 - Ouargla</option>
+                <option value="other">Other Wilaya (58 Wilayas)</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">University or Higher National School</span>
+            <span class="input input--select">
+              <select required>
+                <option value="" disabled selected>Select your Institution</option>
+                <option value="ensia">National School of Artificial Intelligence (ENSIA)</option>
+                <option value="usthb">USTHB - Bab Ezzouar</option>
+                <option value="esi">National Higher School of Computer Science (ESI)</option>
+                <option value="univ-algiers">University of Algiers 1</option>
+                <option value="univ-oran">University of Oran 1 Ahmed Ben Bella</option>
+                <option value="univ-constantine">University Constantine 2</option>
+                <option value="univ-boumerdes">University Boumerdes Ahmed Bougara</option>
+                <option value="other">Other University / Polytechnic</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Study Field &amp; Speciality</span>
+            <span class="input">
+              <input type="text" placeholder="e.g. Artificial Intelligence, Data Science, CS" required>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Current Degree Level</span>
+            <span class="input input--select">
+              <select required>
+                <option value="" disabled selected>Select Academic Level</option>
+                <option value="eng-3">3rd Year Engineering / Final Year PFE</option>
+                <option value="master-2">Master 2 (PFE Candidate)</option>
+                <option value="eng-2">2nd Year Engineering</option>
+                <option value="master-1">Master 1</option>
+                <option value="license-3">Bachelor 3 (Licence)</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Institutional or Student Email</span>
+            <span class="input">
+              <input type="email" placeholder="student@ensia.edu.dz" required autocomplete="email">
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Create Password</span>
+            <span class="input">
+              <input type="password" placeholder="••••••••" required autocomplete="new-password">
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Confirm Password</span>
+            <span class="input">
+              <input type="password" placeholder="••••••••" required autocomplete="new-password">
+            </span>
+          </label>
+
+          <div class="field field--full">
+            <label class="check">
+              <input type="checkbox" required checked>
+              <i></i>
+              <span>I certify my university enrollment and accept the <a href="#" class="link">MESRS Tripartite Terms</a> and <a href="#" class="link">Privacy Policy</a>.</span>
+            </label>
+          </div>
+
+          <div class="field field--full actions-row">
+            <button type="submit" class="btn btn--primary btn--block">Complete Student Registration →</button>
+            <p class="switch-note">Representing an enterprise or laboratory? <a href="sign-up-enterprise.html" class="link">Register Enterprise →</a></p>
+          </div>
+
+        </form>
+      </section>
+    </main>
+
+    <footer class="bar">
+      <p>Your journey to success starts with FinDZ. Welcome aboard!</p>
+      <p class="bar__meta"><b>58</b> Wilayas - Student Onboarding</p>
+    </footer>
+
+  </div>
+</body>
+</html>

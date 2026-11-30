@@ -1,15 +1,11 @@
-/* =====================================================
-   dashboard.css  -  ONLY FOR dashboard.html
-   ===================================================== */
 
-/* the 4 small cards at the top */
 .stats {
   display: flex;
   gap: 33px;
 }
 
 .stat-card {
-  flex: 1;                  /* the 4 cards share the width equally */
+  flex: 1;
   padding: 22px 28px;
 }
 
@@ -20,7 +16,7 @@
   color: var(--muted);
 }
 
-.dot {                      /* colored dot before the label */
+.dot {
   display: inline-block;
   width: 9px;
   height: 9px;
@@ -28,10 +24,21 @@
   border-radius: 50%;
 }
 
-.dot-lavender { background: #A9A6DD; }
-.dot-coral    { background: #F5B69E; }
-.dot-yellow   { background: #FBBF24; }
-.dot-green    { background: #39866A; }
+.dot-lavender {
+  background: #A9A6DD;
+}
+
+.dot-coral {
+  background: #F5B69E;
+}
+
+.dot-yellow {
+  background: #FBBF24;
+}
+
+.dot-green {
+  background: #39866A;
+}
 
 .stat-number {
   font-size: 34px;
@@ -46,7 +53,6 @@
   color: var(--soft);
 }
 
-/* the banner under the stats */
 .banner {
   display: flex;
   align-items: center;
@@ -79,10 +85,9 @@
 }
 
 .banner .btn {
-  margin-left: auto;        /* pushes the button to the right */
+  margin-left: auto;
 }
 
-/* table (left) + conventions (right) */
 .dashboard-grid {
   display: flex;
   gap: 35px;
@@ -90,15 +95,32 @@
   align-items: flex-start;
 }
 
-.panel-wide   { flex: 2; }  /* twice as wide as the other one */
-.panel-narrow { flex: 1; }
+.panel-wide {
+  flex: 2;
+}
+
+.panel-narrow {
+  flex: 1;
+}
+
+.dashboard-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.panel-wide .table {
+  min-width: 560px;
+}
 
 .institution {
   font-size: 14.5px;
   font-weight: 600;
 }
 
-/* agreement boxes */
+.agreement {
+  margin-top: 15px;
+}
+
 .agreement h4 {
   font-size: 15px;
   font-weight: 800;
@@ -115,7 +137,7 @@
   color: var(--muted);
 }
 
-.agreement-ready {          /* green border on the first one */
+.agreement-ready {
   border: 1.4px solid #059669;
 }
 
@@ -123,20 +145,51 @@
   margin-top: 12px;
 }
 
-/* ---------- smaller screens ---------- */
-@media (max-width: 1300px) {
-  .stats { flex-wrap: wrap; gap: 20px; }
-  .stat-card { flex: 1 1 40%; }          /* 2 cards per row */
-  .dashboard-grid { flex-direction: column; }
-  .dashboard-grid > div { width: 100%; }
-}
-@media (max-width: 800px) {
-  .banner { flex-direction: column; align-items: flex-start; }
-  .banner .btn { margin-left: 0; }
+.empty-message {
+  text-align: center;
+  padding: 25px !important;
+  color: var(--muted);
+  font-weight: 700;
 }
 
-.panel-wide .table { min-width: 560px; }
+@media (max-width: 1300px) {
+
+  .stats {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .stat-card {
+    flex: 1 1 40%;
+  }
+
+  .dashboard-grid {
+    flex-direction: column;
+  }
+
+  .dashboard-grid > div {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 800px) {
+
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .banner .btn {
+    margin-left: 0;
+  }
+
+}
 
 @media (max-width: 600px) {
-  .stat-card { flex: 1 1 100%; }
+
+  .stat-card {
+    flex: 1 1 100%;
+  }
+
 }

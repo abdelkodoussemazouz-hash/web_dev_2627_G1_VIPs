@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+\# DZ Talent Bridge — Team Task Plan
+=======
 ﻿\# DZ Talent Bridge — Team Task Plan
+>>>>>>> origin/main
 
 
 
@@ -86,6 +90,17 @@ Each page has one responsible owner and one different reviewer.
 
 
 
+<<<<<<< HEAD
+| Page | File | Owner | Reviewer | Type | Status |
+
+|---|---|---|---|---|---|
+
+| Home | `Public/home.html` (`index.html`) | Member 1 | Member 2 | **Dynamic** (Opportunities list, statistics) | In progress |
+
+| Login | `Public/sign-in.html` (`login.html`) | Member 1 | Member 2 | **Dynamic** (Authentication check) | In progress |
+
+| Registration | `Public/sign-up.html` (`register.html`) | Member 1 | Member 2 | **Dynamic** (User registration, role flow) | In progress |
+=======
 | Page | File | Owner | Reviewer | Status |
 
 |---|---|---|---|---|
@@ -95,6 +110,7 @@ Each page has one responsible owner and one different reviewer.
 | Login | `login.html` | Member 1 | Member 2 | Not started |
 
 | Registration | `register.html` | Member 1 | Member 2 | Not started |
+>>>>>>> origin/main
 
 
 
@@ -102,6 +118,27 @@ Each page has one responsible owner and one different reviewer.
 
 
 
+<<<<<<< HEAD
+| Page | File | Owner | Reviewer | Type | Status |
+
+|---|---|---|---|---|---|
+
+| Student Dashboard | `student/dashboard.html` | Member 2 | Member 3 | **Dynamic** (Application metrics, feeds) | In progress |
+
+| Student Profile | `student/profile.html` | Member 2 | Member 3 | **Dynamic** (Profile data & form) | In progress |
+
+| CV Builder | `student/cv.html` | Member 2 | Member 3 | **Dynamic** (Dynamic CV preview & form) | In progress |
+
+| Browse Internships | `student/internships.html` | Member 2 | Member 3 | **Dynamic** (Internships list, filter, search) | In progress |
+
+| Internship Details | `student/internship-details.html` | Member 2 | Member 3 | **Dynamic** (Internship data from ID) | In progress |
+
+| Applications | `student/applications.html` | Member 2 | Member 3 | **Dynamic** (Application history list) | In progress |
+
+| Saved Internships | `student/saved.html` | Member 2 | Member 3 | **Dynamic** (Saved bookmarks list) | In progress |
+
+| Notifications | `student/notifications.html` | Member 2 | Member 3 | **Dynamic** (Notifications feed) | In progress |
+=======
 | Page | File | Owner | Reviewer | Dynamic? | Status |
 
 |---|---|---|---|---|---|
@@ -121,6 +158,7 @@ Each page has one responsible owner and one different reviewer.
 | Saved Internships | `student/saved.html` | Member 2 | Member 3 | Yes (saved offers list & bookmark removal) | In progress (Lab 6 connected) |
 
 | Notifications | `student/notifications.html` | Member 2 | Member 3 | Yes (alerts list & category filters) | In progress (Lab 6 connected) |
+>>>>>>> origin/main
 
 
 
@@ -128,6 +166,27 @@ Each page has one responsible owner and one different reviewer.
 
 
 
+<<<<<<< HEAD
+| Page | File | Owner | Reviewer | Type | Status |
+
+|---|---|---|---|---|---|
+
+| Company Dashboard | `company/dashboard.html` | Member 3 | Member 4 | **Dynamic** (Company stats, active listings) | In progress |
+
+| Company Profile | `company/profile.html` | Member 3 | Member 4 | **Dynamic** (Company info form) | In progress |
+
+| Company Verification | `company/verification.html` | Member 3 | Member 4 | **Dynamic** (Document submission & status) | In progress |
+
+| Company Offers | `company/offers.html` | Member 3 | Member 4 | **Dynamic** (Offers list & status) | In progress |
+
+| Create/Edit Offer | `company/offer-form.html` | Member 3 | Member 4 | **Dynamic** (Offer form submission) | In progress |
+
+| Applicants | `company/applicants.html` | Member 3 | Member 4 | **Dynamic** (Applicants list by offer) | In progress |
+
+| Applicant Details | `company/applicant-details.html` | Member 3 | Member 4 | **Dynamic** (Candidate dossier details) | In progress |
+
+| Company Notifications | `company/notifications.html` | Member 3 | Member 4 | **Dynamic** (Notifications feed) | In progress |
+=======
 | Page | File | Owner | Reviewer | Status |
 
 |---|---|---|---|---|
@@ -147,6 +206,7 @@ Each page has one responsible owner and one different reviewer.
 | Applicant Details | `company/applicant-details.html` | Member 3 | Member 4 | Not started |
 
 | Company Notifications | `company/notifications.html` | Member 3 | Member 4 | Not started |
+>>>>>>> origin/main
 
 
 
@@ -154,6 +214,23 @@ Each page has one responsible owner and one different reviewer.
 
 
 
+<<<<<<< HEAD
+| Page | File | Owner | Reviewer | Type | Status |
+
+|---|---|---|---|---|---|
+
+| Admin Dashboard | `admin/dashboard.html` | Member 4 | Member 1 | **Dynamic** (Platform metrics & counters) | In progress |
+
+| User Management | `admin/users.html` | Member 4 | Member 1 | **Dynamic** (Users table, search, toggle) | In progress |
+
+| Verification Management | `admin/verifications.html` | Member 4 | Member 1 | **Dynamic** (Verification queue) | In progress |
+
+| Offer Moderation | `admin/offers.html` | Member 4 | Member 1 | **Dynamic** (Offers moderation list) | In progress |
+
+| Reports | `admin/reports.html` | Member 4 | Member 1 | **Dynamic** (Reports tickets table) | In progress |
+
+| Feedback | `admin/feedback.html` | Member 4 | Member 1 | **Dynamic** (Feedback list) | In progress |
+=======
 | Page | File | Owner | Reviewer | Status |
 
 |---|---|---|---|---|
@@ -169,6 +246,7 @@ Each page has one responsible owner and one different reviewer.
 | Reports | `admin/reports.html` | Member 4 | Member 1 | Not started |
 
 | Feedback | `admin/feedback.html` | Member 4 | Member 1 | Not started |
+>>>>>>> origin/main
 
 
 
@@ -524,4 +602,7 @@ At the end of the project, the team should have:
 
 \*\*Team Agreement:\*\* All members are responsible for respecting the assigned tasks, deadlines, naming conventions, and Git workflow. Any change to page ownership or responsibilities must be discussed and agreed upon by the team.
 
+<<<<<<< HEAD
+=======
 
+>>>>>>> origin/main

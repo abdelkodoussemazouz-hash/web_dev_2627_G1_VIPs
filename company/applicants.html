@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,13 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Talent ATS Directory - finDZ Company Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
-  <!-- shared css first, then the css of this page -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/applicants.css">
 </head>
 <body>
 
-  <!-- ========== SIDEBAR (same on every page) ========== -->
   <aside class="sidebar">
     <div class="logo">
       <span class="logo-text">fin<span>DZ</span></span>
@@ -40,10 +39,8 @@
     </div>
   </aside>
 
-  <!-- ========== MAIN AREA ========== -->
   <div class="main">
 
-    <!-- top bar -->
     <header class="topbar">
       <div>
         <h1>Talent ATS Directory<span>.</span></h1>
@@ -56,71 +53,32 @@
       </div>
     </header>
 
-    <!-- page content -->
     <main class="content">
 
       <section class="card applicants-card">
-        <h2>Applicants Pipeline (42 Total · 8 Shortlisted)</h2>
+        <h2 id="applicants-heading">Applicants Pipeline (42 Total · 8 Shortlisted)</h2>
 
-        <input type="text" class="filter-box" placeholder="🔍 Filter by student name, university, degree, or AI match score...">
+        <input type="text" id="applicant-search" class="filter-box"
+          placeholder="🔍 Filter by student name, university, degree, or AI match score...">
 
         <table class="table">
-          <tr>
-            <th>CANDIDATE</th>
-            <th>DEGREE &amp; FACULTY</th>
-            <th>MATCH SCORE</th>
-            <th>STAGE</th>
-            <th class="right">ACTIONS</th>
-          </tr>
-          <tr>
-            <td>
-              <div class="person">
-                <div class="avatar avatar-md bg-blue">YB</div>
-                <div>
-                  <p class="person-name">Yacine Benali</p>
-                  <p class="degree text-coral">M2 Artificial Intelligence</p>
-                </div>
-              </div>
-            </td>
-            <td class="faculty">USTHB (Algiers) · Rank 2/120</td>
-            <td><span class="badge badge-green">98% Match</span></td>
-            <td class="stage text-green">Convention Sealed ✓</td>
-            <td class="right"><a href="applicant-details.html" class="btn btn-coral btn-small">View Candidate ↗</a></td>
-          </tr>
-          <tr>
-            <td>
-              <div class="person">
-                <div class="avatar avatar-md bg-green">SK</div>
-                <div>
-                  <p class="person-name">Sarah Kaci</p>
-                  <p class="degree text-green">State Engineering in CS</p>
-                </div>
-              </div>
-            </td>
-            <td class="faculty">ESI (Oued Smar) · Mention TB</td>
-            <td><span class="badge badge-green">95% Match</span></td>
-            <td class="stage text-blue">Interview Scheduled</td>
-            <td class="right"><a href="applicant-details.html" class="btn btn-coral btn-small">View Candidate ↗</a></td>
-          </tr>
-          <tr>
-            <td>
-              <div class="person">
-                <div class="avatar avatar-md bg-amber">MB</div>
-                <div>
-                  <p class="person-name">Mehdi Boumediene</p>
-                  <p class="degree text-amber">M2 Petroleum Geology</p>
-                </div>
-              </div>
-            </td>
-            <td class="faculty">Univ. Oran 1 (Ahmed Ben Bella)</td>
-            <td><span class="badge badge-purple">89% Match</span></td>
-            <td class="stage text-coral">Under Review</td>
-            <td class="right"><a href="applicant-details.html" class="btn btn-coral btn-small">View Candidate ↗</a></td>
-          </tr>
+          <thead>
+            <tr>
+              <th>CANDIDATE</th>
+              <th>DEGREE &amp; FACULTY</th>
+              <th>MATCH SCORE</th>
+              <th>STAGE</th>
+              <th class="right">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="applicant-list"></tbody>
         </table>
       </section>
-    </main>
 
+    </main>
   </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/applicants.js"></script>
 </body>
 </html>
