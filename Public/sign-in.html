@@ -10,13 +10,17 @@
   <link rel="stylesheet" href="sign-in.css">
   <script src="js/data.js" defer></script>
   <script src="js/auth.js" defer></script>
+  <script src="js/login.js" defer></script>
 </head>
 <body>
   <main class="hero hero--auth">
 
     <header class="topbar">
       <a href="home.html" class="nav__logo" aria-label="FinDZ home"><img src="assets/logo.svg" alt="FinDZ"></a>
-      <a href="home.html" class="btn btn--ghost btn--sm">← Back to Home</a>
+      <div class="nav__actions">
+        <a href="home.html" class="btn btn--ghost btn--sm">← Back to Home</a>
+        <a href="sign-up.html" class="btn btn--ghost btn--sm">Don't have an account? <span class="peach">Register</span></a>
+      </div>
     </header>
 
     <div class="auth">
@@ -46,20 +50,21 @@
         <div class="tabs" role="tablist">
           <button type="button" class="tab is-active" role="tab" data-label="Student / Institutional email">Student</button>
           <button type="button" class="tab" role="tab" data-label="Business email">Enterprise</button>
-          <button type="button" class="tab" role="tab" data-label="University email">University</button>
         </div>
 
-        <form action="#" onsubmit="return false">
+        <form id="login-form">
           <label class="field">
             <span class="field__label" id="email-label">Student / Institutional email</span>
-            <span class="input"><input type="email" placeholder="name@univ.edu.dz" autocomplete="email"></span>
+            <span class="input"><input type="text" id="login-username" placeholder="name@univ.edu.dz or username" autocomplete="username" required></span>
           </label>
 
           <label class="field">
             <span class="field__label">Password</span>
-            <span class="input"><input type="password" id="pw" placeholder="••••••••" autocomplete="current-password">
+            <span class="input"><input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required>
               <button type="button" class="input__tag input__tag--btn" id="pw-toggle">Show</button></span>
           </label>
+
+          <p id="login-error" class="login-error" role="alert" style="display: none;"></p>
 
           <div class="row">
             <label class="check"><input type="checkbox" checked><i></i>Remember this device</label>
@@ -67,10 +72,6 @@
           </div>
 
           <button type="submit" class="btn btn--primary btn--block">Sign In to FinDZ →</button>
-
-          <div class="or"><span>Or with</span></div>
-
-          <a href="#" class="btn btn--outline btn--block btn--progres"><i class="pdot">P</i>Instant Sign-In with PROGRES (MESRS)</a>
 
           <p class="note">New student or industrial partner? <a href="sign-up.html" class="link">Create Account →</a></p>
         </form>
@@ -82,21 +83,5 @@
       <p class="bar__meta"><b>69</b> Wilayas - National Ecosystem</p>
     </footer>
   </main>
-
-  <script>
-    document.querySelectorAll('.tab').forEach(function (t) {
-      t.addEventListener('click', function () {
-        document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('is-active'); });
-        t.classList.add('is-active');
-        document.getElementById('email-label').textContent = t.dataset.label;
-      });
-    });
-    var pw = document.getElementById('pw'), tg = document.getElementById('pw-toggle');
-    tg.addEventListener('click', function () {
-      var show = pw.type === 'password';
-      pw.type = show ? 'text' : 'password';
-      tg.textContent = show ? 'Hide' : 'Show';
-    });
-  </script>
 </body>
 </html>

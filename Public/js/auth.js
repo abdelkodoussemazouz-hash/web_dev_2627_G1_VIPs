@@ -7,7 +7,9 @@ function findAccount(username, password) {
   }
 
   for (const account of siteData.accounts) {
-    if (account.username === username && account.password === password) {
+    // Check if credentials match either by username or by email
+    const isUserMatch = account.username === username || account.email === username;
+    if (isUserMatch && account.password === password) {
       return account;
     }
   }
