@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="sign-up.css">
   <link rel="stylesheet" href="sign-up-enterprise.css">
   <script src="js/data.js" defer></script>
+  <script src="js/signup.js" defer></script>
 </head>
 <body class="night">
   <div class="page">
@@ -33,12 +34,12 @@
         <h1 id="ent-title" class="card__title">Register Your Enterprise<b>.</b></h1>
         <p class="card__sub">Post graduation PFE missions, access student dossiers, and sign legal MESRS tripartite conventions.</p>
 
-        <form action="#" method="post" class="signup-grid">
+        <form id="enterprise-signup-form" class="signup-grid">
           
           <label class="field">
             <span class="field__label">Company / Organization Legal Name</span>
             <span class="input">
-              <input type="text" placeholder="e.g. Sonatrach R&amp;D, Yassir Tech" required autocomplete="organization">
+              <input type="text" id="enterprise-company-name" placeholder="e.g. Sonatrach R&amp;D, Yassir Tech" required autocomplete="organization">
             </span>
           </label>
 
@@ -99,7 +100,7 @@
           <label class="field">
             <span class="field__label">Corporate Business Email</span>
             <span class="input">
-              <input type="email" placeholder="contact@company.dz" required autocomplete="email">
+              <input type="email" id="enterprise-email" placeholder="contact@company.dz" required autocomplete="email">
             </span>
           </label>
 
@@ -113,16 +114,18 @@
           <label class="field">
             <span class="field__label">Account Password</span>
             <span class="input">
-              <input type="password" placeholder="••••••••" required autocomplete="new-password">
+              <input type="password" id="enterprise-password" placeholder="••••••••" required autocomplete="new-password">
             </span>
           </label>
 
           <label class="field">
             <span class="field__label">Confirm Password</span>
             <span class="input">
-              <input type="password" placeholder="••••••••" required autocomplete="new-password">
+              <input type="password" id="enterprise-confirm-password" placeholder="••••••••" required autocomplete="new-password">
             </span>
           </label>
+
+          <p id="enterprise-signup-error" class="signup-error" role="alert" style="display: none;"></p>
 
           <div class="field field--full">
             <label class="check">
