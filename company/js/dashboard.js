@@ -1,7 +1,23 @@
 
 "use strict";
 
+// Load saved company information
+
+const savedCompany = localStorage.getItem("companyProfile");
+
+if (savedCompany) {
+
+    try {
+        Object.assign(siteData.companies[0], JSON.parse(savedCompany));
+    } catch (error) {
+        console.log("Could not load saved company information.");
+    }
+
+}
+
+
 // Get company information
+
 const company = siteData.companies[0];
 const account = siteData.accounts[0];
 const stats = siteData.dashboardStats[0];
@@ -10,7 +26,7 @@ const stats = siteData.dashboardStats[0];
 // 1. Display company information
 
 document.querySelector("#company-title").textContent =
-    company.name + " Recruiter Portal.";
+    company.fullName || company.name + " Recruiter Portal.";
 
 document.querySelector("#company-description").textContent =
     company.tagline + " · Accreditation No. " +
@@ -77,8 +93,6 @@ function renderApplications() {
 
     const searchText = searchInput.value.toLowerCase();
 
-    // Filter applications according to the search
-
     const filteredApplications = siteData.recentApplications.filter(
         function (application) {
 
@@ -87,24 +101,19 @@ function renderApplications() {
                 application.specialty.toLowerCase().includes(searchText) ||
                 application.institution.toLowerCase().includes(searchText)
             );
+
         }
     );
 
-
-    // Create a table row for every matching application
 
     filteredApplications.forEach(function (application, index) {
 
         const row = document.createElement("tr");
 
-        // Candidate cell
-
         const candidateCell = document.createElement("td");
 
         const person = document.createElement("div");
         person.classList.add("person");
-
-        // Avatar
 
         const avatar = document.createElement("div");
         avatar.classList.add("avatar", "avatar-sm");
@@ -121,8 +130,6 @@ function renderApplications() {
         );
 
         avatar.textContent = getInitials(application.studentName);
-
-        // Candidate information
 
         const personDetails = document.createElement("div");
 
@@ -143,15 +150,11 @@ function renderApplications() {
         candidateCell.append(person);
 
 
-        // Institution cell
-
         const institutionCell = document.createElement("td");
 
         institutionCell.classList.add("institution");
         institutionCell.textContent = application.institution;
 
-
-        // Match score cell
 
         const scoreCell = document.createElement("td");
 
@@ -170,8 +173,6 @@ function renderApplications() {
         scoreCell.append(scoreBadge);
 
 
-        // Add all cells to the row
-
         row.append(candidateCell);
         row.append(institutionCell);
         row.append(scoreCell);
@@ -180,8 +181,6 @@ function renderApplications() {
 
     });
 
-
-    // Display a message if nothing matches the search
 
     if (filteredApplications.length === 0) {
 
@@ -196,6 +195,7 @@ function renderApplications() {
 
         row.append(cell);
         applicationsList.append(row);
+
     }
 
 }
@@ -216,16 +216,10 @@ function renderAgreements() {
 
         box.classList.add("box", "agreement");
 
-
-        // Agreement number
-
         const title = document.createElement("h4");
 
         title.textContent =
             "Agreement #" + agreement.agreementCode;
-
-
-        // Agreement status
 
         const status = document.createElement("p");
 
@@ -245,9 +239,6 @@ function renderAgreements() {
 
         }
 
-
-        // Intern information
-
         const intern = document.createElement("p");
 
         intern.classList.add("intern");
@@ -255,9 +246,6 @@ function renderAgreements() {
         intern.textContent =
             "Intern: " + agreement.intern +
             " (" + agreement.institution + ")";
-
-
-        // Add information to the agreement box
 
         box.append(title);
         box.append(status);
@@ -268,8 +256,6 @@ function renderAgreements() {
     });
 
 
-    // Display a message if there are no agreements
-
     if (siteData.agreements.length === 0) {
 
         const message = document.createElement("p");
@@ -278,6 +264,7 @@ function renderAgreements() {
         message.textContent = "No conventions in progress.";
 
         agreementsList.append(message);
+
     }
 
 }
