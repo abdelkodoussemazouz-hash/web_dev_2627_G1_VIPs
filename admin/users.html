@@ -65,41 +65,15 @@
               <th scope="col">ACTIONS</th>
             </tr>
           </thead>
-          <tbody>
-            <tr data-role="student">
-              <td><div class="person"><div class="avatar " aria-hidden="true">YB</div><div><strong>Yacine Benali</strong><small>ID: 202131048892 (PROGRES)</small></div></div></td>
-              <td>Student &middot; USTHB Faculty of Computing</td>
-              <td>16 - Algiers</td>
-              <td><span class="badge green">Certified Active</span></td>
-              <td><a class="btn" href="#">Manage &#8599;</a></td>
-            </tr>
-            <tr data-role="enterprise">
-              <td><div class="person"><div class="avatar peach" aria-hidden="true">SH</div><div><strong>Sonatrach Corporate R&amp;D</strong><small>NIF: 000016001234567</small></div></div></td>
-              <td>Enterprise &middot; National Energy Group</td>
-              <td>35 - Boumerd&egrave;s</td>
-              <td><span class="badge lavender">Accredited Tier A</span></td>
-              <td><a class="btn" href="#">Manage &#8599;</a></td>
-            </tr>
-          </tbody>
+          <tbody id="users-body"></tbody>
         </table>
       </div>
     </section>
   </main>
 
-  <script>
-    // Role tabs: show only the rows that match the selected role
-    document.querySelectorAll('.tab').forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        document.querySelectorAll('.tab').forEach(function (t) {
-          t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-        });
-        var filter = tab.dataset.filter;
-        document.querySelectorAll('#users-table tbody tr').forEach(function (row) {
-          row.hidden = !(filter === 'all' || row.dataset.role === filter);
-        });
-      });
-    });
-  </script>
+  <script src="js/data.js" defer></script>
+  <script src="js/dom.js" defer></script>
+  <script src="js/users.js" defer></script>
 </body>
 </html>
 

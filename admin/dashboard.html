@@ -47,8 +47,8 @@
     <section class="stats" aria-label="National figures">
       <div class="glass stat"><p class="stat-label"><span class="dot"></span>ENROLLED STUDENTS</p><strong class="stat-value">2,420,000</strong><p class="stat-note">Across 115 Universities</p></div>
       <div class="glass stat"><p class="stat-label"><span class="dot green"></span>VERIFIED ENTERPRISES</p><strong class="stat-value">3,450</strong><p class="stat-note">Audited Tax &amp; CNRC</p></div>
-      <div class="glass stat"><p class="stat-label"><span class="dot peach"></span>CONVENTIONS</p><strong class="stat-value">24,850</strong><p class="stat-note">Signed &amp; Validated</p></div>
-      <div class="glass stat"><p class="stat-label"><span class="dot amber"></span>COMPLIANCE RATE</p><strong class="stat-value">99.4%</strong><p class="stat-note">Decree No. 13-306</p></div>
+      <div class="glass stat"><p class="stat-label"><span class="dot peach"></span>CONVENTIONS</p><strong class="stat-value" id="stat-conventions">24,850</strong><p class="stat-note">Signed &amp; Validated</p></div>
+      <div class="glass stat"><p class="stat-label"><span class="dot amber"></span>COMPLIANCE RATE</p><strong class="stat-value" id="stat-compliance">99.4%</strong><p class="stat-note">Decree No. 13-306</p></div>
     </section>
 
     <section class="glass panel" aria-labelledby="wilaya-title">
@@ -64,35 +64,16 @@
               <th scope="col">AUDIT</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td class="strong">16 - Algiers (Capital Hub)</td>
-              <td>8 Universities (USTHB, Univ Alger 1, 2, 3, ESI, EPAU...)</td>
-              <td class="accent">8,420 Conventions</td>
-              <td><span class="badge green">100% Certified &#10003;</span></td>
-              <td><a class="btn" href="#">Inspect &#8599;</a></td>
-            </tr>
-            <tr>
-              <td class="strong">31 - Oran (Western Hub)</td>
-              <td>4 Universities (USTO-MB, Univ Oran 1, 2, ENPO)</td>
-              <td class="accent">4,120 Conventions</td>
-              <td><span class="badge green">99.2% Certified &#10003;</span></td>
-              <td><a class="btn" href="#">Inspect &#8599;</a></td>
-            </tr>
-            <tr>
-              <td class="strong">25 - Constantine (Eastern Hub)</td>
-              <td>3 Universities (Mentouri, Abdelhamid Mehri, Salah Boubnider)</td>
-              <td class="accent">3,280 Conventions</td>
-              <td><span class="badge green">99.6% Certified &#10003;</span></td>
-              <td><a class="btn" href="#">Inspect &#8599;</a></td>
-            </tr>
-          </tbody>
+          <tbody id="wilaya-body"></tbody>
         </table>
       </div>
       <div class="panel-foot"><a class="btn large" href="reports.html">Generate National MESRS Report &#8599;</a></div>
     </section>
   </main>
 
+  <script src="js/data.js" defer></script>
+  <script src="js/dom.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
 </body>
 </html>
 

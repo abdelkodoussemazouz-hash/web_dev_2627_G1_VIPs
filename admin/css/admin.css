@@ -312,6 +312,7 @@ button { font-family: inherit; }
 .table tbody tr:hover td { background: rgba(255, 255, 255, .09); }
 .table .strong { font-size: 16.5px; font-weight: 800; }
 .table .accent { font-size: 16.5px; font-weight: 800; color: var(--peach); }
+.table .table-empty { text-align: center; font-weight: 600; color: var(--slate-400); }
 
 .person { display: flex; align-items: center; gap: 14px; }
 .person strong { display: block; font-size: 15.5px; font-weight: 800; }
@@ -391,6 +392,24 @@ button { font-family: inherit; }
 
 /* ---------- Review list (verifications, offers, reports, feedback) ---------- */
 .queue { display: flex; flex-direction: column; gap: 20px; }
+
+.queue-empty {
+  padding: 32px 20px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--slate-400);
+  background: var(--glass-soft);
+  border: 1.2px solid var(--glass-stroke);
+  border-radius: var(--radius-row);
+}
+
+.list-status {
+  min-height: 20px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--emerald-text);
+}
 
 .item {
   display: grid;
