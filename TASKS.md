@@ -158,17 +158,17 @@ Each page has one responsible owner and one different reviewer.
 
 |---|---|---|---|---|
 
-| Admin Dashboard | `admin/dashboard.html` | Member 4 | Member 1 | Not started |
+| Admin Dashboard | `admin/dashboard.html` | Member 4 | Member 1 | Ready for review (dynamic) |
 
-| User Management | `admin/users.html` | Member 4 | Member 1 | Not started |
+| User Management | `admin/users.html` | Member 4 | Member 1 | Ready for review (dynamic) |
 
-| Verification Management | `admin/verifications.html` | Member 4 | Member 1 | Not started |
+| Verification Management | `admin/verifications.html` | Member 4 | Member 1 | Ready for review (dynamic) |
 
-| Offer Moderation | `admin/offers.html` | Member 4 | Member 1 | Not started |
+| Offer Moderation | `admin/offers.html` | Member 4 | Member 1 | Ready for review (dynamic) |
 
-| Reports | `admin/reports.html` | Member 4 | Member 1 | Not started |
+| Reports | `admin/reports.html` | Member 4 | Member 1 | Ready for review (dynamic) |
 
-| Feedback | `admin/feedback.html` | Member 4 | Member 1 | Not started |
+| Feedback | `admin/feedback.html` | Member 4 | Member 1 | Ready for review (dynamic) |
 
 
 
