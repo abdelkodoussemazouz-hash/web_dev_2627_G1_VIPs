@@ -27,9 +27,14 @@ function createWilayaRow(wilaya) {
   );
 
   const complianceCell = document.createElement("td");
-  complianceCell.append(
-    makeElement("span", "badge green", `${wilaya.compliance}% Certified ✓`)
+  const complianceBadge = makeElement(
+    "span",
+    "badge",
+    `${wilaya.compliance}% Certified ✓`
   );
+  // State shown with a class: amber below 99%, green otherwise.
+  complianceBadge.classList.add(wilaya.compliance >= 99 ? "green" : "amber");
+  complianceCell.append(complianceBadge);
 
   const auditCell = document.createElement("td");
   const inspectLink = makeElement("a", "btn", "Inspect ↗");
