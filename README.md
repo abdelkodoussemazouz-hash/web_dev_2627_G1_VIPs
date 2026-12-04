@@ -65,7 +65,7 @@ Every page loads the scripts in this order:
 | `accounts` | array of objects | Admin supervisors allowed to sign in. Keys: `id` (number), `name` (string), `address` (string), `email` (string), `username` (string), `password` (string). |
 | `users` | array of objects | National directory entries. Keys: `id` (number), `name`, `role` (`student`, `enterprise`, `dean`), `identifier` (student ID or NIF), `affiliation`, `wilaya`, `status`, `statusTone` (badge colour), `initials`, `avatarTone` (avatar colour). |
 | `companies` | array of objects | Enterprises in the accreditation queue. Keys: `id`, `name`, `wilaya`, `cnrc`, `nif`, `details`, `initials`, `tone`, `audit` (percentage), `status` (`pending` or `approved`). |
-| `offers` | array of objects | Internship offers to moderate. Keys: `id`, `company`, `title`, `stipend` (DZD per month, number), `mentor`, `wilaya`, `initials`, `tone`, `note`, `status` (`pending` or `approved`). |
+| `offers` | array of objects | Internship offers to moderate. Keys: `id`, `company`, `title`, `stipend` (DZD per month, number), `mentor`, `wilaya`, `initials`, `tone`, `note`, `noteTone` (colour of the note), `status` (`pending` or `approved`). |
 | `reports` | array of objects | Grievance cases. Keys: `id`, `reference`, `title`, `summary`, `note`, `initials`, `tone`, `status` (`open` or `resolved`). |
 | `feedback` | array of objects | Post-PFE quality ratings. Keys: `id`, `company`, `completed` (number), `recommended` (percentage), `satisfaction` (percentage), `score` (out of 5), `initials`, `tone`, `status` (`new` or `audited`). |
 | `wilayas` | array of objects | National conventions table. Keys: `id`, `code`, `name`, `universities`, `conventions` (number), `compliance` (percentage). |

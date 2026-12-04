@@ -45,32 +45,15 @@
 
   <main class="main">
     <section class="glass panel" aria-labelledby="q-title">
-      <h2 class="panel-title" id="q-title">Accreditation Audit Queue (8 Pending Review)</h2>
-      <div class="queue">
-        <article class="item">
-          <div class="item-mark green" aria-hidden="true">BP</div>
-          <div class="item-body">
-            <h3 class="item-title">Biopharm R&amp;D Division (Algiers)</h3>
-            <p class="item-meta">CNRC: 16B0098234 &middot; NIF: 001616098234001 &middot; Full Trainee Insurance Provided</p>
-            
-          </div>
-          <span class="badge green">Compliance Audit 100%</span>
-          <a class="btn" href="#">Approve License &#8599;</a>
-        </article>
-        <article class="item">
-          <div class="item-mark " aria-hidden="true">DJ</div>
-          <div class="item-body">
-            <h3 class="item-title">Djezzy (Optimum Telecom Alg&eacute;rie)</h3>
-            <p class="item-meta">CNRC: 01B0087612 &middot; NIF: 000116087612345 &middot; Annual Convention Target: 150 Interns</p>
-            
-          </div>
-          <span class="badge green">Compliance Audit 100%</span>
-          <a class="btn" href="#">Approve License &#8599;</a>
-        </article>
-      </div>
+      <h2 class="panel-title" id="q-title">Accreditation Audit Queue (4 Pending Review)</h2>
+      <p class="list-status" id="verification-status" role="status"></p>
+      <div class="queue" id="verification-list"></div>
     </section>
   </main>
 
+  <script src="js/data.js" defer></script>
+  <script src="js/dom.js" defer></script>
+  <script src="js/verifications.js" defer></script>
 </body>
 </html>
 

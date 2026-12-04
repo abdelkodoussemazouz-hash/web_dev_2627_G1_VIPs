@@ -196,6 +196,7 @@ const siteData = {
       initials: "SN",
       tone: "peach",
       note: "Tripartite Guarantee: Full MESRS Civil Liability & Insurance Active",
+      noteTone: "",
       status: "pending"
     },
     {
@@ -208,6 +209,7 @@ const siteData = {
       initials: "DJ",
       tone: "",
       note: "Tripartite Guarantee: Full MESRS Civil Liability & Insurance Active",
+      noteTone: "",
       status: "pending"
     },
     {
@@ -220,6 +222,7 @@ const siteData = {
       initials: "BP",
       tone: "green",
       note: "Tripartite Guarantee: Full MESRS Civil Liability & Insurance Active",
+      noteTone: "",
       status: "pending"
     },
     {
@@ -232,6 +235,7 @@ const siteData = {
       initials: "CV",
       tone: "rose",
       note: "Insurance certificate expired on 30/11/2026 · Validation on hold",
+      noteTone: "rose",
       status: "pending"
     }
   ],

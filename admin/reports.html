@@ -45,22 +45,15 @@
 
   <main class="main">
     <section class="glass panel" aria-labelledby="r-title">
-      <h2 class="panel-title" id="r-title">Active Grievance &amp; Mediation Log (1 Open, 42 Resolved)</h2>
-      <div class="queue">
-        <article class="item">
-          <div class="item-mark green" aria-hidden="true">&#10003;</div>
-          <div class="item-body">
-            <h3 class="item-title">Case #DZ-MESRS-2026-0038: Stipend Disbursement Delay (Resolved)</h3>
-            <p class="item-meta">University of Constantine 1 trainee payment reconciled via central FinDZ tripartite account.</p>
-            <p class="item-note ">Resolved within 48 hours &middot; Trainee Confirmed Receipt</p>
-          </div>
-          <span class="badge green">Resolved</span>
-          <a class="btn ghost" href="#">View Case File &#8599;</a>
-        </article>
-      </div>
+      <h2 class="panel-title" id="r-title">Active Grievance &amp; Mediation Log (2 Open, 1 Resolved)</h2>
+      <p class="list-status" id="report-status" role="status"></p>
+      <div class="queue" id="report-list"></div>
     </section>
   </main>
 
+  <script src="js/data.js" defer></script>
+  <script src="js/dom.js" defer></script>
+  <script src="js/reports.js" defer></script>
 </body>
 </html>
 
