@@ -1,9 +1,7 @@
 "use strict";
 
 /* =====================================================
-   applicants.js - Applicants ATS Directory Controller
-   Supports search, offer filter (?offerId=), stage
-   filter, shortlisting/status updates, and detail links.
+   applicants.js - Applicants ATS Directory
    ===================================================== */
 
 const applicantList = document.querySelector("#applicant-list");
@@ -16,241 +14,190 @@ const applicants = loadApplicants();
 const offers = loadOffers();
 
 const STAGES = [
-    "Under Review",
-    "Shortlisted",
-    "Interview Scheduled",
-    "Convention Sealed",
-    "Accepted",
-    "Rejected"
+  "Under Review",
+  "Shortlisted",
+  "Interview Scheduled",
+  "Convention Sealed",
+  "Accepted",
+  "Rejected"
 ];
 
 function saveApplicants() {
-    saveToStorage(COMPANY_STORAGE_KEYS.applicants, applicants);
+  writeStorage(COMPANY_STORAGE_KEYS.applicants, applicants);
 }
 
 function populateOfferFilter() {
-    if (!offerFilter) {
-        return;
-    }
-    offerFilter.innerHTML = "";
+  offerFilter.innerHTML = "";
+  const allOpt = makeElement("option", "", "All Offers");
+  allOpt.value = "All";
+  offerFilter.append(allOpt);
 
-    const allOption = document.createElement("option");
-    allOption.value = "All";
-    allOption.textContent = "All Offers";
-    offerFilter.append(allOption);
+  offers.forEach(function (offer) {
+    const opt = makeElement("option", "", offer.title);
+    opt.value = String(offer.id);
+    offerFilter.append(opt);
+  });
 
-    offers.forEach(function (offer) {
-        const opt = document.createElement("option");
-        opt.value = String(offer.id);
-        opt.textContent = offer.title;
-        offerFilter.append(opt);
+  const params = new URLSearchParams(window.location.search);
+  const requestedId = params.get("offerId");
+  if (requestedId) {
+    const exists = Array.from(offerFilter.options).some(function (opt) {
+      return opt.value === requestedId;
     });
-
-    const params = new URLSearchParams(window.location.search);
-    const requestedOfferId = params.get("offerId");
-    if (requestedOfferId) {
-        const exists = Array.from(offerFilter.options).some(function (opt) {
-            return opt.value === requestedOfferId;
-        });
-        if (exists) {
-            offerFilter.value = requestedOfferId;
-        }
+    if (exists) {
+      offerFilter.value = requestedId;
     }
+  }
 }
 
 function updateHeadingStats() {
-    const shortlistedCount = applicants.filter(function (a) {
-        return a.stage === "Shortlisted" ||
-            a.stage === "Interview Scheduled" ||
-            a.stage === "Convention Sealed" ||
-            a.stage === "Accepted";
-    }).length;
+  const advancedCount = applicants.filter(function (a) {
+    return a.stage === "Shortlisted" ||
+      a.stage === "Interview Scheduled" ||
+      a.stage === "Convention Sealed" ||
+      a.stage === "Accepted";
+  }).length;
 
-    headingEl.textContent =
-        "Applicants Pipeline (" + applicants.length + " Total · " + shortlistedCount + " Shortlisted / Advanced)";
-}
-
-function pushStatusNotification(applicant, newStage) {
-    const notifications = loadFromStorage(
-        COMPANY_STORAGE_KEYS.notifications,
-        Array.isArray(siteData.notifications) ? siteData.notifications.slice() : []
-    );
-    notifications.unshift({
-        id: Date.now(),
-        type: "application",
-        icon: "✓",
-        iconBg: "bg-blue",
-        highlight: newStage === "Shortlisted" || newStage === "Accepted",
-        title: "Applicant Status Updated: " + applicant.name + " → " + newStage,
-        message: (applicant.offerTitle || "PFE Mission") + " (" + applicant.institution + ")",
-        time: "Just now",
-        timeClass: "text-blue",
-        actionLabel: "View Candidate ↗",
-        actionHref: "applicant-details.html?id=" + encodeURIComponent(applicant.id),
-        read: false
-    });
-    saveToStorage(COMPANY_STORAGE_KEYS.notifications, notifications);
+  headingEl.textContent =
+    "Applicants Pipeline (" + applicants.length + " Total · " + advancedCount + " Shortlisted / Advanced)";
 }
 
 function createApplicantRow(applicant, index) {
-    const row = document.createElement("tr");
-    row.classList.add("applicant-row");
-    row.dataset.id = applicant.id;
+  const row = makeElement("tr", "applicant-row");
 
-    // Candidate & Offer cell
-    const candidateCell = document.createElement("td");
-    const person = document.createElement("div");
-    person.classList.add("person");
+  // Candidate cell
+  const candidateCell = document.createElement("td");
+  const person = makeElement("div", "person");
+  const colors = ["bg-blue", "bg-green", "bg-amber", "bg-orange"];
+  const avatar = makeElement(
+    "div",
+    "avatar avatar-md " + colors[index % colors.length],
+    applicant.initials || getInitials(applicant.name)
+  );
 
-    const avatar = document.createElement("div");
-    avatar.classList.add("avatar", "avatar-md");
-    const colors = ["bg-blue", "bg-green", "bg-amber", "bg-orange"];
-    avatar.classList.add(colors[index % colors.length]);
-    avatar.textContent = applicant.initials || getInitials(applicant.name);
+  const info = document.createElement("div");
+  info.append(
+    makeElement("p", "person-name", applicant.name),
+    makeElement("p", "offer-ref", "Applied: " + (applicant.offerTitle || "PFE Opportunity"))
+  );
+  person.append(avatar, info);
+  candidateCell.append(person);
 
-    const info = document.createElement("div");
-    const name = document.createElement("p");
-    name.classList.add("person-name");
-    name.textContent = applicant.name;
+  // Degree & Faculty cell
+  const faculty = makeElement("td", "faculty");
+  faculty.append(
+    makeElement("p", "degree text-coral", applicant.degree),
+    makeElement("p", "", applicant.institution + (applicant.academicResult ? " · " + applicant.academicResult : ""))
+  );
 
-    const offerRef = document.createElement("p");
-    offerRef.classList.add("offer-ref");
-    offerRef.textContent = "Applied: " + (applicant.offerTitle || "PFE Opportunity");
+  // Match score cell
+  const scoreCell = document.createElement("td");
+  const badgeClass = applicant.matchScore >= 90 ? "badge badge-green" : "badge badge-purple";
+  scoreCell.append(makeElement("span", badgeClass, applicant.matchScore + "% Match"));
 
-    info.append(name, offerRef);
-    person.append(avatar, info);
-    candidateCell.append(person);
+  // Stage dropdown cell
+  const stageCell = document.createElement("td");
+  const stageSelect = makeElement("select", "stage-select");
+  stageSelect.setAttribute("aria-label", "Stage for " + applicant.name);
 
-    // Degree & Faculty cell
-    const faculty = document.createElement("td");
-    faculty.classList.add("faculty");
+  STAGES.forEach(function (stage) {
+    const opt = makeElement("option", "", stage);
+    opt.value = stage;
+    stageSelect.append(opt);
+  });
+  stageSelect.value = applicant.stage || "Under Review";
 
-    const degree = document.createElement("p");
-    degree.classList.add("degree", "text-coral");
-    degree.textContent = applicant.degree;
+  stageSelect.addEventListener("change", function () {
+    applicant.stage = stageSelect.value;
+    saveApplicants();
+    updateHeadingStats();
+    addCompanyNotification(
+      "application",
+      "Applicant Status: " + applicant.name + " → " + applicant.stage,
+      (applicant.offerTitle || "PFE Mission") + " (" + applicant.institution + ")",
+      "View Candidate ↗",
+      "applicant-details.html?id=" + applicant.id,
+      applicant.stage === "Shortlisted" || applicant.stage === "Accepted"
+    );
+    showStatus("#applicants-status", applicant.name + " moved to " + applicant.stage + ".", "success");
+  });
+  stageCell.append(stageSelect);
 
-    const inst = document.createElement("p");
-    inst.textContent = applicant.institution + (applicant.academicResult ? " · " + applicant.academicResult : "");
-    faculty.append(degree, inst);
+  // Actions cell
+  const actionCell = makeElement("td", "right");
+  const actions = makeElement("div", "applicant-actions");
 
-    // Match Score cell
-    const scoreCell = document.createElement("td");
-    const badge = document.createElement("span");
-    badge.classList.add("badge", applicant.matchScore >= 90 ? "badge-green" : "badge-purple");
-    badge.textContent = applicant.matchScore + "% Match";
-    scoreCell.append(badge);
-
-    // Stage dropdown cell
-    const stageCell = document.createElement("td");
-    const stageSelect = document.createElement("select");
-    stageSelect.classList.add("stage-select");
-    stageSelect.setAttribute("aria-label", "Stage for " + applicant.name);
-
-    STAGES.forEach(function (stageOption) {
-        const opt = document.createElement("option");
-        opt.value = stageOption;
-        opt.textContent = stageOption;
-        stageSelect.append(opt);
+  if (applicant.stage === "Under Review") {
+    const shortlistBtn = makeElement("button", "btn btn-glass btn-small", "Shortlist");
+    shortlistBtn.type = "button";
+    shortlistBtn.addEventListener("click", function () {
+      applicant.stage = "Shortlisted";
+      saveApplicants();
+      addCompanyNotification(
+        "application",
+        "Candidate Shortlisted: " + applicant.name,
+        applicant.name + " (" + applicant.institution + ") was shortlisted.",
+        "View Candidate ↗",
+        "applicant-details.html?id=" + applicant.id,
+        true
+      );
+      render();
+      showStatus("#applicants-status", applicant.name + " shortlisted.", "success");
     });
-    stageSelect.value = applicant.stage || "Under Review";
+    actions.append(shortlistBtn);
+  }
 
-    stageSelect.addEventListener("change", function () {
-        applicant.stage = stageSelect.value;
-        saveApplicants();
-        updateHeadingStats();
-        pushStatusNotification(applicant, applicant.stage);
-        showToast(applicant.name + " moved to " + applicant.stage + ".", "success");
-    });
+  const link = makeElement("a", "btn btn-coral btn-small", "View Candidate ↗");
+  link.href = "applicant-details.html?id=" + applicant.id;
+  actions.append(link);
+  actionCell.append(actions);
 
-    stageCell.append(stageSelect);
-
-    // Action cell
-    const actionCell = document.createElement("td");
-    actionCell.classList.add("right");
-    const actions = document.createElement("div");
-    actions.classList.add("applicant-actions");
-
-    if (applicant.stage !== "Shortlisted" && applicant.stage !== "Convention Sealed" && applicant.stage !== "Accepted") {
-        const shortlistBtn = document.createElement("button");
-        shortlistBtn.type = "button";
-        shortlistBtn.classList.add("btn", "btn-glass", "btn-small");
-        shortlistBtn.textContent = "Shortlist";
-        shortlistBtn.addEventListener("click", function () {
-            applicant.stage = "Shortlisted";
-            saveApplicants();
-            pushStatusNotification(applicant, "Shortlisted");
-            render();
-            showToast(applicant.name + " shortlisted.", "success");
-        });
-        actions.append(shortlistBtn);
-    }
-
-    const link = document.createElement("a");
-    link.href = "applicant-details.html?id=" + encodeURIComponent(applicant.id);
-    link.classList.add("btn", "btn-coral", "btn-small");
-    link.textContent = "View Candidate ↗";
-
-    actions.append(link);
-    actionCell.append(actions);
-
-    row.append(candidateCell, faculty, scoreCell, stageCell, actionCell);
-    return row;
+  row.append(candidateCell, faculty, scoreCell, stageCell, actionCell);
+  return row;
 }
 
 function render() {
-    const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
-    const selectedOffer = offerFilter ? offerFilter.value : "All";
-    const selectedStage = stageFilter ? stageFilter.value : "All";
+  const query = searchInput ? searchInput.value : "";
+  const selectedOffer = offerFilter ? offerFilter.value : "All";
+  const selectedStage = stageFilter ? stageFilter.value : "All";
 
-    const filteredApplicants = applicants.filter(function (applicant) {
-        const skillsText = Array.isArray(applicant.skills) ? applicant.skills.join(" ").toLowerCase() : "";
-        const matchesQuery =
-            applicant.name.toLowerCase().includes(query) ||
-            applicant.degree.toLowerCase().includes(query) ||
-            applicant.institution.toLowerCase().includes(query) ||
-            (applicant.offerTitle || "").toLowerCase().includes(query) ||
-            skillsText.includes(query) ||
-            String(applicant.matchScore).includes(query);
+  const filtered = applicants.filter(function (applicant) {
+    const skillsText = Array.isArray(applicant.skills) ? applicant.skills.join(" ") : "";
+    const searchTarget = [
+      applicant.name,
+      applicant.degree,
+      applicant.institution,
+      applicant.offerTitle || "",
+      skillsText,
+      String(applicant.matchScore)
+    ].join(" ");
 
-        const matchesOffer =
-            selectedOffer === "All" ||
-            String(applicant.offerId) === String(selectedOffer);
+    const okSearch = matchesSearch(searchTarget, query);
+    const okOffer = selectedOffer === "All" || String(applicant.offerId) === String(selectedOffer);
+    const okStage = selectedStage === "All" || applicant.stage === selectedStage;
+    return okSearch && okOffer && okStage;
+  });
 
-        const matchesStage =
-            selectedStage === "All" ||
-            applicant.stage === selectedStage;
+  applicantList.innerHTML = "";
 
-        return matchesQuery && matchesOffer && matchesStage;
-    });
+  filtered.forEach(function (applicant, index) {
+    applicantList.append(createApplicantRow(applicant, index));
+  });
 
-    applicantList.textContent = "";
+  if (filtered.length === 0) {
+    const row = document.createElement("tr");
+    const cell = makeElement("td", "empty-message", "No applicants match your filters.");
+    cell.colSpan = 5;
+    row.append(cell);
+    applicantList.append(row);
+  }
 
-    filteredApplicants.forEach(function (applicant, index) {
-        applicantList.append(createApplicantRow(applicant, index));
-    });
-
-    if (filteredApplicants.length === 0) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-        cell.colSpan = 5;
-        cell.classList.add("empty-message");
-        cell.textContent = "No applicants match the current filters.";
-        row.append(cell);
-        applicantList.append(row);
-    }
-
-    updateHeadingStats();
+  updateHeadingStats();
 }
 
 populateOfferFilter();
-if (searchInput) {
-    searchInput.addEventListener("input", render);
-}
-if (offerFilter) {
-    offerFilter.addEventListener("change", render);
-}
-if (stageFilter) {
-    stageFilter.addEventListener("change", render);
-}
+if (searchInput) searchInput.addEventListener("input", render);
+if (offerFilter) offerFilter.addEventListener("change", render);
+if (stageFilter) stageFilter.addEventListener("change", render);
 
 render();

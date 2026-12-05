@@ -1,274 +1,207 @@
-
 /* =====================================
    FinDZ - Company Dashboard Components
-===================================== */
-
-/* ===== STATISTICS ===== */
+   ===================================== */
 
 .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  width: 100%;
 }
 
 .stat-card {
-    flex: 1 1 200px;
-    min-width: 0;
-    padding: 22px 24px;
-    border-radius: 12px;
+  min-width: 0;
+  padding: 22px 24px;
+  border-radius: 20px;
 }
 
 .stat-label {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--muted);
 }
 
 .dot {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    margin-right: 10px;
-    border-radius: 50%;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
 }
 
-.dot-lavender {
-    background: #A9A6DD;
-}
-
-.dot-coral {
-    background: #F5B69E;
-}
-
-.dot-yellow {
-    background: #FBBF24;
-}
-
-.dot-green {
-    background: #39866A;
-}
+.dot-lavender { background: #A9A6DD; }
+.dot-coral    { background: #F5B69E; }
+.dot-yellow   { background: #FBBF24; }
+.dot-green    { background: #39866A; }
 
 .stat-number {
-    font-size: clamp(25px, 3vw, 34px);
-    font-weight: 800;
-    letter-spacing: -1px;
-    margin: 10px 0 4px;
-    overflow-wrap: anywhere;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 10px 0 4px;
+  overflow-wrap: anywhere;
 }
 
 .stat-sub {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--soft);
-    line-height: 1.5;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+  line-height: 1.5;
 }
 
 /* ===== BANNER ===== */
-
 .banner {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    width: 100%;
-    padding: 24px clamp(18px, 4vw, 40px);
-    margin-top: 25px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  width: 100%;
+  padding: 24px clamp(18px, 3vw, 34px);
+  margin-top: 24px;
 }
 
 .banner-icon {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    font-size: 22px;
-    background: rgba(255, 99, 62, 0.12);
-    border: 1.5px solid var(--coral);
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 22px;
+  background: rgba(245, 182, 158, 0.14);
+  border: 1.5px solid var(--coral);
 }
 
 .banner-content {
-    flex: 1 1 200px;
-    min-width: 0;
+  flex: 1 1 240px;
+  min-width: 0;
 }
 
 .banner h3 {
-    font-size: 17px;
-    font-weight: 800;
+  font-size: 17px;
+  font-weight: 800;
 }
 
 .banner p {
-    font-size: 13.5px;
-    color: var(--muted);
-    margin-top: 6px;
-    line-height: 1.6;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.6;
 }
 
 .banner .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    min-width: 145px;
-    max-width: 100%;
-    min-height: 44px;
-    padding: 12px 22px;
-    margin-left: auto;
-    border-radius: 9px;
-    white-space: nowrap;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 700;
+  margin-left: auto;
 }
 
 /* ===== DASHBOARD GRID ===== */
-
 .dashboard-grid {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 25px;
-    width: 100%;
-    margin-top: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  margin-top: 24px;
 }
 
 .panel-wide {
-    flex: 2 1 450px;
-    min-width: 0;
+  flex: 2 1 420px;
+  min-width: 0;
 }
 
 .panel-narrow {
-    flex: 1 1 260px;
-    min-width: 0;
+  flex: 1 1 280px;
+  min-width: 0;
 }
 
-/* ===== TABLE ===== */
-
 .dashboard-table-container {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  width: 100%;
+  overflow-x: auto;
 }
 
 .panel-wide .table {
-    width: 100%;
-    min-width: 560px;
+  min-width: 520px;
 }
-
-/* ===== INSTITUTIONS ===== */
 
 .institution {
-    font-size: 14.5px;
-    font-weight: 600;
-    overflow-wrap: break-word;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* ===== AGREEMENTS ===== */
-
+/* ===== AGREEMENTS & REPORT BOX ===== */
 .agreement {
-    margin-top: 15px;
-    padding: 16px;
-    border-radius: 10px;
-    min-width: 0;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 14px;
 }
 
 .agreement h4 {
-    font-size: 15px;
-    font-weight: 800;
+  font-size: 15px;
+  font-weight: 800;
 }
 
 .agreement .status {
-    font-size: 13.5px;
-    font-weight: 700;
-    margin: 8px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 8px 0;
 }
 
 .agreement .intern {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.5;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .agreement-ready {
-    border: 1.4px solid #059669;
+  border: 1.4px solid #059669;
 }
-
-/* ===== BUTTONS ===== */
 
 .panel-narrow .btn-block {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    margin-top: 12px;
-    text-align: center;
-    white-space: normal;
-    overflow-wrap: break-word;
+  margin-top: 12px;
 }
 
-/* ===== EMPTY STATE ===== */
-
-.empty-message {
-    text-align: center;
-    padding: 25px !important;
-    color: var(--muted);
-    font-weight: 700;
+.report-summary {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--glass-row);
+  border: 1px solid var(--glass-border);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--soft);
 }
 
-/* ===== TABLET ===== */
+.report-summary h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--coral);
+  margin-bottom: 8px;
+}
 
 @media (max-width: 900px) {
+  .dashboard-grid {
+    flex-direction: column;
+  }
 
-    .dashboard-grid {
-        flex-direction: column;
-        gap: 22px;
-    }
+  .panel-wide,
+  .panel-narrow {
+    width: 100%;
+    flex: 1 1 auto;
+  }
 
-    .dashboard-grid > div {
-        width: 100%;
-        flex: 1 1 100%;
-    }
-
-    .banner {
-        align-items: center;
-    }
+  .banner .btn {
+    margin-left: 0;
+  }
 }
 
-/* ===== MOBILE ===== */
-
 @media (max-width: 600px) {
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-    .stats {
-        gap: 14px;
-    }
-
-    .stat-card {
-        flex: 1 1 100%;
-        padding: 20px;
-    }
-
-    .banner {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 20px;
-        gap: 15px;
-    }
-
-    .banner-icon {
-        width: 44px;
-        height: 44px;
-        min-width: 44px;
-    }
-
-    .banner .btn {
-        width: 100%;
-        margin-left: 0;
-        white-space: normal;
-    }
-
-    .panel-wide .table {
-        min-width: 520px;
-    }
+  .banner .btn {
+    width: 100%;
+  }
 }

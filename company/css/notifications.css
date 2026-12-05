@@ -27,18 +27,12 @@
   margin-bottom: 22px;
 }
 
-.notif-filters .btn-small {
-  height: 38px;
-  line-height: 36px;
-  padding: 0 18px;
-  font-size: 12.5px;
-}
-
 .notice {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 22px 26px;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
   margin-bottom: 16px;
   border-radius: 18px;
 }
@@ -53,8 +47,8 @@
 }
 
 .notice-icon {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,12 +59,12 @@
 }
 
 .notice-text {
-  flex: 1;
+  flex: 1 1 260px;
   min-width: 0;
 }
 
 .notice-text h3 {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 800;
 }
 
@@ -93,27 +87,10 @@
   align-items: center;
 }
 
-.notice-actions .btn-small {
-  height: 38px;
-  line-height: 36px;
-  padding: 0 16px;
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-
-.empty-message {
-  text-align: center;
-  padding: 36px 20px;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .notice {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
-    padding: 18px 20px;
   }
 
   .notice-actions {

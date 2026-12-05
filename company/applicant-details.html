@@ -38,6 +38,8 @@
         <p class="user-role">Verified Recruiter</p>
       </div>
     </div>
+
+    <a class="signout" href="../Public/sign-in.html">Sign out</a>
   </aside>
 
   <!-- ========== MAIN AREA ========== -->
@@ -57,6 +59,8 @@
 
     <!-- page content -->
     <main class="content">
+
+      <p id="details-status" class="status-banner" role="status"></p>
 
       <section class="details-grid">
 
@@ -107,7 +111,7 @@
           <div id="interview-box" class="box" hidden>
             <p class="box-title">SCHEDULE INTERVIEW (SIMULATED)</p>
             <form id="interview-form">
-              <input type="datetime-local" id="interview-datetime" class="search-box" style="width: 100%; border-radius: 12px; margin-bottom: 10px;" required>
+              <input type="datetime-local" id="interview-datetime" class="interview-input" required>
               <button type="submit" class="btn btn-coral btn-small btn-block">Confirm Interview Slot</button>
             </form>
           </div>

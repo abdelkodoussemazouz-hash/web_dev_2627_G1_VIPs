@@ -1,9 +1,7 @@
 "use strict";
 
 /* =====================================================
-   dashboard.js - Company Dashboard Controller
-   Derives live metrics from shared offers, applicants,
-   agreements, and company profile storage.
+   dashboard.js - Simple Company Dashboard Controller
    ===================================================== */
 
 const company = loadCompanyProfile() || siteData.companies[0];
@@ -11,233 +9,206 @@ const account = siteData.accounts[0];
 const offers = loadOffers();
 const applicants = loadApplicants();
 
-// 1. Display company information
+// 1. Display company & user information
 document.querySelector("#company-title").textContent =
-    company.fullName || (company.name + " Recruiter Portal");
+  company.fullName || (company.name + " Recruiter Portal");
 
 document.querySelector("#company-description").textContent =
-    company.tagline + " · Accreditation No. " + company.accreditationNumber;
+  company.tagline + " · Accreditation No. " + company.accreditationNumber;
 
 document.querySelector("#company-city").textContent = company.city;
-
-// 2. Display user information
 document.querySelector("#user-name").textContent = account.name;
 document.querySelector("#user-avatar").textContent = getInitials(account.name);
 
-// 3. Derive & display dashboard statistics
+// 2. Display live recruitment statistics
 function renderStats() {
-    const activeOffersCount = offers.filter(function (offer) {
-        return offer.status === "Active";
-    }).length;
+  const activeOffersCount = offers.filter(function (offer) {
+    return offer.status === "Active";
+  }).length;
 
-    const offerApplicantSum = offers.reduce(function (sum, offer) {
-        return sum + (Number(offer.applicants) || 0);
-    }, 0);
+  const totalOfferApplicants = offers.reduce(function (sum, offer) {
+    return sum + (Number(offer.applicants) || 0);
+  }, 0);
 
-    const interviewsCount = applicants.filter(function (app) {
-        return app.stage === "Interview Scheduled" || app.stage === "Shortlisted";
-    }).length;
+  const interviewsCount = applicants.filter(function (app) {
+    return app.stage === "Interview Scheduled" || app.stage === "Shortlisted";
+  }).length;
 
-    const sealedFromApplicants = applicants.filter(function (app) {
-        return app.stage === "Convention Sealed";
-    }).length;
+  const sealedCount = applicants.filter(function (app) {
+    return app.stage === "Convention Sealed";
+  }).length;
 
-    const signedConventionsCount = Math.max(
-        sealedFromApplicants,
-        Array.isArray(siteData.agreements) ? siteData.agreements.length : 0
+  const agreementsCount = Math.max(
+    sealedCount,
+    Array.isArray(siteData.agreements) ? siteData.agreements.length : 0
+  );
+
+  const weeklyIncrease = siteData.dashboardStats[0]
+    ? siteData.dashboardStats[0].weeklyApplicationsIncrease
+    : 0;
+
+  document.querySelector("#active-offers").textContent = activeOffersCount;
+  document.querySelector("#total-applications").textContent = totalOfferApplicants;
+  document.querySelector("#weekly-applications").textContent =
+    "+" + weeklyIncrease + " this week (" + offers.length + " total offers)";
+  document.querySelector("#total-interviews").textContent = interviewsCount;
+  document.querySelector("#signed-conventions").textContent = agreementsCount;
+}
+
+// 3. Display recent applications with search
+function renderApplications() {
+  const applicationsList = document.querySelector("#recent-applications-list");
+  const searchInput = document.querySelector("#dashboard-search");
+
+  applicationsList.innerHTML = "";
+  const query = searchInput.value;
+
+  const filtered = applicants.filter(function (app) {
+    const details = app.degree + " " + (app.offerTitle || "") + " " + app.institution;
+    return matchesSearch(app.name + " " + details, query);
+  });
+
+  filtered.forEach(function (app, index) {
+    const row = document.createElement("tr");
+
+    const candidateCell = document.createElement("td");
+    const person = makeElement("div", "person");
+
+    const colors = ["bg-blue", "bg-green", "bg-amber", "bg-orange"];
+    const avatar = makeElement(
+      "div",
+      "avatar avatar-sm " + colors[index % colors.length],
+      app.initials || getInitials(app.name)
     );
 
-    const baselineIncrease = (siteData.dashboardStats && siteData.dashboardStats[0])
-        ? siteData.dashboardStats[0].weeklyApplicationsIncrease
-        : 0;
+    const details = document.createElement("div");
+    const nameLink = makeElement("a", "person-name", app.name);
+    nameLink.href = "applicant-details.html?id=" + app.id;
+    nameLink.style.color = "inherit";
+    nameLink.style.textDecoration = "none";
 
-    document.querySelector("#active-offers").textContent = activeOffersCount;
-    document.querySelector("#total-applications").textContent = offerApplicantSum;
-    document.querySelector("#weekly-applications").textContent =
-        "+" + baselineIncrease + " this week (" + offers.length + " total offers)";
-    document.querySelector("#total-interviews").textContent = interviewsCount;
-    document.querySelector("#signed-conventions").textContent = signedConventionsCount;
+    const info = makeElement(
+      "p",
+      "person-info",
+      app.degree + " · " + (app.offerTitle || app.specialty || "")
+    );
+
+    details.append(nameLink, info);
+    person.append(avatar, details);
+    candidateCell.append(person);
+
+    const instCell = makeElement("td", "institution", app.institution);
+
+    const scoreCell = document.createElement("td");
+    const badgeClass = app.matchScore >= 90 ? "badge badge-green" : "badge badge-purple";
+    const scoreBadge = makeElement("span", badgeClass, app.matchScore + "% Match");
+    scoreCell.append(scoreBadge);
+
+    row.append(candidateCell, instCell, scoreCell);
+    applicationsList.append(row);
+  });
+
+  if (filtered.length === 0) {
+    const row = document.createElement("tr");
+    const cell = makeElement("td", "empty-message", "No applications match your search.");
+    cell.colSpan = 3;
+    row.append(cell);
+    applicationsList.append(row);
+  }
 }
 
-// 4. Display recent applications
-function renderApplications() {
-    const applicationsList = document.querySelector("#recent-applications-list");
-    const searchInput = document.querySelector("#dashboard-search");
-
-    applicationsList.innerHTML = "";
-    const searchText = searchInput.value.trim().toLowerCase();
-
-    const filteredApplications = applicants.filter(function (application) {
-        const specialtyText = (application.degree + " · " + (application.specialty || "")).toLowerCase();
-        return (
-            application.name.toLowerCase().includes(searchText) ||
-            specialtyText.includes(searchText) ||
-            application.institution.toLowerCase().includes(searchText)
-        );
-    });
-
-    filteredApplications.forEach(function (application, index) {
-        const row = document.createElement("tr");
-
-        const candidateCell = document.createElement("td");
-        const person = document.createElement("div");
-        person.classList.add("person");
-
-        const avatar = document.createElement("div");
-        avatar.classList.add("avatar", "avatar-sm");
-        const avatarColors = ["bg-blue", "bg-green", "bg-amber", "bg-orange"];
-        avatar.classList.add(avatarColors[index % avatarColors.length]);
-        avatar.textContent = application.initials || getInitials(application.name);
-
-        const personDetails = document.createElement("div");
-        const nameLink = document.createElement("a");
-        nameLink.href = "applicant-details.html?id=" + encodeURIComponent(application.id);
-        nameLink.classList.add("person-name");
-        nameLink.style.color = "inherit";
-        nameLink.style.textDecoration = "none";
-        nameLink.textContent = application.name;
-
-        const specialty = document.createElement("p");
-        specialty.classList.add("person-info");
-        specialty.textContent = application.degree + " · " + (application.offerTitle || application.specialty || "");
-
-        personDetails.append(nameLink, specialty);
-        person.append(avatar, personDetails);
-        candidateCell.append(person);
-
-        const institutionCell = document.createElement("td");
-        institutionCell.classList.add("institution");
-        institutionCell.textContent = application.institution;
-
-        const scoreCell = document.createElement("td");
-        const scoreBadge = document.createElement("span");
-        scoreBadge.classList.add("badge");
-        scoreBadge.classList.add(application.matchScore >= 90 ? "badge-green" : "badge-purple");
-        scoreBadge.textContent = application.matchScore + "% Match";
-        scoreCell.append(scoreBadge);
-
-        row.append(candidateCell, institutionCell, scoreCell);
-        applicationsList.append(row);
-    });
-
-    if (filteredApplications.length === 0) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-        cell.colSpan = 3;
-        cell.classList.add("empty-message");
-        cell.textContent = "No applications match your search.";
-        row.append(cell);
-        applicationsList.append(row);
-    }
-}
-
-// 5. Display agreements
+// 4. Display agreements
 function renderAgreements() {
-    const agreementsList = document.querySelector("#agreements-list");
-    agreementsList.innerHTML = "";
+  const agreementsList = document.querySelector("#agreements-list");
+  agreementsList.innerHTML = "";
 
-    siteData.agreements.forEach(function (agreement) {
-        const box = document.createElement("div");
-        box.classList.add("box", "agreement");
+  siteData.agreements.forEach(function (agreement) {
+    const box = makeElement("div", "box agreement");
+    const title = makeElement("h4", "", "Agreement #" + agreement.agreementCode);
+    const status = makeElement("p", "status");
 
-        const title = document.createElement("h4");
-        title.textContent = "Agreement #" + agreement.agreementCode;
-
-        const status = document.createElement("p");
-        status.classList.add("status");
-
-        if (agreement.status === "Ready for Electronic Signature") {
-            box.classList.add("agreement-ready");
-            status.classList.add("text-green");
-            status.textContent = agreement.status + " ✓";
-        } else {
-            status.classList.add("text-coral");
-            status.textContent = agreement.status;
-        }
-
-        const intern = document.createElement("p");
-        intern.classList.add("intern");
-        intern.textContent = "Intern: " + agreement.intern + " (" + agreement.institution + ")";
-
-        box.append(title, status, intern);
-        agreementsList.append(box);
-    });
-
-    if (siteData.agreements.length === 0) {
-        const message = document.createElement("p");
-        message.classList.add("empty-message");
-        message.textContent = "No conventions in progress.";
-        agreementsList.append(message);
+    if (agreement.status === "Ready for Electronic Signature") {
+      box.classList.add("agreement-ready");
+      status.classList.add("text-green");
+      status.textContent = agreement.status + " ✓";
+    } else {
+      status.classList.add("text-coral");
+      status.textContent = agreement.status;
     }
+
+    const intern = makeElement(
+      "p",
+      "intern",
+      "Intern: " + agreement.intern + " (" + agreement.institution + ")"
+    );
+
+    box.append(title, status, intern);
+    agreementsList.append(box);
+  });
+
+  if (siteData.agreements.length === 0) {
+    agreementsList.append(makeElement("p", "empty-message", "No conventions in progress."));
+  }
 }
 
-// 6. Display recruitment campaign
+// 5. Display campaign banner
 function renderCampaign() {
-    const campaign = siteData.campaign[0];
-    if (!campaign) {
-        return;
+  const campaign = siteData.campaign[0];
+  if (!campaign) {
+    return;
+  }
+
+  const activeCount = offers.filter(function (o) {
+    return o.status === "Active";
+  }).length;
+
+  const readyCandidates = applicants.filter(function (a) {
+    return a.stage === "Shortlisted" || a.stage === "Interview Scheduled";
+  }).length;
+
+  document.querySelector("#campaign-title").textContent = campaign.title;
+  document.querySelector("#campaign-message").textContent =
+    readyCandidates + " shortlisted/interviewing candidates across " + activeCount + " active PFE offers.";
+  document.querySelector("#campaign-deadline").textContent =
+    "Next deadline: " + formatSafeDate(campaign.deadline, campaign.deadline);
+}
+
+// 6. Monthly summary toggle
+const exportBtn = document.querySelector("#export-report-btn");
+const reportBox = document.querySelector("#report-summary-box");
+
+if (exportBtn && reportBox) {
+  exportBtn.addEventListener("click", function () {
+    if (!reportBox.hidden) {
+      reportBox.hidden = true;
+      exportBtn.textContent = "View Monthly Report Summary ↗";
+      return;
     }
 
-    const shortlistedCount = applicants.filter(function (a) {
-        return a.stage === "Shortlisted" || a.stage === "Interview Scheduled";
+    const activeCount = offers.filter(function (o) {
+      return o.status === "Active";
+    }).length;
+    const draftCount = offers.filter(function (o) {
+      return o.status === "Draft";
     }).length;
 
-    document.querySelector("#campaign-title").textContent = campaign.title;
-    document.querySelector("#campaign-message").textContent =
-        shortlistedCount + " active shortlisted/interviewing candidates across " +
-        offers.filter(function (o) { return o.status === "Active"; }).length +
-        " open PFE missions are awaiting evaluation.";
-    document.querySelector("#campaign-deadline").textContent =
-        "Next deadline: " + formatSafeDate(campaign.deadline, campaign.deadline);
+    reportBox.innerHTML = "";
+    reportBox.append(
+      makeElement("h3", "", "Monthly Recruitment Snapshot"),
+      makeElement("p", "", "Company: " + (company.fullName || company.name)),
+      makeElement("p", "", "Active Offers: " + activeCount + " · Drafts: " + draftCount),
+      makeElement("p", "", "Tracked Applicants: " + applicants.length + " · Agreements: " + siteData.agreements.length)
+    );
+
+    reportBox.hidden = false;
+    exportBtn.textContent = "Hide Monthly Summary";
+  });
 }
 
-// 7. Export monthly report (simulated local download)
-const exportBtn = document.querySelector("#export-report-btn");
-if (exportBtn) {
-    exportBtn.addEventListener("click", function () {
-        const activeCount = offers.filter(function (o) { return o.status === "Active"; }).length;
-        const lines = [
-            "FinDZ — Monthly Recruitment Summary (Demo Export)",
-            "Company: " + (company.fullName || company.name),
-            "City: " + company.city,
-            "Generated: " + new Date().toISOString().slice(0, 10),
-            "",
-            "Active Offers: " + activeCount,
-            "Total Offers Stored: " + offers.length,
-            "Tracked Candidates in Pipeline: " + applicants.length,
-            "",
-            "--- Offers ---"
-        ];
+// 7. Live search
+document.querySelector("#dashboard-search").addEventListener("input", renderApplications);
 
-        offers.forEach(function (offer) {
-            lines.push(
-                "- [" + offer.status + "] " + offer.title +
-                " (" + offer.department + ", " + offer.location + ") — " +
-                (Number(offer.applicants) || 0) + " applicants"
-            );
-        });
-
-        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "FinDZ_Company_Recruitment_Report.txt";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-
-        showToast("Monthly recruitment report exported.", "success");
-    });
-}
-
-// 8. Search functionality
-const searchInput = document.querySelector("#dashboard-search");
-searchInput.addEventListener("input", function () {
-    renderApplications();
-});
-
-// 9. Initial render
+// 8. Initial render
 renderStats();
 renderApplications();
 renderAgreements();

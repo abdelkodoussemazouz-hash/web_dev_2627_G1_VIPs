@@ -2,21 +2,16 @@
    applicants.css - ONLY FOR applicants.html
    ===================================================== */
 
-.applicants-card {
-  padding: 36px;
-}
-
 .applicants-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .applicants-header h2 {
-  font-size: 22px;
   margin-bottom: 0;
 }
 
@@ -27,9 +22,9 @@
 }
 
 .filter-select {
-  height: 44px;
+  min-height: 42px;
   max-width: 240px;
-  padding: 0 16px;
+  padding: 8px 14px;
   border-radius: 22px;
   border: 1px solid var(--glass-border);
   background: var(--glass);
@@ -45,12 +40,11 @@
   color: var(--white);
 }
 
-/* search box above the table */
 .filter-box {
   width: 100%;
-  height: 46px;
-  padding: 0 20px;
-  margin-bottom: 20px;
+  min-height: 44px;
+  padding: 10px 18px;
+  margin-bottom: 18px;
   background: var(--glass-row);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
@@ -68,20 +62,13 @@
   border-color: var(--coral);
 }
 
-.table-container {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
 .applicants-card .table {
-  min-width: 820px;
+  min-width: 720px;
 }
 
 .degree {
   font-size: 13px;
   font-weight: 700;
-  margin-top: 3px;
 }
 
 .offer-ref {
@@ -91,13 +78,13 @@
 }
 
 .faculty {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
 .stage-select {
-  height: 36px;
-  padding: 0 12px;
+  min-height: 36px;
+  padding: 6px 12px;
   border-radius: 12px;
   border: 1px solid var(--glass-border);
   background: var(--glass);
@@ -120,26 +107,7 @@
   gap: 8px;
 }
 
-.applicant-actions .btn-small {
-  height: 36px;
-  line-height: 34px;
-  padding: 0 14px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.empty-message {
-  text-align: center;
-  padding: 32px !important;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-@media (max-width: 1100px) {
-  .applicants-card {
-    padding: 24px;
-  }
-
+@media (max-width: 900px) {
   .applicants-filters {
     width: 100%;
   }

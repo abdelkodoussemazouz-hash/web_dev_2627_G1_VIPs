@@ -42,6 +42,8 @@
       </div>
     </div>
 
+    <a class="signout" href="../Public/sign-in.html">Sign out</a>
+
   </aside>
 
   <div class="main">
@@ -79,7 +81,7 @@
         <div class="offers-header">
           <div>
             <h2 id="offers-heading">Current PFE Postings</h2>
-            <p id="offer-count">Loading offers...</p>
+            <p id="offer-count" class="offers-subtitle">Loading offers...</p>
           </div>
 
           <div class="offers-controls">
@@ -102,6 +104,19 @@
               <option value="title">Sort: Title A–Z</option>
             </select>
           </div>
+        </div>
+
+        <p id="offers-status" class="status-banner" role="status"></p>
+
+        <div id="offer-preview-box" class="box offer-preview-box" hidden>
+          <div class="offer-preview-head">
+            <div>
+              <h3 id="preview-title">Offer Preview</h3>
+              <p id="preview-meta" class="offer-dept text-coral"></p>
+            </div>
+            <button type="button" id="close-preview-btn" class="btn btn-glass btn-small">Close ✕</button>
+          </div>
+          <div id="preview-grid" class="offer-preview-grid"></div>
         </div>
 
         <div class="table-container">
@@ -130,25 +145,6 @@
         </a>
 
       </section>
-
-      <div id="offer-modal" class="offer-modal" hidden>
-        <div class="offer-modal-backdrop" data-close-modal></div>
-        <div class="offer-modal-card card" role="dialog" aria-modal="true" aria-labelledby="modal-offer-title">
-          <div class="offer-modal-head">
-            <div>
-              <span class="badge badge-green" id="modal-offer-status">Active</span>
-              <h2 id="modal-offer-title">Offer Details</h2>
-              <p id="modal-offer-meta" class="offer-dept text-coral"></p>
-            </div>
-            <button type="button" class="btn btn-glass btn-small" data-close-modal>Close ✕</button>
-          </div>
-          <div id="modal-offer-body" class="offer-modal-body"></div>
-          <div class="offer-modal-actions">
-            <a href="create-offer.html" id="modal-edit-link" class="btn btn-glass">Edit Offer</a>
-            <a href="applicants.html" id="modal-ats-link" class="btn btn-coral">Review Applicants ↗</a>
-          </div>
-        </div>
-      </div>
 
     </main>
 

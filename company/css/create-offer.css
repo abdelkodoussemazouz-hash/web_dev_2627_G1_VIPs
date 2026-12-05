@@ -1,38 +1,27 @@
+/* =====================================================
+   create-offer.css - Spatial Dark Glass Wizard Styling
+   Beginner-friendly, flexible at all zoom levels.
+   ===================================================== */
 
 .form-card {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1050px;
   margin: 0 auto;
-  padding: 36px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 24px;
-}
-
-.form-card h2 {
-  color: var(--white);
-  font-size: 22px;
-  font-weight: 800;
-  margin-bottom: 10px;
 }
 
 .form-card > h2 + .stepper {
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
-/* =========================================
-   2. STEP INDICATOR
-   ========================================= */
-
+/* Step indicator */
 .stepper {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: stretch;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  padding: 16px;
-  margin-bottom: 30px;
+  padding: 14px;
+  margin-bottom: 26px;
   background: var(--glass-row);
   border: 1px solid var(--glass-border);
   border-radius: 18px;
@@ -46,11 +35,11 @@
   color: var(--muted);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.10);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   text-align: center;
   line-height: 1.4;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
 }
 
 .stepper .step.active {
@@ -66,10 +55,7 @@
   border-color: var(--green);
 }
 
-/* =========================================
-   3. WIZARD SECTIONS
-   ========================================= */
-
+/* Wizard steps */
 .wizard-step {
   display: none;
   width: 100%;
@@ -90,25 +76,21 @@
   color: var(--muted);
   font-size: 13.5px;
   line-height: 1.6;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
-/* =========================================
-   4. FORM ROWS AND GROUPS
-   ========================================= */
-
+/* Form rows & groups */
 .form-row {
   display: flex;
-  align-items: flex-start;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 18px;
   width: 100%;
-  margin-bottom: 4px;
 }
 
 .form-group {
-  flex: 1 1 0;
+  flex: 1 1 260px;
   min-width: 0;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .form-group label {
@@ -116,14 +98,10 @@
   color: var(--soft);
   font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.8px;
-  line-height: 1.5;
-  margin-bottom: 9px;
+  letter-spacing: 0.7px;
+  line-height: 1.4;
+  margin-bottom: 8px;
 }
-
-/* =========================================
-   5. INPUT FIELDS
-   ========================================= */
 
 .form-group input,
 .form-group select,
@@ -131,7 +109,7 @@
   display: block;
   width: 100%;
   min-width: 0;
-  padding: 13px 16px;
+  padding: 12px 15px;
   background: var(--glass-row);
   color: var(--white);
   border: 1px solid var(--glass-border);
@@ -140,19 +118,11 @@
   font-size: 13.5px;
   line-height: 1.5;
   outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
   color: var(--muted);
-  opacity: 0.85;
-}
-
-.form-group input:hover,
-.form-group select:hover,
-.form-group textarea:hover {
-  border-color: rgba(255, 255, 255, 0.34);
 }
 
 .form-group input:focus,
@@ -160,14 +130,12 @@
 .form-group textarea:focus {
   background: rgba(255, 255, 255, 0.09);
   border-color: var(--coral);
-  box-shadow: 0 0 0 3px rgba(245, 182, 158, 0.16);
 }
 
 .form-group input.is-invalid,
 .form-group select.is-invalid,
 .form-group textarea.is-invalid {
-  border-color: #E11D48;
-  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+  border-color: #FB7185;
 }
 
 .field-error {
@@ -182,10 +150,6 @@
   display: block;
 }
 
-.form-group select {
-  cursor: pointer;
-}
-
 .form-group select option {
   background: #1B243B;
   color: var(--white);
@@ -195,33 +159,13 @@
   color-scheme: dark;
 }
 
-.form-group input[type="number"] {
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-
-.form-group input[type="number"]::-webkit-inner-spin-button,
-.form-group input[type="number"]::-webkit-outer-spin-button {
-  opacity: 1;
-}
-
 .form-group textarea {
-  min-height: 125px;
+  min-height: 120px;
   resize: vertical;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
-.form-group input:disabled,
-.form-group select:disabled,
-.form-group textarea:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* =========================================
-   6. FORM BUTTONS
-   ========================================= */
-
+/* Wizard buttons */
 .form-buttons {
   display: flex;
   justify-content: space-between;
@@ -229,69 +173,26 @@
   flex-wrap: wrap;
   gap: 12px;
   width: 100%;
-  margin-top: 28px;
-  padding-top: 24px;
+  margin-top: 24px;
+  padding-top: 22px;
   border-top: 1px solid var(--glass-border);
 }
 
 .form-buttons .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1 1 160px;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 48px;
-  height: auto;
-  line-height: 1.35;
-  padding: 12px 22px;
-  border-radius: 26px;
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 800;
-  text-align: center;
-  white-space: normal;
-  overflow-wrap: break-word;
-  cursor: pointer;
+  flex: 1 1 170px;
 }
 
-.form-buttons .btn-glass {
-  background: var(--glass);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  font-weight: 700;
-}
-
-.form-buttons .btn-glass:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.34);
-}
-
-.form-buttons .btn-coral {
-  background: var(--coral);
-  color: var(--navy);
-  border: 1px solid var(--coral);
-}
-
-.form-buttons .btn:focus-visible {
-  outline: 2px solid var(--coral);
-  outline-offset: 3px;
-}
-
-/* =========================================
-   7. REVIEW SECTION
-   ========================================= */
-
+/* Review section */
 .review-content {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   width: 100%;
 }
 
 .review-section {
   width: 100%;
-  padding: 22px 24px;
+  padding: 20px;
   background: var(--glass-row);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
@@ -301,7 +202,7 @@
   color: var(--coral);
   font-size: 15px;
   font-weight: 800;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--glass-border);
 }
@@ -309,10 +210,9 @@
 .review-item {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  padding: 11px 0;
+  gap: 6px 18px;
+  padding: 10px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -328,7 +228,6 @@
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.6px;
-  line-height: 1.6;
 }
 
 .review-value {
@@ -341,96 +240,17 @@
   overflow-wrap: anywhere;
 }
 
-/* =========================================
-   8. RESPONSIVE DESIGN - TABLETS & MOBILE
-   ========================================= */
-
-@media (max-width: 900px) {
-  .form-card {
-    padding: 26px;
-  }
-
-  .stepper {
-    gap: 10px;
-  }
-
-  .stepper .step {
-    flex-basis: 42%;
-  }
-
-  .form-row {
-    gap: 16px;
-  }
-}
-
 @media (max-width: 600px) {
-  .form-card {
-    padding: 20px;
-    border-radius: 18px;
-  }
-
-  .form-card h2 {
-    font-size: 19px;
-  }
-
-  .wizard-step h3 {
-    font-size: 18px;
-  }
-
   .stepper {
     flex-direction: column;
-    align-items: stretch;
-    padding: 14px;
-    gap: 8px;
   }
 
   .stepper .step {
-    flex: 1 1 auto;
-    width: 100%;
     text-align: left;
-  }
-
-  .form-row {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .form-group {
-    width: 100%;
-    margin-bottom: 18px;
-  }
-
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    font-size: 14px;
   }
 
   .form-buttons {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-  }
-
-  .form-buttons .btn {
-    flex: 1 1 auto;
-    width: 100%;
-    max-width: none;
-    min-height: 48px;
-  }
-
-  .review-section {
-    padding: 16px;
-  }
-
-  .review-item {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .review-label,
-  .review-value {
-    flex-basis: auto;
-    width: 100%;
   }
 }

@@ -1,9 +1,8 @@
 "use strict";
 
 /* =====================================================
-   common.js - SHARED HELPERS & STATE FOR COMPANY PORTAL
-   Provides safe localStorage access, consistent shell
-   hydration (user card & city), and toast feedback.
+   common.js - Simple Shared Helpers for Company Portal
+   Inspired by admin/js/dom.js for readability.
    ===================================================== */
 
 const COMPANY_STORAGE_KEYS = {
@@ -16,52 +15,49 @@ const COMPANY_STORAGE_KEYS = {
   verification: "companyVerification"
 };
 
-/**
- * Safely parse JSON from localStorage without crashing on corrupt data.
- */
-function loadFromStorage(key, fallbackValue) {
+/** Create a DOM element with optional CSS class and text. */
+function makeElement(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) {
+    el.className = className;
+  }
+  if (text !== undefined) {
+    el.textContent = text;
+  }
+  return el;
+}
+
+/** Case-insensitive search helper. */
+function matchesSearch(text, query) {
+  return String(text || "").toLowerCase().includes(query.trim().toLowerCase());
+}
+
+/** Safely read JSON from localStorage. */
+function readStorage(key, fallbackValue) {
   try {
     const raw = localStorage.getItem(key);
     if (raw === null) {
       return fallbackValue;
     }
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(fallbackValue) && !Array.isArray(parsed)) {
-      return fallbackValue;
-    }
-    if (
-      fallbackValue !== null &&
-      typeof fallbackValue === "object" &&
-      !Array.isArray(fallbackValue) &&
-      (parsed === null || typeof parsed !== "object" || Array.isArray(parsed))
-    ) {
-      return fallbackValue;
-    }
-    return parsed;
+    return JSON.parse(raw);
   } catch (error) {
-    console.warn("Could not read localStorage key:", key, error);
     return fallbackValue;
   }
 }
 
-/**
- * Safely serialize and save a value to localStorage.
- */
-function saveToStorage(key, value) {
+/** Safely save JSON to localStorage. */
+function writeStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
     return true;
   } catch (error) {
-    console.error("Could not save localStorage key:", key, error);
     return false;
   }
 }
 
-/**
- * Compute uppercase initials from a full name.
- */
+/** Compute up to 2 uppercase initials from a name. */
 function getInitials(name) {
-  if (!name || typeof name !== "string") {
+  if (!name) {
     return "SH";
   }
   const parts = name.trim().split(/\s+/);
@@ -74,134 +70,9 @@ function getInitials(name) {
   return initials.toUpperCase() || "SH";
 }
 
-/**
- * Hydrate siteData.companies[0] from saved companyProfile.
- */
-function loadCompanyProfile() {
-  if (typeof siteData === "undefined" || !Array.isArray(siteData.companies) || !siteData.companies[0]) {
-    return null;
-  }
-  const saved = loadFromStorage(COMPANY_STORAGE_KEYS.profile, null);
-  if (saved && typeof saved === "object") {
-    Object.assign(siteData.companies[0], saved);
-  }
-  return siteData.companies[0];
-}
-
-/**
- * Hydrate and return the shared offers array.
- */
-function loadOffers() {
-  if (typeof siteData === "undefined" || !Array.isArray(siteData.offers)) {
-    return [];
-  }
-  const saved = loadFromStorage(COMPANY_STORAGE_KEYS.offers, null);
-  if (Array.isArray(saved)) {
-    siteData.offers = saved;
-  }
-  return siteData.offers;
-}
-
-/**
- * Hydrate and return the shared applicants array.
- */
-function loadApplicants() {
-  if (typeof siteData === "undefined" || !Array.isArray(siteData.applicants)) {
-    return [];
-  }
-  const saved = loadFromStorage(COMPANY_STORAGE_KEYS.applicants, null);
-  if (Array.isArray(saved)) {
-    siteData.applicants = saved;
-  }
-  return siteData.applicants;
-}
-
-/**
- * Update sidebar user card and topbar city consistently on every Company page.
- */
-function initCompanyShell() {
-  const company = loadCompanyProfile();
-  const account = (typeof siteData !== "undefined" && Array.isArray(siteData.accounts))
-    ? siteData.accounts[0]
-    : null;
-
-  const displayName = (account && account.name) ? account.name : (company ? company.name + " HR" : "Sonatrach HR");
-  const initials = getInitials(displayName);
-
-  const userAvatarEl = document.querySelector(".sidebar .user-card .avatar");
-  const userNameEl = document.querySelector(".sidebar .user-card .user-name");
-  if (userAvatarEl) {
-    userAvatarEl.textContent = initials;
-  }
-  if (userNameEl) {
-    userNameEl.textContent = displayName;
-  }
-
-  const cityEl = document.querySelector(".topbar-right .city");
-  if (cityEl && company && company.city) {
-    cityEl.textContent = company.city;
-  }
-}
-
-/**
- * Display a non-blocking toast notification.
- */
-function showToast(message, type) {
-  const variant = type || "success";
-  const existing = document.getElementById("findz-company-toast");
-  if (existing) {
-    existing.remove();
-  }
-
-  const toastEl = document.createElement("div");
-  toastEl.id = "findz-company-toast";
-  toastEl.setAttribute("role", "status");
-  toastEl.textContent = message;
-
-  const colors = {
-    success: "#059669",
-    error: "#E11D48",
-    info: "#3B3F94"
-  };
-
-  Object.assign(toastEl.style, {
-    position: "fixed",
-    bottom: "28px",
-    right: "28px",
-    maxWidth: "360px",
-    background: colors[variant] || colors.info,
-    color: "#FFFFFF",
-    padding: "14px 22px",
-    borderRadius: "14px",
-    border: "1px solid rgba(255, 255, 255, 0.22)",
-    fontFamily: "inherit",
-    fontSize: "13.5px",
-    fontWeight: "700",
-    lineHeight: "1.4",
-    boxShadow: "0 12px 32px rgba(10, 15, 29, 0.45)",
-    zIndex: "9999",
-    opacity: "0",
-    transition: "opacity 0.25s ease"
-  });
-
-  document.body.appendChild(toastEl);
-  requestAnimationFrame(function () {
-    toastEl.style.opacity = "1";
-  });
-
-  setTimeout(function () {
-    toastEl.style.opacity = "0";
-    setTimeout(function () {
-      toastEl.remove();
-    }, 260);
-  }, 3200);
-}
-
-/**
- * Format an ISO date string safely without producing "Invalid Date".
- */
+/** Format ISO YYYY-MM-DD safely without producing "Invalid Date". */
 function formatSafeDate(dateStr, fallbackText) {
-  if (!dateStr || typeof dateStr !== "string") {
+  if (!dateStr) {
     return fallbackText || "Not set";
   }
   const date = new Date(dateStr + "T00:00:00");
@@ -213,6 +84,101 @@ function formatSafeDate(dateStr, fallbackText) {
     day: "2-digit",
     year: "numeric"
   });
+}
+
+/** Hydrate company profile from localStorage. */
+function loadCompanyProfile() {
+  if (typeof siteData === "undefined" || !siteData.companies[0]) {
+    return null;
+  }
+  const saved = readStorage(COMPANY_STORAGE_KEYS.profile, null);
+  if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+    Object.assign(siteData.companies[0], saved);
+  }
+  return siteData.companies[0];
+}
+
+/** Hydrate shared offers list from localStorage. */
+function loadOffers() {
+  if (typeof siteData === "undefined") {
+    return [];
+  }
+  const saved = readStorage(COMPANY_STORAGE_KEYS.offers, null);
+  if (Array.isArray(saved)) {
+    siteData.offers = saved;
+  }
+  return siteData.offers;
+}
+
+/** Hydrate shared applicants list from localStorage. */
+function loadApplicants() {
+  if (typeof siteData === "undefined") {
+    return [];
+  }
+  const saved = readStorage(COMPANY_STORAGE_KEYS.applicants, null);
+  if (Array.isArray(saved)) {
+    siteData.applicants = saved;
+  }
+  return siteData.applicants;
+}
+
+/** Add a notification entry to localStorage. */
+function addCompanyNotification(type, title, message, actionLabel, actionHref, highlight) {
+  if (typeof siteData === "undefined") {
+    return;
+  }
+  const saved = readStorage(COMPANY_STORAGE_KEYS.notifications, null);
+  const list = Array.isArray(saved) ? saved : siteData.notifications.slice();
+
+  list.unshift({
+    id: Date.now(),
+    type: type || "offer",
+    icon: type === "convention" ? "✓" : "⚡",
+    iconBg: highlight ? "bg-green" : "bg-blue",
+    highlight: Boolean(highlight),
+    title: title,
+    message: message,
+    time: "Just now",
+    timeClass: highlight ? "text-green" : "text-blue",
+    actionLabel: actionLabel || "View ↗",
+    actionHref: actionHref || "dashboard.html",
+    read: false
+  });
+
+  writeStorage(COMPANY_STORAGE_KEYS.notifications, list);
+}
+
+/** Display an inline status message inside a page banner element. */
+function showStatus(bannerSelector, message, type) {
+  const banner = document.querySelector(bannerSelector);
+  if (!banner) {
+    return;
+  }
+  banner.textContent = message;
+  banner.className = "status-banner visible is-" + (type || "info");
+}
+
+/** Keep sidebar user card and topbar city in sync on every Company page. */
+function initCompanyShell() {
+  const company = loadCompanyProfile();
+  const account = (typeof siteData !== "undefined" && siteData.accounts)
+    ? siteData.accounts[0]
+    : null;
+
+  const userName = account ? account.name : "Sonatrach HR";
+  const avatarEl = document.querySelector(".sidebar .user-card .avatar");
+  const nameEl = document.querySelector(".sidebar .user-card .user-name");
+  if (avatarEl) {
+    avatarEl.textContent = getInitials(userName);
+  }
+  if (nameEl) {
+    nameEl.textContent = userName;
+  }
+
+  const cityEl = document.querySelector(".topbar-right .city");
+  if (cityEl && company && company.city) {
+    cityEl.textContent = company.city;
+  }
 }
 
 document.addEventListener("DOMContentLoaded", function () {

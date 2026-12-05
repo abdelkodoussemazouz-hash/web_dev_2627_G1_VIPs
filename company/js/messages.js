@@ -1,9 +1,7 @@
 "use strict";
 
 /* =====================================================
-   messages.js - Recruiter Messages Console
-   Supports switching candidate threads, ?applicantId=,
-   filtering contacts, sending messages, and persistence.
+   messages.js - Beginner-Friendly Recruiter Messages
    ===================================================== */
 
 const contactsListEl = document.querySelector("#contacts-list");
@@ -18,229 +16,184 @@ const chatBodyEl = document.querySelector("#chat-body");
 const chatFormEl = document.querySelector("#chat-form");
 const chatInputEl = document.querySelector("#chat-message-input");
 
-const conversations = loadFromStorage(
-    COMPANY_STORAGE_KEYS.messages,
-    Array.isArray(siteData.messages) ? siteData.messages : []
-);
-
+const savedMessages = readStorage(COMPANY_STORAGE_KEYS.messages, null);
+const conversations = Array.isArray(savedMessages) ? savedMessages : siteData.messages.slice();
 const applicants = loadApplicants();
-let activeConversationId = conversations.length > 0 ? conversations[0].id : null;
 
-// Support opening directly from applicant-details.html?applicantId=<id>
-const urlParams = new URLSearchParams(window.location.search);
-const targetApplicantId = urlParams.get("applicantId");
+let activeId = conversations.length > 0 ? conversations[0].id : null;
+
+const params = new URLSearchParams(window.location.search);
+const targetApplicantId = params.get("applicantId");
 
 if (targetApplicantId) {
-    const existingThread = conversations.find(function (conv) {
-        return String(conv.applicantId) === String(targetApplicantId);
+  const existing = conversations.find(function (c) {
+    return String(c.applicantId) === String(targetApplicantId);
+  });
+  if (existing) {
+    activeId = existing.id;
+  } else {
+    const candidate = applicants.find(function (a) {
+      return String(a.id) === String(targetApplicantId);
     });
-    if (existingThread) {
-        activeConversationId = existingThread.id;
-    } else {
-        const candidate = applicants.find(function (a) {
-            return String(a.id) === String(targetApplicantId);
-        });
-        if (candidate) {
-            const newConv = {
-                id: Date.now(),
-                applicantId: candidate.id,
-                name: candidate.name,
-                initials: candidate.initials || getInitials(candidate.name),
-                avatarColor: "bg-blue",
-                role: candidate.institution + " · " + candidate.stage,
-                roleColor: "text-coral",
-                subtitle: candidate.degree + " · " + (candidate.offerTitle || "PFE Mission"),
-                unread: false,
-                thread: []
-            };
-            conversations.unshift(newConv);
-            saveToStorage(COMPANY_STORAGE_KEYS.messages, conversations);
-            activeConversationId = newConv.id;
-        }
+    if (candidate) {
+      const created = {
+        id: Date.now(),
+        applicantId: candidate.id,
+        name: candidate.name,
+        initials: candidate.initials || getInitials(candidate.name),
+        avatarColor: "bg-blue",
+        role: candidate.institution + " · " + candidate.stage,
+        roleColor: "text-coral",
+        subtitle: candidate.degree + " · " + (candidate.offerTitle || "PFE Mission"),
+        unread: false,
+        thread: []
+      };
+      conversations.unshift(created);
+      writeStorage(COMPANY_STORAGE_KEYS.messages, conversations);
+      activeId = created.id;
     }
+  }
 }
 
 function saveMessages() {
-    saveToStorage(COMPANY_STORAGE_KEYS.messages, conversations);
+  writeStorage(COMPANY_STORAGE_KEYS.messages, conversations);
 }
 
 function getActiveConversation() {
-    return conversations.find(function (c) {
-        return String(c.id) === String(activeConversationId);
-    }) || null;
+  return conversations.find(function (c) {
+    return String(c.id) === String(activeId);
+  }) || null;
 }
 
 function renderContacts() {
-    const query = contactSearchEl ? contactSearchEl.value.trim().toLowerCase() : "";
-    contactsListEl.innerHTML = "";
+  const query = contactSearchEl ? contactSearchEl.value : "";
+  contactsListEl.innerHTML = "";
 
-    const unreadCount = conversations.filter(function (c) { return c.unread; }).length;
-    if (unreadBadgeEl) {
-        unreadBadgeEl.textContent = unreadCount + " Unread";
+  const unreadCount = conversations.filter(function (c) { return c.unread; }).length;
+  if (unreadBadgeEl) {
+    unreadBadgeEl.textContent = unreadCount + " Unread";
+  }
+
+  const filtered = conversations.filter(function (conv) {
+    return matchesSearch(conv.name + " " + (conv.role || ""), query);
+  });
+
+  filtered.forEach(function (conv) {
+    const btn = makeElement("button", "contact");
+    btn.type = "button";
+    if (String(conv.id) === String(activeId)) {
+      btn.classList.add("active");
     }
 
-    const filtered = conversations.filter(function (conv) {
-        return (
-            conv.name.toLowerCase().includes(query) ||
-            (conv.role || "").toLowerCase().includes(query)
-        );
-    });
+    const avatar = makeElement("div", "avatar avatar-md " + (conv.avatarColor || "bg-blue"), conv.initials || getInitials(conv.name));
+    const info = makeElement("div", "contact-info");
+    const top = makeElement("div", "contact-top");
+    top.append(makeElement("p", "contact-name", conv.name));
 
-    filtered.forEach(function (conv) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.classList.add("contact");
-        if (String(conv.id) === String(activeConversationId)) {
-            btn.classList.add("active");
-        }
-
-        const avatar = document.createElement("div");
-        avatar.classList.add("avatar", "avatar-md", conv.avatarColor || "bg-blue");
-        avatar.textContent = conv.initials || getInitials(conv.name);
-
-        const info = document.createElement("div");
-        info.classList.add("contact-info");
-
-        const top = document.createElement("div");
-        top.classList.add("contact-top");
-
-        const nameEl = document.createElement("p");
-        nameEl.classList.add("contact-name");
-        nameEl.textContent = conv.name;
-        top.append(nameEl);
-
-        if (conv.unread) {
-            const dot = document.createElement("span");
-            dot.classList.add("unread-dot");
-            dot.title = "Unread messages";
-            top.append(dot);
-        }
-
-        const roleEl = document.createElement("p");
-        roleEl.classList.add("contact-role", conv.roleColor || "text-coral");
-        roleEl.textContent = conv.role || "Candidate";
-
-        const lastMessage = conv.thread.length > 0
-            ? "\"" + conv.thread[conv.thread.length - 1].text + "\""
-            : "No messages yet — start conversation";
-
-        const lastEl = document.createElement("p");
-        lastEl.classList.add("contact-last");
-        lastEl.textContent = lastMessage.length > 46 ? lastMessage.slice(0, 46) + "..." : lastMessage;
-
-        info.append(top, roleEl, lastEl);
-        btn.append(avatar, info);
-
-        btn.addEventListener("click", function () {
-            activeConversationId = conv.id;
-            conv.unread = false;
-            saveMessages();
-            renderContacts();
-            renderChat();
-        });
-
-        contactsListEl.append(btn);
-    });
-
-    if (filtered.length === 0) {
-        const empty = document.createElement("p");
-        empty.classList.add("empty-message");
-        empty.textContent = "No conversations match your search.";
-        contactsListEl.append(empty);
+    if (conv.unread) {
+      top.append(makeElement("span", "unread-dot"));
     }
+
+    const lastMsg = conv.thread.length > 0
+      ? "\"" + conv.thread[conv.thread.length - 1].text + "\""
+      : "No messages yet";
+
+    info.append(
+      top,
+      makeElement("p", "contact-role " + (conv.roleColor || "text-coral"), conv.role || "Candidate"),
+      makeElement("p", "contact-last", lastMsg.length > 46 ? lastMsg.slice(0, 46) + "..." : lastMsg)
+    );
+
+    btn.append(avatar, info);
+    btn.addEventListener("click", function () {
+      activeId = conv.id;
+      conv.unread = false;
+      saveMessages();
+      renderContacts();
+      renderChat();
+    });
+
+    contactsListEl.append(btn);
+  });
+
+  if (filtered.length === 0) {
+    contactsListEl.append(makeElement("p", "empty-message", "No conversations match your search."));
+  }
 }
 
 function renderChat() {
-    const active = getActiveConversation();
-    chatBodyEl.innerHTML = "";
+  const active = getActiveConversation();
+  chatBodyEl.innerHTML = "";
 
-    if (!active) {
-        chatNameEl.textContent = "No conversation selected";
-        chatSubtitleEl.textContent = "";
-        chatInputEl.disabled = true;
-        const empty = document.createElement("p");
-        empty.classList.add("empty-message");
-        empty.textContent = "Select a candidate on the left to view or send messages.";
-        chatBodyEl.append(empty);
-        return;
-    }
+  if (!active) {
+    chatNameEl.textContent = "No conversation selected";
+    chatSubtitleEl.textContent = "";
+    chatInputEl.disabled = true;
+    chatBodyEl.append(makeElement("p", "empty-message", "Select a candidate on the left to view messages."));
+    return;
+  }
 
-    if (active.unread) {
-        active.unread = false;
-        saveMessages();
-    }
+  if (active.unread) {
+    active.unread = false;
+    saveMessages();
+  }
 
-    chatInputEl.disabled = false;
-    chatAvatarEl.className = "avatar avatar-md " + (active.avatarColor || "bg-blue");
-    chatAvatarEl.textContent = active.initials || getInitials(active.name);
-    chatNameEl.textContent = active.name;
-    chatSubtitleEl.textContent = "● " + (active.subtitle || active.role);
-    chatInputEl.placeholder = "Type reply to " + active.name + "...";
+  chatInputEl.disabled = false;
+  chatAvatarEl.className = "avatar avatar-md " + (active.avatarColor || "bg-blue");
+  chatAvatarEl.textContent = active.initials || getInitials(active.name);
+  chatNameEl.textContent = active.name;
+  chatSubtitleEl.textContent = "● " + (active.subtitle || active.role);
+  chatInputEl.placeholder = "Type reply to " + active.name + "...";
 
-    if (chatDossierLink) {
-        chatDossierLink.href = active.applicantId
-            ? "applicant-details.html?id=" + encodeURIComponent(active.applicantId)
-            : "applicants.html";
-    }
+  if (chatDossierLink) {
+    chatDossierLink.href = active.applicantId
+      ? "applicant-details.html?id=" + active.applicantId
+      : "applicants.html";
+  }
 
-    if (!active.thread || active.thread.length === 0) {
-        const empty = document.createElement("p");
-        empty.classList.add("empty-message");
-        empty.textContent = "No messages with " + active.name + " yet. Send the first message below.";
-        chatBodyEl.append(empty);
-        return;
-    }
+  if (!active.thread || active.thread.length === 0) {
+    chatBodyEl.append(makeElement("p", "empty-message", "No messages with " + active.name + " yet."));
+    return;
+  }
 
-    active.thread.forEach(function (msg) {
-        const bubble = document.createElement("div");
-        bubble.classList.add("bubble", msg.sender === "out" ? "bubble-out" : "bubble-in");
+  active.thread.forEach(function (msg) {
+    const bubble = makeElement("div", "bubble " + (msg.sender === "out" ? "bubble-out" : "bubble-in"));
+    bubble.append(makeElement("p", "", msg.text), makeElement("small", "", msg.time));
+    chatBodyEl.append(bubble);
+  });
 
-        const p = document.createElement("p");
-        p.textContent = msg.text;
-
-        const small = document.createElement("small");
-        small.textContent = msg.time;
-
-        bubble.append(p, small);
-        chatBodyEl.append(bubble);
-    });
-
-    chatBodyEl.scrollTop = chatBodyEl.scrollHeight;
+  chatBodyEl.scrollTop = chatBodyEl.scrollHeight;
 }
 
 if (chatFormEl) {
-    chatFormEl.addEventListener("submit", function (event) {
-        event.preventDefault();
-        const active = getActiveConversation();
-        if (!active) {
-            return;
-        }
-        const text = chatInputEl.value.trim();
-        if (!text) {
-            return;
-        }
+  chatFormEl.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const active = getActiveConversation();
+    if (!active) return;
 
-        const timeLabel = new Date().toLocaleTimeString("en-US", {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
+    const text = chatInputEl.value.trim();
+    if (!text) return;
 
-        active.thread.push({
-            sender: "out",
-            text: text,
-            time: timeLabel + " · Saved locally ✓"
-        });
-
-        chatInputEl.value = "";
-        saveMessages();
-        renderContacts();
-        renderChat();
-        showToast("Message added to conversation.", "success");
+    const timeLabel = new Date().toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit"
     });
+
+    active.thread.push({
+      sender: "out",
+      text: text,
+      time: timeLabel + " · Saved locally ✓"
+    });
+
+    chatInputEl.value = "";
+    saveMessages();
+    renderContacts();
+    renderChat();
+  });
 }
 
 if (contactSearchEl) {
-    contactSearchEl.addEventListener("input", renderContacts);
+  contactSearchEl.addEventListener("input", renderContacts);
 }
 
 renderContacts();

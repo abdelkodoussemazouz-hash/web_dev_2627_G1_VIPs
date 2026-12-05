@@ -38,6 +38,8 @@
         <p class="user-role">Verified Recruiter</p>
       </div>
     </div>
+
+    <a class="signout" href="../Public/sign-in.html">Sign out</a>
   </aside>
 
   <!-- ========== MAIN AREA ========== -->
@@ -57,6 +59,8 @@
 
     <!-- page content -->
     <main class="content">
+
+      <p id="verify-status-banner" class="status-banner" role="status"></p>
 
       <section class="card">
 
@@ -101,21 +105,10 @@
               directly with all 115 Algerian universities.
             </p>
           </div>
-          <button type="button" id="download-seal-btn" class="btn btn-coral btn-large">Download Verification Summary ↗</button>
+          <a href="offers.html" class="btn btn-coral btn-large">Manage Published Offers ↗</a>
         </div>
 
       </section>
-
-      <div id="doc-modal" class="doc-modal" hidden>
-        <div class="doc-modal-backdrop" data-close-doc></div>
-        <div class="doc-modal-card card" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
-          <div class="doc-modal-head">
-            <h2 id="doc-modal-title">Document Details</h2>
-            <button type="button" class="btn btn-glass btn-small" data-close-doc>Close ✕</button>
-          </div>
-          <div id="doc-modal-body"></div>
-        </div>
-      </div>
     </main>
 
   </div>

@@ -1,21 +1,22 @@
 /* =====================================================
-   messages.css  -  ONLY FOR messages.html
+   messages.css - ONLY FOR messages.html
    ===================================================== */
 
-/* two columns: contacts (left) + chat (right) */
 .messages-grid {
   display: flex;
-  gap: 35px;
+  flex-wrap: wrap;
+  gap: 24px;
   align-items: stretch;
 }
 
-.contacts { flex: 30; min-width: 0; }
-.chat     { flex: 70; min-width: 0; display: flex; flex-direction: column; }
+.contacts { flex: 1 1 280px; min-width: 0; }
+.chat     { flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; }
 
 .contacts-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 14px;
 }
@@ -26,9 +27,9 @@
 
 .contact-search {
   width: 100%;
-  height: 40px;
-  padding: 0 14px;
-  margin-bottom: 16px;
+  min-height: 40px;
+  padding: 8px 14px;
+  margin-bottom: 14px;
   border-radius: 12px;
   border: 1px solid var(--glass-border);
   background: var(--glass-row);
@@ -46,14 +47,13 @@
   border-color: var(--coral);
 }
 
-/* contact list */
 .contact {
   width: 100%;
   text-align: left;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 15px 18px;
+  padding: 14px 16px;
   margin-bottom: 12px;
   background: var(--glass-row);
   border: 1px solid var(--glass-border);
@@ -61,6 +61,15 @@
   color: var(--white);
   font-family: inherit;
   cursor: pointer;
+}
+
+.contact:hover {
+  border-color: var(--coral);
+}
+
+.contact.active {
+  background: rgba(245, 182, 158, 0.14);
+  border-color: var(--coral);
 }
 
 .contact-info {
@@ -75,49 +84,17 @@
   gap: 8px;
 }
 
+.contact-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
 .unread-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--coral);
   flex-shrink: 0;
-}
-
-.chat-head-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.chat-prototype-note {
-  margin-top: 10px;
-  font-size: 11.5px;
-  color: var(--muted);
-  text-align: right;
-}
-
-.empty-message {
-  text-align: center;
-  padding: 30px 16px;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-.contact:hover {
-  border-color: var(--coral);
-}
-
-.contact.active {            /* chat that is open */
-  background: rgba(255, 99, 62, 0.12);
-  border-color: var(--coral);
-}
-
-.contact-name {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.contact.active .contact-name {
-  font-weight: 800;
 }
 
 .contact-role {
@@ -129,56 +106,62 @@
 .contact-last {
   font-size: 12px;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
-/* chat header */
 .chat-head {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--glass-border);
 }
 
+.chat-head-info {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
 .chat-head h2 {
-  font-size: 19px;
+  font-size: 18px;
   margin-bottom: 4px;
 }
 
 .chat-head p {
   font-size: 13px;
   font-weight: 700;
-  color: var(--green);
+  color: var(--green-light);
 }
 
-/* messages */
 .chat-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 30px 0;
-  min-height: 380px;
+  gap: 18px;
+  padding: 24px 0;
+  min-height: 300px;
 }
 
 .bubble {
-  max-width: 600px;
-  padding: 18px 24px;
+  max-width: min(560px, 90%);
+  padding: 16px 20px;
   border-radius: 18px;
+  overflow-wrap: anywhere;
 }
 
 .bubble p {
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
 .bubble small {
   display: block;
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 11.5px;
 }
 
-.bubble-in {                 /* message received */
+.bubble-in {
   align-self: flex-start;
   background: var(--glass-row);
   border: 1px solid var(--glass-border);
@@ -188,57 +171,66 @@
   color: var(--muted);
 }
 
-.bubble-out {                /* message sent */
+.bubble-out {
   align-self: flex-end;
   background: linear-gradient(135deg, #F5B69E, #F7C8B6);
   color: var(--navy);
 }
 
 .bubble-out small {
-  color: rgba(20, 27, 45, 0.7);
+  color: rgba(20, 27, 45, 0.72);
 }
 
-/* write a reply */
 .chat-input {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 7px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px;
   background: var(--glass-row);
   border: 1px solid var(--glass-border);
-  border-radius: 30px;
+  border-radius: 26px;
 }
 
 .chat-input input {
-  flex: 1;
+  flex: 1 1 180px;
   min-width: 0;
-  height: 46px;
-  padding: 0 20px;
+  min-height: 42px;
+  padding: 8px 16px;
   background: transparent;
   border: none;
   color: var(--white);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .chat-input input::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--muted);
 }
 
 .chat-input input:focus {
   outline: none;
 }
 
-.chat-input .btn {
-  padding: 0 34px;
+.chat-prototype-note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: right;
 }
 
-@media (max-width: 1100px) {
-  .messages-grid { flex-direction: column; }
-  .messages-grid > div { width: 100%; }
-}
+@media (max-width: 900px) {
+  .messages-grid {
+    flex-direction: column;
+  }
 
-@media (max-width: 600px) {
-  .bubble { max-width: 100%; }
-  .chat-input .btn { padding: 0 20px; }
+  .contacts,
+  .chat {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .bubble {
+    max-width: 100%;
+  }
 }
