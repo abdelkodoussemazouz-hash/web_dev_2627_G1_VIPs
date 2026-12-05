@@ -16,20 +16,20 @@
       <img src="../logo/official.svg" alt="FinDZ logo" class="logo-img">
       <span class="logo-tag">ALGERIA</span>
     </a>
-    <p class="role-badge">ADMIN PORTAL - MESRS VERIFIED</p>
+    <p class="role-badge">ADMIN PANEL</p>
     <nav class="nav" aria-label="Admin navigation">
-        <a href="dashboard.html" aria-current="page">National Overview</a>
-        <a href="users.html">National Directory</a>
-        <a href="verifications.html">Company Accreditation</a>
-        <a href="offers.html">Offer Moderation</a>
-        <a href="reports.html">Disputes &amp; Claims</a>
-        <a href="feedback.html">Reviews &amp; Quality</a>
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+        <a href="users.html">Users</a>
+        <a href="verifications.html">Company checks</a>
+        <a href="offers.html">Internship offers</a>
+        <a href="reports.html">Problems</a>
+        <a href="feedback.html">Ratings</a>
     </nav>
     <div class="profile">
       <div class="avatar" aria-hidden="true">YB</div>
       <div>
-        <strong>MESRS National</strong>
-        <small>National Supervisor</small>
+        <strong>Admin</strong>
+        <small>Admin account</small>
       </div>
     </div>
     <a class="signout" href="login.html">Sign out</a>
@@ -37,41 +37,41 @@
 
   <header class="topbar">
     <div>
-      <h1>MESRS National Supervision Center<i>.</i></h1>
-      <p>Oversight of higher education internships across all 58 Wilayas</p>
+      <h1>Admin Dashboard<i>.</i></h1>
+      <p>See how internships are going across the country</p>
     </div>
     <div class="topbar-tools">
       <label class="sr-only" for="search">Search</label>
-      <input class="search" id="search" type="search" placeholder="Search internships, roles...">
-      <span class="chip">Algiers</span>
+      <input class="search" id="search" type="search" placeholder="Search by wilaya or university...">
+      <span class="chip">Admin view</span>
     </div>
   </header>
 
   <main class="main">
     <section class="stats" aria-label="National figures">
-      <div class="glass stat"><p class="stat-label"><span class="dot"></span>ENROLLED STUDENTS</p><strong class="stat-value">2,420,000</strong><p class="stat-note">Across 115 Universities</p></div>
-      <div class="glass stat"><p class="stat-label"><span class="dot green"></span>VERIFIED ENTERPRISES</p><strong class="stat-value">3,450</strong><p class="stat-note">Audited Tax &amp; CNRC</p></div>
-      <div class="glass stat"><p class="stat-label"><span class="dot peach"></span>CONVENTIONS</p><strong class="stat-value" id="stat-conventions">24,850</strong><p class="stat-note">Signed &amp; Validated</p></div>
-      <div class="glass stat"><p class="stat-label"><span class="dot amber"></span>COMPLIANCE RATE</p><strong class="stat-value" id="stat-compliance">99.4%</strong><p class="stat-note">Decree No. 13-306</p></div>
+      <div class="glass stat"><p class="stat-label"><span class="dot"></span>Students</p><strong class="stat-value">2,420,000</strong><p class="stat-note">In 115 universities</p></div>
+      <div class="glass stat"><p class="stat-label"><span class="dot green"></span>Approved companies</p><strong class="stat-value">3,450</strong><p class="stat-note">Checked and approved</p></div>
+      <div class="glass stat"><p class="stat-label"><span class="dot peach"></span>Internship agreements</p><strong class="stat-value" id="stat-conventions">24,850</strong><p class="stat-note">Signed and active</p></div>
+      <div class="glass stat"><p class="stat-label"><span class="dot amber"></span>Rules followed</p><strong class="stat-value" id="stat-compliance">99.4%</strong><p class="stat-note">Average across all wilayas</p></div>
     </section>
 
     <section class="glass panel" aria-labelledby="wilaya-title">
-      <h2 class="panel-title" id="wilaya-title">National PFE Placement &amp; Tripartite Conventions by Wilaya</h2>
+      <h2 class="panel-title" id="wilaya-title">Internships by Wilaya</h2>
       <div class="table-wrap">
         <table class="table">
           <thead>
             <tr>
-              <th scope="col">WILAYA &amp; CODE</th>
-              <th scope="col">CONNECTED UNIVERSITIES</th>
-              <th scope="col">ACTIVE CONVENTIONS</th>
-              <th scope="col">COMPLIANCE INDEX</th>
-              <th scope="col">AUDIT</th>
+              <th scope="col">Wilaya</th>
+              <th scope="col">Universities</th>
+              <th scope="col">Active agreements</th>
+              <th scope="col">Rules followed</th>
+              <th scope="col">Action</th>
             </tr>
           </thead>
           <tbody id="wilaya-body"></tbody>
         </table>
       </div>
-      <div class="panel-foot"><a class="btn large" href="reports.html">Generate National MESRS Report &#8599;</a></div>
+      <div class="panel-foot"><a class="btn large" href="reports.html">Open reports page &#8599;</a></div>
     </section>
   </main>
 

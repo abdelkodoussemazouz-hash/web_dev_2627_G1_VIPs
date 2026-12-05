@@ -31,9 +31,9 @@ function createCompanyItem(company) {
     )
   );
 
-  const badge = makeElement("span", "badge green", `Compliance Audit ${company.audit}%`);
+  const badge = makeElement("span", "badge green", `Checks passed: ${company.audit}%`);
 
-  const approveButton = makeElement("button", "btn", "Approve License ↗");
+  const approveButton = makeElement("button", "btn", "Approve company ↗");
   approveButton.type = "button";
   approveButton.dataset.action = "approve";
 
@@ -48,7 +48,7 @@ function renderVerifications() {
   );
 
   verificationTitle.textContent =
-    `Accreditation Audit Queue (${pendingCompanies.length} Pending Review)`;
+    `Companies waiting for approval (${pendingCompanies.length})`;
 
   const visibleCompanies = pendingCompanies.filter(function (company) {
     return matchesSearch(
@@ -59,7 +59,7 @@ function renderVerifications() {
 
   if (visibleCompanies.length === 0) {
     const message = pendingCompanies.length === 0
-      ? "All pending accreditations have been reviewed."
+      ? "No companies are waiting for approval."
       : "No company matches your search.";
     verificationList.replaceChildren(makeElement("p", "queue-empty", message));
     return;
@@ -80,7 +80,7 @@ verificationList.addEventListener("click", function (e) {
   if (!company) return;
 
   company.status = "approved";
-  verificationStatus.textContent = `${company.name} has been approved.`;
+  verificationStatus.textContent = `${company.name} is now approved.`;
   renderVerifications();
 });
 

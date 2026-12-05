@@ -23,21 +23,21 @@ function createWilayaRow(wilaya) {
   const conventionsCell = makeElement(
     "td",
     "accent",
-    `${wilaya.conventions.toLocaleString("en-US")} Conventions`
+    `${wilaya.conventions.toLocaleString("en-US")} agreements`
   );
 
   const complianceCell = document.createElement("td");
   const complianceBadge = makeElement(
     "span",
     "badge",
-    `${wilaya.compliance}% Certified ✓`
+    `${wilaya.compliance}% OK ✓`
   );
-  // State shown with a class: amber below 99%, green otherwise.
+  // The class changes the badge color: green when rules are mostly followed, amber if lower.
   complianceBadge.classList.add(wilaya.compliance >= 99 ? "green" : "amber");
   complianceCell.append(complianceBadge);
 
   const auditCell = document.createElement("td");
-  const inspectLink = makeElement("a", "btn", "Inspect ↗");
+  const inspectLink = makeElement("a", "btn", "View ↗");
   inspectLink.href = "#";
   auditCell.append(inspectLink);
 

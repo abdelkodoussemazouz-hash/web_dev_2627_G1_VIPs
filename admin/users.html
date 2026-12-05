@@ -16,20 +16,20 @@
       <img src="../logo/official.svg" alt="FinDZ logo" class="logo-img">
       <span class="logo-tag">ALGERIA</span>
     </a>
-    <p class="role-badge">ADMIN PORTAL - MESRS VERIFIED</p>
+    <p class="role-badge">ADMIN PANEL</p>
     <nav class="nav" aria-label="Admin navigation">
-        <a href="dashboard.html">National Overview</a>
-        <a href="users.html" aria-current="page">National Directory</a>
-        <a href="verifications.html">Company Accreditation</a>
-        <a href="offers.html">Offer Moderation</a>
-        <a href="reports.html">Disputes &amp; Claims</a>
-        <a href="feedback.html">Reviews &amp; Quality</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="users.html" aria-current="page">Users</a>
+        <a href="verifications.html">Company checks</a>
+        <a href="offers.html">Internship offers</a>
+        <a href="reports.html">Problems</a>
+        <a href="feedback.html">Ratings</a>
     </nav>
     <div class="profile">
       <div class="avatar" aria-hidden="true">YB</div>
       <div>
-        <strong>MESRS National</strong>
-        <small>National Supervisor</small>
+        <strong>Admin</strong>
+        <small>Admin account</small>
       </div>
     </div>
     <a class="signout" href="login.html">Sign out</a>
@@ -37,36 +37,36 @@
 
   <header class="topbar">
     <div>
-      <h1>National User Directory<i>.</i></h1>
-      <p>Certified accounts for students, faculty deans, and verified enterprises</p>
+      <h1>All Users<i>.</i></h1>
+      <p>See students, companies, and university staff in one place</p>
     </div>
     <div class="topbar-tools">
       <label class="sr-only" for="search">Search</label>
-      <input class="search" id="search" type="search" placeholder="Search internships, roles...">
-      <span class="chip">Algiers</span>
+      <input class="search" id="search" type="search" placeholder="Search by name, role, or wilaya...">
+      <span class="chip">Admin view</span>
     </div>
   </header>
 
   <main class="main">
     <section class="glass panel" aria-labelledby="dir-title">
-      <h2 class="panel-title" id="dir-title">National Directory Registry</h2>
+      <h2 class="panel-title" id="dir-title">User list</h2>
 
       <div class="tabs" role="tablist" aria-label="Filter users by role">
-        <button class="tab" role="tab" aria-selected="true" data-filter="all">All Users (2.4M)</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="student">Students (2.4M)</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="enterprise">Enterprises (3,450)</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="dean">University Deans (115)</button>
+        <button class="tab" role="tab" aria-selected="true" data-filter="all">All users (7)</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="student">Students (3)</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="enterprise">Companies (2)</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="dean">University staff (2)</button>
       </div>
 
       <div class="table-wrap">
         <table class="table" id="users-table">
           <thead>
             <tr>
-              <th scope="col">USER &amp; ID</th>
-              <th scope="col">ROLE &amp; AFFILIATION</th>
-              <th scope="col">WILAYA</th>
-              <th scope="col">STATUS</th>
-              <th scope="col">ACTIONS</th>
+              <th scope="col">Name</th>
+              <th scope="col">Role and place</th>
+              <th scope="col">Wilaya</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
             </tr>
           </thead>
           <tbody id="users-body"></tbody>

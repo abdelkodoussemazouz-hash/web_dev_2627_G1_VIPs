@@ -36,13 +36,13 @@ function createReportItem(report) {
   const badge = makeElement(
     "span",
     isResolved ? "badge green" : "badge rose",
-    isResolved ? "Resolved" : "Open"
+    isResolved ? "Solved" : "Open"
   );
 
   const action = makeElement(
     "button",
     isResolved ? "btn ghost" : "btn",
-    isResolved ? "View Case File ↗" : "Resolve Case ↗"
+    isResolved ? "Solved" : "Mark as solved"
   );
   action.type = "button";
   if (!isResolved) {
@@ -59,7 +59,7 @@ function renderReports() {
   const resolvedCount = siteData.reports.length - openCount;
 
   reportTitle.textContent =
-    `Active Grievance & Mediation Log (${openCount} Open, ${resolvedCount} Resolved)`;
+    `Complaints list (${openCount} open, ${resolvedCount} solved)`;
 
   const visibleReports = siteData.reports.filter(function (report) {
     return matchesSearch(
@@ -70,7 +70,7 @@ function renderReports() {
 
   if (visibleReports.length === 0) {
     reportList.replaceChildren(
-      makeElement("p", "queue-empty", "No case matches your search.")
+      makeElement("p", "queue-empty", "No complaint matches your search.")
     );
     return;
   }
@@ -90,7 +90,7 @@ reportList.addEventListener("click", function (e) {
   if (!report) return;
 
   report.status = "resolved";
-  reportStatus.textContent = `Case ${report.reference} has been resolved.`;
+  reportStatus.textContent = `Complaint ${report.reference} was marked as solved.`;
   renderReports();
 });
 

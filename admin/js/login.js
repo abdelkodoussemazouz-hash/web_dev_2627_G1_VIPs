@@ -18,7 +18,7 @@ loginForm.addEventListener("submit", function (event) {
   const account = findAccount(username, password);
 
   if (!account) {
-    loginError.textContent = "Wrong user name or password.";
+    loginError.textContent = "Wrong username or password. Please try again.";
     loginForm.elements.password.value = "";
     loginForm.elements.password.focus();
     return;

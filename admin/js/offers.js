@@ -27,15 +27,15 @@ function createOfferItem(offer) {
     makeElement(
       "p",
       "item-meta",
-      `Stipend: ${offer.stipend.toLocaleString("en-US")} DZD/month (Compliant) · ` +
-      `Mentor: ${offer.mentor} · ${offer.wilaya}`
+      `Pay: ${offer.stipend.toLocaleString("en-US")} DZD/month · ` +
+      `Supervisor: ${offer.mentor} · ${offer.wilaya}`
     ),
     makeElement("p", `item-note ${offer.noteTone}`.trim(), offer.note)
   );
 
-  const badge = makeElement("span", "badge amber", "Awaiting validation");
+  const badge = makeElement("span", "badge amber", "Waiting for review");
 
-  const approveButton = makeElement("button", "btn", "Approve Listing ↗");
+  const approveButton = makeElement("button", "btn", "Approve offer ↗");
   approveButton.type = "button";
   approveButton.dataset.action = "approve";
 
@@ -48,7 +48,7 @@ function renderOffers() {
   const pendingOffers = siteData.offers.filter((offer) => offer.status === "pending");
 
   offerTitle.textContent =
-    `Offers Awaiting Quality Validation (${pendingOffers.length})`;
+    `Offers waiting for approval (${pendingOffers.length})`;
 
   const visibleOffers = pendingOffers.filter(function (offer) {
     return matchesSearch(
@@ -59,7 +59,7 @@ function renderOffers() {
 
   if (visibleOffers.length === 0) {
     const message = pendingOffers.length === 0
-      ? "All offers have been moderated."
+      ? "No offers are waiting right now."
       : "No offer matches your search.";
     offerList.replaceChildren(makeElement("p", "queue-empty", message));
     return;
@@ -80,7 +80,7 @@ offerList.addEventListener("click", function (e) {
   if (!offer) return;
 
   offer.status = "approved";
-  offerStatus.textContent = `"${offer.title}" has been approved.`;
+  offerStatus.textContent = `The offer "${offer.title}" is now approved.`;
   renderOffers();
 });
 

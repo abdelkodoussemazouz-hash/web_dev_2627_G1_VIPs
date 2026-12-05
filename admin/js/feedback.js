@@ -27,14 +27,13 @@ function createFeedbackItem(feedback) {
     makeElement(
       "p",
       "item-meta",
-      `${feedback.completed} Completed Conventions · ` +
-      `${feedback.recommended}% of Trainees Recommended Corporate Hiring`
+      `${feedback.completed} finished internships · ` +
+      `${feedback.recommended}% of students would recommend this company`
     ),
     makeElement(
       "p",
       "item-note",
-      `Academic Deans Satisfaction: ${feedback.satisfaction}% · ` +
-      `Executive Decree 13-306 Honor Roll`
+      `University satisfaction: ${feedback.satisfaction}%`
     )
   );
 
@@ -45,7 +44,7 @@ function createFeedbackItem(feedback) {
   const auditButton = makeElement(
     "button",
     isAudited ? "btn ghost" : "btn",
-    isAudited ? "Audited ✓" : "Audit Dossier ↗"
+    isAudited ? "Checked ✓" : "Mark as checked"
   );
   auditButton.type = "button";
   auditButton.disabled = isAudited;
@@ -66,7 +65,7 @@ function renderFeedback() {
   const averageScore = totalScore / siteData.feedback.length;
 
   feedbackTitle.textContent =
-    `Quality Ratings & Post-PFE Defense Metrics (Average ${averageScore.toFixed(1)} / 5.0)`;
+    `Company ratings (Average ${averageScore.toFixed(1)} / 5.0)`;
 
   const visibleFeedback = siteData.feedback.filter(function (feedback) {
     return matchesSearch(feedback.company, feedbackSearch.value);
@@ -74,7 +73,7 @@ function renderFeedback() {
 
   if (visibleFeedback.length === 0) {
     feedbackList.replaceChildren(
-      makeElement("p", "queue-empty", "No rating matches your search.")
+      makeElement("p", "queue-empty", "No company matches your search.")
     );
     return;
   }
@@ -94,7 +93,7 @@ feedbackList.addEventListener("click", function (e) {
   if (!feedback) return;
 
   feedback.status = "audited";
-  feedbackStatus.textContent = `${feedback.company} has been audited.`;
+  feedbackStatus.textContent = `${feedback.company} was marked as checked.`;
   renderFeedback();
 });
 

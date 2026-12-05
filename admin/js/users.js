@@ -13,8 +13,8 @@ const userTabs = document.querySelectorAll(".tab");
 
 const roleNames = {
   student: "Students",
-  enterprise: "Enterprises",
-  dean: "University Deans"
+  enterprise: "Companies",
+  dean: "University staff"
 };
 
 let activeRole = "all";
@@ -49,7 +49,7 @@ function createUserRow(user) {
   );
 
   const actionsCell = document.createElement("td");
-  const manageLink = makeElement("a", "btn", "Manage ↗");
+  const manageLink = makeElement("a", "btn", "View ↗");
   manageLink.href = "#";
   actionsCell.append(manageLink);
 
@@ -65,7 +65,7 @@ function updateTabCounts() {
       ? siteData.users.length
       : siteData.users.filter((user) => user.role === role).length;
 
-    tab.textContent = `${role === "all" ? "All Users" : roleNames[role]} (${count})`;
+    tab.textContent = `${role === "all" ? "All users" : roleNames[role]} (${count})`;
   });
 }
 
@@ -83,7 +83,7 @@ function renderUsers() {
 
   if (visibleUsers.length === 0) {
     const emptyRow = document.createElement("tr");
-    const emptyCell = makeElement("td", "table-empty", "No users match your search.");
+    const emptyCell = makeElement("td", "table-empty", "No users found. Try a different search.");
     emptyCell.colSpan = 5;
     emptyRow.append(emptyCell);
     usersBody.replaceChildren(emptyRow);
