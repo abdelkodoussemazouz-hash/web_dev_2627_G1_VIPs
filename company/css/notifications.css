@@ -1,39 +1,76 @@
 /* =====================================================
-   notifications.css  -  ONLY FOR notifications.html
+   notifications.css - ONLY FOR notifications.html
    ===================================================== */
+
+.notifications-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.notifications-head h2 {
+  margin-bottom: 4px;
+}
+
+.notifications-summary {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notif-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.notif-filters .btn-small {
+  height: 38px;
+  line-height: 36px;
+  padding: 0 18px;
+  font-size: 12.5px;
+}
 
 .notice {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 24px 28px;
-  margin-bottom: 20px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
   border-radius: 18px;
 }
 
-.notice-green {              /* important notice: green border */
+.notice-unread {
+  border-color: var(--coral);
+  background: rgba(245, 182, 158, 0.08);
+}
+
+.notice-green {
   border: 1.4px solid #059669;
 }
 
 .notice-icon {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   border-radius: 50%;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .notice-text {
-  flex: 1;                   /* takes all free space */
+  flex: 1;
   min-width: 0;
 }
 
 .notice-text h3 {
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 800;
 }
 
@@ -41,14 +78,45 @@
   font-size: 13.5px;
   color: var(--muted);
   margin: 6px 0;
+  line-height: 1.5;
 }
 
 .notice-time {
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.notice-actions .btn-small {
+  height: 38px;
+  line-height: 36px;
+  padding: 0 16px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--muted);
   font-weight: 700;
 }
 
 @media (max-width: 900px) {
-  .notice { flex-wrap: wrap; }
-  .notice .btn { margin-left: 50px; }
+  .notice {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+
+  .notice-actions {
+    width: 100%;
+  }
 }

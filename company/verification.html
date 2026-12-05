@@ -14,7 +14,7 @@
   <!-- ========== SIDEBAR (same on every page) ========== -->
   <aside class="sidebar">
     <div class="logo">
-      <span class="logo-text">fin<span>DZ</span></span>
+      <img src="../Public/assets/logo.svg" alt="FinDZ" class="logo-img">
       <span class="logo-tag">ALGERIA</span>
     </div>
 
@@ -50,9 +50,8 @@
         <p>National regulatory compliance for hosting student trainees</p>
       </div>
       <div class="topbar-right">
-        <input type="text" class="search-box" placeholder="Search internships, roles...">
         <div class="city">Algiers</div>
-        <a href="#" class="btn btn-coral">+ Apply</a>
+        <a href="create-offer.html" class="btn btn-coral">+ Post Offer</a>
       </div>
     </header>
 
@@ -63,66 +62,66 @@
 
         <!-- top title -->
         <div class="verify-top">
-          <div class="check-big">✓</div>
-          <div>
-            <h2>Accreditation Level: National Corporate Tier A (MESRS Certified)</h2>
-            <p>Compliant with Executive Decree No. 13-306 · License Valid Through December 2028</p>
+          <div class="check-big" id="verify-badge-icon">✓</div>
+          <div class="verify-top-text">
+            <h2 id="verify-status-title">Accreditation Level: National Corporate Tier A (MESRS Certified)</h2>
+            <p id="verify-status-sub">Compliant with Executive Decree No. 13-306 · Demo Verification Record</p>
+          </div>
+          <div class="verify-state-control">
+            <label for="verify-state-select" class="verify-state-label">Demo State Preview</label>
+            <select id="verify-state-select" class="filter-select">
+              <option value="Verified">Verified</option>
+              <option value="Pending Review">Pending Review</option>
+              <option value="Additional Information Required">Additional Info Required</option>
+              <option value="Not Submitted">Not Submitted</option>
+            </select>
           </div>
         </div>
 
         <!-- 3 documents -->
-        <div class="pillars">
+        <div class="pillars" id="verification-pillars"></div>
 
-          <div class="pillar">
-            <div class="pillar-head">
-              <div class="check-small">✓</div>
-              <h3>Commercial Registration</h3>
-            </div>
-            <p class="detail">Document: CNRC_Extract_2026.pdf</p>
-            <p class="detail">Audit Date: Jan 15, 2026</p>
-            <p class="status">Status: Verified by Ministry</p>
-            <a href="#" class="btn btn-glass btn-block">View Audited File ↗</a>
-          </div>
-
-          <div class="pillar">
-            <div class="pillar-head">
-              <div class="check-small">✓</div>
-              <h3>Tax Compliance Certificate</h3>
-            </div>
-            <p class="detail">Document: Extrait_de_Role_NIF.pdf</p>
-            <p class="detail">Audit Date: Feb 02, 2026</p>
-            <p class="status">Status: Up to date (Clean)</p>
-            <a href="#" class="btn btn-glass btn-block">View Audited File ↗</a>
-          </div>
-
-          <div class="pillar">
-            <div class="pillar-head">
-              <div class="check-small">✓</div>
-              <h3>Workplace Safety &amp; Insurance</h3>
-            </div>
-            <p class="detail">Document: CNAS_Attestation.pdf</p>
-            <p class="detail">Audit Date: Jan 20, 2026</p>
-            <p class="status">Status: All Trainees Insured</p>
-            <a href="#" class="btn btn-glass btn-block">View Audited File ↗</a>
-          </div>
-
+        <!-- submit / update document box -->
+        <div class="box verify-upload-box">
+          <h3>Submit or Update Legal Document (Front-End Demo)</h3>
+          <p class="verify-note">Note: This prototype simulates document submission locally in your browser without connecting to a live government verification server.</p>
+          <form id="verification-form" class="verify-form">
+            <input type="text" id="doc-title-input" class="verify-input" placeholder="Document type (e.g. Updated CNAS Certificate)" required>
+            <input type="text" id="doc-file-input" class="verify-input" placeholder="Filename (e.g. CNAS_2027_Renewal.pdf)" required>
+            <button type="submit" class="btn btn-coral btn-small">Submit for Review</button>
+          </form>
         </div>
 
         <!-- bottom notice -->
         <div class="stamp">
           <div>
-            <h3>Autonomous Legal Posting Rights Active</h3>
-            <p>
+            <h3>Autonomous Legal Posting Rights</h3>
+            <p id="verify-stamp-text">
               Your organization is authorized to publish PFE internships and execute digital tripartite conventions
-              directly with all 115 Algerian universities without prior manual paper approval.
+              directly with all 115 Algerian universities.
             </p>
           </div>
-          <a href="#" class="btn btn-coral btn-large">Download Seal PDF ↗</a>
+          <button type="button" id="download-seal-btn" class="btn btn-coral btn-large">Download Verification Summary ↗</button>
         </div>
 
       </section>
+
+      <div id="doc-modal" class="doc-modal" hidden>
+        <div class="doc-modal-backdrop" data-close-doc></div>
+        <div class="doc-modal-card card" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+          <div class="doc-modal-head">
+            <h2 id="doc-modal-title">Document Details</h2>
+            <button type="button" class="btn btn-glass btn-small" data-close-doc>Close ✕</button>
+          </div>
+          <div id="doc-modal-body"></div>
+        </div>
+      </div>
     </main>
 
   </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/verification.js"></script>
 </body>
 </html>

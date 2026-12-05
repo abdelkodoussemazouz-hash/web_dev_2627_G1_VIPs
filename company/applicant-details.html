@@ -14,7 +14,7 @@
   <!-- ========== SIDEBAR (same on every page) ========== -->
   <aside class="sidebar">
     <div class="logo">
-      <span class="logo-text">fin<span>DZ</span></span>
+      <img src="../Public/assets/logo.svg" alt="FinDZ" class="logo-img">
       <span class="logo-tag">ALGERIA</span>
     </div>
 
@@ -47,12 +47,11 @@
     <header class="topbar">
       <div>
         <h1>Candidate Technical Dossier<span>.</span></h1>
-        <p>Yacine Benali · M2 AI (USTHB) · Match Score: 98%</p>
+        <p id="candidate-topbar-sub">Candidate Profile &amp; Evaluation</p>
       </div>
       <div class="topbar-right">
-        <input type="text" class="search-box" placeholder="Search internships, roles...">
         <div class="city">Algiers</div>
-        <a href="#" class="btn btn-coral">+ Apply</a>
+        <a href="create-offer.html" class="btn btn-coral">+ Post Offer</a>
       </div>
     </header>
 
@@ -64,61 +63,69 @@
         <!-- left: the student dossier -->
         <div class="card details-left">
           <div class="candidate-head">
-            <div class="avatar avatar-xl bg-blue">YB</div>
+            <div class="avatar avatar-xl bg-blue" id="candidate-avatar">YB</div>
             <div>
-              <h2>Yacine Benali</h2>
-              <p class="degree">Master 2 Artificial Intelligence &amp; Data Science · USTHB</p>
-              <p class="rank">Academic Ranking: 2nd / 120 Students · GPA: 16.85 / 20</p>
+              <h2 id="candidate-name">Yacine Benali</h2>
+              <p class="degree" id="candidate-degree">Master 2 Artificial Intelligence &amp; Data Science · USTHB</p>
+              <p class="rank" id="candidate-rank">Academic Ranking: 2nd / 120 Students · GPA: 16.85 / 20</p>
+              <p class="rank" id="candidate-offer-meta"></p>
             </div>
           </div>
 
           <div class="box">
             <p class="box-title">AUTHENTICATED MESRS PROGRES CURSUS</p>
-            <p class="line">✦ Master 2 AI &amp; Data Science (USTHB Faculty of Computing) — In Progress</p>
-            <p class="line">✦ Licence Computer Science (USTHB) — Mention Très Bien (16.40/20)</p>
-            <p class="line">✦ Baccalauréat Mathématiques — Mention Très Bien (17.20/20)</p>
+            <div id="candidate-cursus"></div>
             <p class="verified">Official University Transcripts Verified by Dean's Office ✓</p>
           </div>
 
-          <h3 class="section-title">Technical Evaluation &amp; Git Repository Audit</h3>
+          <h3 class="section-title">Technical Evaluation &amp; Skills Audit</h3>
+
+          <div class="box" id="candidate-evaluation"></div>
 
           <div class="box">
-            <p class="score-line"><span>PyTorch 3D Graph Convolutional Network Implementation</span> <span class="score">Score: 98/100</span></p>
-            <p class="score-line"><span>CUDA Volumetric Preprocessing Benchmark</span> <span class="score">Score: 94/100</span></p>
-            <p class="score-line"><span>Algerian Subsurface Geological Knowledge</span> <span class="score">Score: 91/100</span></p>
+            <p class="box-title">TECHNICAL SKILLS</p>
+            <p class="line" id="candidate-skills"></p>
           </div>
         </div>
 
         <!-- right: the agreement -->
         <div class="card details-right">
-          <h2>Tripartite Agreement</h2>
+          <h2>Tripartite Agreement &amp; Decision</h2>
           <p class="subtitle">Executive Decree No. 13-306 Compliant</p>
 
           <div class="box agreement-box">
             <div class="agreement-head">
-              <div class="check-small">✓</div>
+              <div class="check-small" id="agreement-icon">✓</div>
               <div>
-                <h3>Agreement Prepared</h3>
-                <p>No. DZ-SH-2026-0812</p>
+                <h3 id="agreement-stage-title">Stage: Under Review</h3>
+                <p id="agreement-code">No. DZ-SH-2026-0812</p>
               </div>
             </div>
-            <div class="agreement-list">
-              <p><b>Candidate:</b> Yacine Benali</p>
-              <p><b>University:</b> USTHB Algiers</p>
-              <p><b>Corporate Host:</b> Sonatrach R&amp;D</p>
-              <p><b>Stipend:</b> 45,000 DZD / Month</p>
-              <p><b>Duration:</b> 6 Months (Feb - Jul 2026)</p>
-            </div>
+            <div class="agreement-list" id="agreement-details"></div>
           </div>
 
-          <a href="notifications.html" class="btn btn-coral btn-large btn-block">Execute Electronic Signature ↗</a>
-          <a href="#" class="btn btn-glass btn-block">Schedule Interview 📅</a>
-          <a href="messages.html" class="btn btn-glass btn-block">Message Candidate 💬</a>
+          <div id="interview-box" class="box" hidden>
+            <p class="box-title">SCHEDULE INTERVIEW (SIMULATED)</p>
+            <form id="interview-form">
+              <input type="datetime-local" id="interview-datetime" class="search-box" style="width: 100%; border-radius: 12px; margin-bottom: 10px;" required>
+              <button type="submit" class="btn btn-coral btn-small btn-block">Confirm Interview Slot</button>
+            </form>
+          </div>
+
+          <button type="button" id="seal-signature-btn" class="btn btn-coral btn-large btn-block">Execute Electronic Signature ↗</button>
+          <button type="button" id="shortlist-candidate-btn" class="btn btn-glass btn-block">Shortlist Candidate ★</button>
+          <button type="button" id="toggle-interview-btn" class="btn btn-glass btn-block">Schedule Interview 📅</button>
+          <a href="messages.html" id="message-candidate-link" class="btn btn-glass btn-block">Message Candidate 💬</a>
+          <a href="applicants.html" class="btn btn-glass btn-block">← Back to Applicants</a>
         </div>
 
       </section>
     </main>
 
   </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/applicant-details.js"></script>
 </body>
 </html>

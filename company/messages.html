@@ -14,7 +14,7 @@
   <!-- ========== SIDEBAR (same on every page) ========== -->
   <aside class="sidebar">
     <div class="logo">
-      <span class="logo-text">fin<span>DZ</span></span>
+      <img src="../Public/assets/logo.svg" alt="FinDZ" class="logo-img">
       <span class="logo-tag">ALGERIA</span>
     </div>
 
@@ -50,9 +50,8 @@
         <p>Candidate interview coordination and university supervision</p>
       </div>
       <div class="topbar-right">
-        <input type="text" class="search-box" placeholder="Search internships, roles...">
         <div class="city">Algiers</div>
-        <a href="#" class="btn btn-coral">+ Apply</a>
+        <a href="create-offer.html" class="btn btn-coral">+ Post Offer</a>
       </div>
     </header>
 
@@ -63,58 +62,41 @@
 
         <!-- left: list of chats -->
         <div class="card contacts">
-          <h2>Candidate Chats</h2>
-
-          <a href="#" class="contact active">
-            <div class="avatar avatar-md bg-blue">YB</div>
-            <div>
-              <p class="contact-name">Yacine Benali</p>
-              <p class="contact-role text-coral">USTHB · PFE Trainee</p>
-              <p class="contact-last">"Uploaded the signed convention."</p>
-            </div>
-          </a>
-
-          <a href="#" class="contact">
-            <div class="avatar avatar-md bg-green">SK</div>
-            <div>
-              <p class="contact-name">Sarah Kaci</p>
-              <p class="contact-role text-green">ESI · Interview Scheduled</p>
-              <p class="contact-last">"Ready for Thursday's defense."</p>
-            </div>
-          </a>
+          <div class="contacts-head">
+            <h2>Candidate Chats</h2>
+            <span class="badge badge-purple" id="unread-threads-badge">0 Unread</span>
+          </div>
+          <input type="text" id="contact-search" class="contact-search" placeholder="Search candidates...">
+          <div id="contacts-list"></div>
         </div>
 
         <!-- right: open chat -->
         <div class="card chat">
           <div class="chat-head">
-            <div class="avatar avatar-md bg-blue">YB</div>
-            <div>
-              <h2>Yacine Benali (Candidate Dossier #48892)</h2>
-              <p>● Master 2 AI · USTHB Class of 2026</p>
+            <div class="avatar avatar-md bg-blue" id="chat-avatar">YB</div>
+            <div class="chat-head-info">
+              <h2 id="chat-name">Select a conversation</h2>
+              <p id="chat-subtitle"></p>
             </div>
+            <a href="applicant-details.html" id="chat-dossier-link" class="btn btn-glass btn-small">View Dossier ↗</a>
           </div>
 
-          <div class="chat-body">
-            <div class="bubble bubble-in">
-              <p>Good morning Dr. Taleb. The USTHB Rectorate has approved and electronically sealed our tripartite convention agreement.</p>
-              <small>10:18 AM</small>
-            </div>
+          <div class="chat-body" id="chat-body"></div>
 
-            <div class="bubble bubble-out">
-              <p>Confirmed Yacine. The seismic lab cluster credentials are active. We look forward to welcoming you to Boumerdès next week.</p>
-              <small>10:25 AM · Delivered ✓✓</small>
-            </div>
-          </div>
-
-          <div class="chat-input">
-            <input type="text" placeholder="Type reply to Yacine Benali...">
-            <button type="button" class="btn btn-coral">Send ↗</button>
-          </div>
+          <form class="chat-input" id="chat-form">
+            <input type="text" id="chat-message-input" placeholder="Type reply..." autocomplete="off">
+            <button type="submit" class="btn btn-coral">Send ↗</button>
+          </form>
+          <p class="chat-prototype-note">Demo mode: replies are saved locally in your browser.</p>
         </div>
 
       </section>
     </main>
 
   </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/messages.js"></script>
 </body>
 </html>

@@ -1,13 +1,48 @@
 /* =====================================================
-   applicants.css  -  ONLY FOR applicants.html
+   applicants.css - ONLY FOR applicants.html
    ===================================================== */
 
 .applicants-card {
-  padding: 40px;
+  padding: 36px;
 }
 
-.applicants-card h2 {
+.applicants-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.applicants-header h2 {
   font-size: 22px;
+  margin-bottom: 0;
+}
+
+.applicants-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-select {
+  height: 44px;
+  max-width: 240px;
+  padding: 0 16px;
+  border-radius: 22px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-select option {
+  background: #1B243B;
+  color: var(--white);
 }
 
 /* search box above the table */
@@ -25,12 +60,22 @@
 }
 
 .filter-box::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--muted);
 }
 
 .filter-box:focus {
   outline: none;
   border-color: var(--coral);
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.applicants-card .table {
+  min-width: 820px;
 }
 
 .degree {
@@ -39,20 +84,68 @@
   margin-top: 3px;
 }
 
+.offer-ref {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
 .faculty {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
 }
 
-.stage {
-  font-size: 14px;
+.stage-select {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stage-select option {
+  background: #1B243B;
+  color: var(--white);
+}
+
+.applicant-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.applicant-actions .btn-small {
+  height: 36px;
+  line-height: 34px;
+  padding: 0 14px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 32px !important;
+  color: var(--muted);
   font-weight: 700;
 }
 
-/* ---------- smaller screens ---------- */
 @media (max-width: 1100px) {
-  .applicants-card { padding: 24px; }
-  .applicants-card .table { min-width: 900px; }   /* table scrolls sideways */
-}
+  .applicants-card {
+    padding: 24px;
+  }
 
-.applicants-card .table { min-width: 900px; }
+  .applicants-filters {
+    width: 100%;
+  }
+
+  .filter-select {
+    flex: 1 1 180px;
+    max-width: none;
+  }
+}

@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Post New PFE / Internship Offer - finDZ Company Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <title>Post New PFE / Internship Offer - FinDZ Company Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/create-offer.css">
 </head>
 <body>
   <aside class="sidebar">
     <div class="logo">
-      <span class="logo-text">fin<span>DZ</span></span>
+      <img src="../Public/assets/logo.svg" alt="FinDZ" class="logo-img">
       <span class="logo-tag">ALGERIA</span>
     </div>
 
@@ -45,9 +45,7 @@
         <p>Structured creation wizard compliant with Executive Decree No. 13-306</p>
       </div>
       <div class="topbar-right">
-        <input type="text" class="search-box" placeholder="Search internships, roles...">
         <div class="city">Algiers</div>
-        <a href="#" class="btn btn-coral">+ Apply</a>
       </div>
     </header>
 
@@ -56,68 +54,197 @@
         <h2>PFE Offer Details &amp; Academic Requirements</h2>
 
         <div class="stepper">
-          <div class="step active">1. Mission Overview</div>
-          <div class="step">2. Academic Criteria</div>
-          <div class="step">3. Stipend &amp; Decree 13-306</div>
-          <div class="step">4. Review &amp; Publish</div>
+          <div class="step active" data-step-indicator="0">1. Mission Overview</div>
+          <div class="step" data-step-indicator="1">2. Academic Criteria</div>
+          <div class="step" data-step-indicator="2">3. Stipend &amp; Legal Conditions</div>
+          <div class="step" data-step-indicator="3">4. Review &amp; Publish</div>
         </div>
 
-        <form id="create-offer-form">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="title">INTERNSHIP / PFE SUBJECT TITLE</label>
-              <input type="text" id="title" value="Deep Learning for 3D Seismic Fault Segmentation &amp; Horizon Tracking">
-            </div>
-          </div>
+        <form id="create-offer-form" novalidate>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="lab">HOSTING DIVISION / LABORATORY</label>
-              <input type="text" id="lab" value="Central Geophysics &amp; Reservoir AI Lab">
-            </div>
-            <div class="form-group">
-              <label for="wilaya">WILAYA LOCATION</label>
-              <select id="wilaya">
-                <option>📍 35 - Boumerdès (Central Laboratory)</option>
-                <option>📍 16 - Algiers</option>
-                <option>📍 30 - Ouargla (Hassi Messaoud)</option>
-                <option>📍 31 - Oran (Arzew)</option>
-                <option>📍 21 - Skikda</option>
-              </select>
-            </div>
-          </div>
+          <!-- STEP 1: MISSION OVERVIEW -->
+          <section class="wizard-step active" data-step="0">
+            <h3>Mission Overview</h3>
+            <p class="step-description">Describe the internship subject and the work the candidate will perform.</p>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="degree">TARGET DEGREE LEVEL</label>
-              <select id="degree">
-                <option>Master 2 or 5th Year Engineering (USTHB / ESI / EMP)</option>
-                <option>Licence 3</option>
-                <option>Master 1</option>
-              </select>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="title">INTERNSHIP / PFE SUBJECT TITLE *</label>
+                <input type="text" id="title" required>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="stipend">MONTHLY STIPEND ALLOCATION</label>
-              <input type="text" id="stipend" class="stipend" value="45,000 DZD / Month · Full Legal Tripartite Guarantee">
-            </div>
-          </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="mission">MISSION OBJECTIVES &amp; DELIVERABLES</label>
-              <textarea id="mission">The candidate will develop a deep graph neural network architecture targeting automated fault detection in post-stack 3D seismic cubes. Deliverables include Python/PyTorch codebase, benchmark report against manual Petrel labeling, and a graduation thesis defended before the joint USTHB-Sonatrach academic jury.</textarea>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lab">HOSTING DIVISION / LABORATORY *</label>
+                <input type="text" id="lab" required>
+              </div>
+              <div class="form-group">
+                <label for="wilaya">WILAYA LOCATION *</label>
+                <select id="wilaya" required>
+                  <option value="Boumerdès">35 - Boumerdès (Central Laboratory)</option>
+                  <option value="Algiers">16 - Algiers</option>
+                  <option value="Hassi Messaoud">30 - Ouargla (Hassi Messaoud)</option>
+                  <option value="Arzew">31 - Oran (Arzew)</option>
+                  <option value="Skikda">21 - Skikda</option>
+                </select>
+              </div>
             </div>
-          </div>
 
-          <div class="form-buttons">
-            <button type="button" class="btn btn-coral btn-large">Save &amp; Continue to Criteria ↗</button>
-            <button type="button" class="btn btn-glass btn-large">Save as Draft</button>
-          </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mission">MISSION OBJECTIVES &amp; DELIVERABLES *</label>
+                <textarea id="mission" required></textarea>
+              </div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-glass btn-large" data-save-draft>Save as Draft</button>
+              <button type="button" class="btn btn-coral btn-large" data-next>Continue to Criteria ↗</button>
+            </div>
+          </section>
+
+          <!-- STEP 2: ACADEMIC CRITERIA -->
+          <section class="wizard-step" data-step="1">
+            <h3>Academic Criteria</h3>
+            <p class="step-description">Define the academic background and skills expected from applicants.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="degree">TARGET DEGREE LEVEL *</label>
+                <select id="degree" required>
+                  <option value="Master 2">Master 2</option>
+                  <option value="5th Year Engineering">5th Year Engineering</option>
+                  <option value="Licence 3">Licence 3</option>
+                  <option value="Master 1">Master 1</option>
+                  <option value="Engineering Cycle">Engineering Cycle</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="specialty">FIELD OF STUDY *</label>
+                <input type="text" id="specialty" placeholder="e.g. Artificial Intelligence, Computer Science" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="skills">REQUIRED TECHNICAL SKILLS</label>
+                <textarea id="skills" placeholder="e.g. Python, PyTorch, Machine Learning, SQL"></textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prerequisites">ACADEMIC PREREQUISITES</label>
+                <textarea id="prerequisites" placeholder="Describe expected knowledge, courses or previous experience."></textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="universities">ELIGIBLE UNIVERSITIES</label>
+                <input type="text" id="universities" placeholder="e.g. USTHB, ESI, ENSIA, University of Oran">
+              </div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-glass btn-large" data-back>← Previous</button>
+              <button type="button" class="btn btn-glass btn-large" data-save-draft>Save as Draft</button>
+              <button type="button" class="btn btn-coral btn-large" data-next>Continue to Stipend ↗</button>
+            </div>
+          </section>
+
+          <!-- STEP 3: STIPEND AND LEGAL CONDITIONS -->
+          <section class="wizard-step" data-step="2">
+            <h3>Stipend &amp; Legal Conditions</h3>
+            <p class="step-description">Specify the financial allocation, duration and planned internship conditions.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="stipend">MONTHLY STIPEND (DZD) *</label>
+                <input type="number" id="stipend" class="stipend" min="1" step="1" required>
+              </div>
+              <div class="form-group">
+                <label for="duration">INTERNSHIP DURATION *</label>
+                <select id="duration" required>
+                  <option value="2 months">2 months</option>
+                  <option value="3 months">3 months</option>
+                  <option value="4 months">4 months</option>
+                  <option value="5 months">5 months</option>
+                  <option value="6 months">6 months</option>
+                  <option value="12 months">12 months</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="start-date">EXPECTED START DATE *</label>
+                <input type="date" id="start-date" required>
+              </div>
+              <div class="form-group">
+                <label for="deadline">APPLICATION DEADLINE *</label>
+                <input type="date" id="deadline" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="insurance">INSURANCE ARRANGEMENTS</label>
+                <select id="insurance">
+                  <option value="Company-provided insurance">Company-provided insurance</option>
+                  <option value="University-provided insurance">University-provided insurance</option>
+                  <option value="To be confirmed">To be confirmed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="accommodation">ACCOMMODATION</label>
+                <select id="accommodation">
+                  <option value="Provided">Provided</option>
+                  <option value="Not provided">Not provided</option>
+                  <option value="Subject to availability">Subject to availability</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="agreement">TRIPARTITE AGREEMENT</label>
+                <select id="agreement">
+                  <option value="Required">Required</option>
+                  <option value="To be arranged">To be arranged</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-glass btn-large" data-back>← Previous</button>
+              <button type="button" class="btn btn-glass btn-large" data-save-draft>Save as Draft</button>
+              <button type="button" class="btn btn-coral btn-large" data-next>Review Offer ↗</button>
+            </div>
+          </section>
+
+          <!-- STEP 4: REVIEW -->
+          <section class="wizard-step" data-step="3">
+            <h3>Review &amp; Publish</h3>
+            <p class="step-description">Check the information below before publishing your offer.</p>
+
+            <div id="review-content" class="review-content"></div>
+
+            <div class="form-buttons">
+              <button type="button" class="btn btn-glass btn-large" data-back>← Previous</button>
+              <button type="button" class="btn btn-glass btn-large" data-save-draft>Save as Draft</button>
+              <button type="button" class="btn btn-coral btn-large" id="publish-offer-btn">Publish Offer ↗</button>
+            </div>
+          </section>
+
         </form>
       </section>
     </main>
   </div>
-<script src="js/data.js"></script>
-<script src="js/create-offer.js"></script>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/create-offer.js"></script>
 </body>
 </html>
