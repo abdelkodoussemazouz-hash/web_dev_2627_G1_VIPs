@@ -15,6 +15,7 @@ From these pages, an admin can:
 - approve internship offers,
 - follow complaints,
 - check company ratings,
+- open the existing project detail page for a user, a company check, or an offer,
 - sign in on the admin login page.
 
 All admin pages use the same design:
@@ -165,7 +166,6 @@ If there is no match, it returns `undefined`.
 - `id="stat-conventions"` — where the total agreements number is shown.
 - `id="stat-compliance"` — where the average rules-followed percent is shown.
 - `id="wilaya-body"` — the table body. It starts empty.
-- `id="dashboard-status"` — message shown after clicking a `View` button.
 - `id="search"` — the search input.
 
 ### How it works
@@ -178,7 +178,6 @@ It shows:
 - universities
 - number of agreements
 - rules followed percent
-- a "View" button
 
 It also adds:
 - `row.dataset.id = wilaya.id` (stores the id on the row)
@@ -205,29 +204,18 @@ For each row, the code checks the row text.
 If the text matches the search, the row is shown.
 If not, the row is hidden with `row.hidden = ...`.
 
-#### View action
-Each `View` button has `data-action="view"`.
-
-One click listener is added to the table body (`#wilaya-body`).
-When a `View` button is clicked:
-1. the code finds the table row of that button
-2. it reads `row.dataset.id`
-3. it finds the matching wilaya in `siteData.wilayas`
-4. it writes the wilaya details (agreements, rules followed, universities)
-   into `#dashboard-status`
-
-So the button always shows a useful message below the title.
-
 ## 8. Users page (`admin/users.html` + `admin/js/users.js`)
 
 ### What the page shows
-- A table of users.
+- A table of students and companies.
 - Tabs to filter by role.
 - A search box.
 
+Only the `student` and `enterprise` roles are used.
+Students and companies are the only two user types listed here.
+
 ### Important HTML parts
 - `id="users-body"` — table body.
-- `id="users-status"` — message shown after clicking a `View` button.
 - `id="search"` — search input.
 - `.tab` buttons with `data-filter`:
   - `all`
@@ -251,11 +239,12 @@ It shows:
 - role and place
 - wilaya
 - status badge
-- "View" button
+- a "View details" link
 
 The status badge uses the color from `user.statusTone`.
-Each row also stores `row.dataset.id = user.id`, so the `View` button can
-find the user again.
+The "View details" link opens the existing profile page of that user:
+- students go to `../student/profile.html`
+- companies go to `../company/profile.html`
 
 #### `updateTabCounts()`
 Counts how many users are in each group and writes the number on each tab.
@@ -281,19 +270,6 @@ When the user types in the search box:
 - `searchQuery` is updated
 - `renderUsers()` runs again
 
-#### View action
-Each `View` button has `data-action="view"`.
-
-One click listener is added to the table body (`#users-body`).
-When a `View` button is clicked:
-1. the code finds the table row of that button
-2. it reads `row.dataset.id`
-3. it finds the matching user in `siteData.users`
-4. it writes the user details (identifier, place, wilaya, status)
-   into `#users-status`
-
-So the button always shows a useful message below the title.
-
 ## 9. Company checks (`admin/verifications.html` + `admin/js/verifications.js`)
 
 ### What the page shows
@@ -315,6 +291,7 @@ It shows:
 - company name and wilaya
 - CNRC, NIF, and details
 - a green badge like `Checks passed: 100%`
+- a `View details` link to `../company/verification.html`
 - an `Approve company` button
 
 The approve button has `data-action="approve"`.
@@ -361,6 +338,7 @@ It shows:
 - pay, supervisor, wilaya
 - a note
 - `Waiting for review` badge
+- a `View details` link to `../student/internship-details.html?id=<offer id>`
 - `Approve offer` button
 
 #### `renderOffers()`
@@ -496,10 +474,10 @@ To do a quick browser test, open:
 
 Manual checks:
 - Login: wrong password shows error, correct password goes to dashboard.
-- Dashboard: table rows show, `View` shows wilaya details, and search filters rows.
-- Users: tab buttons filter users, `View` shows user details, and search filters users.
-- Company checks: `Approve company` removes the company from waiting list.
-- Offers: `Approve offer` removes the offer from waiting list.
+- Dashboard: table rows show and search filters rows.
+- Users: tab buttons filter users, search filters users, and `View details` opens the student or company profile page.
+- Company checks: `View details` opens `company/verification.html`, and `Approve company` removes the company from the waiting list.
+- Offers: `View details` opens `student/internship-details.html?id=<offer id>`, and `Approve offer` removes the offer from the waiting list.
 - Problems: `Mark as solved` changes the complaint to solved, and `Reopen case` changes it back to open.
 - Ratings: `Mark as checked` disables the button and shows a message.
 

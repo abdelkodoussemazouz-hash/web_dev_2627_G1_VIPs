@@ -33,11 +33,16 @@ function createCompanyItem(company) {
 
   const badge = makeElement("span", "badge green", `Checks passed: ${company.audit}%`);
 
+  const actions = makeElement("div", "item-actions");
+  const viewLink = makeElement("a", "btn ghost", "View details");
+  viewLink.href = "../company/verification.html";
+
   const approveButton = makeElement("button", "btn", "Approve company ↗");
   approveButton.type = "button";
   approveButton.dataset.action = "approve";
 
-  item.append(mark, body, badge, approveButton);
+  actions.append(viewLink, approveButton);
+  item.append(mark, body, badge, actions);
   return item;
 }
 

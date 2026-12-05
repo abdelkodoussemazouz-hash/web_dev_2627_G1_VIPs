@@ -35,11 +35,16 @@ function createOfferItem(offer) {
 
   const badge = makeElement("span", "badge amber", "Waiting for review");
 
+  const actions = makeElement("div", "item-actions");
+  const viewLink = makeElement("a", "btn ghost", "View details");
+  viewLink.href = `../student/internship-details.html?id=${offer.id}`;
+
   const approveButton = makeElement("button", "btn", "Approve offer ↗");
   approveButton.type = "button";
   approveButton.dataset.action = "approve";
 
-  item.append(mark, body, badge, approveButton);
+  actions.append(viewLink, approveButton);
+  item.append(mark, body, badge, actions);
   return item;
 }
 

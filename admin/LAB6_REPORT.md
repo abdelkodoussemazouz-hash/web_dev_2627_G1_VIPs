@@ -273,30 +273,6 @@ const siteData = {
       avatarTone: ""
     },
     {
-      id: 5,
-      name: "Dr. Amine Taleb",
-      role: "dean",
-      identifier: "ID: DEAN-16-0042",
-      affiliation: "USTHB Faculty of Computing — Dean",
-      wilaya: "16 - Algiers",
-      status: "Certified Active",
-      statusTone: "green",
-      initials: "AT",
-      avatarTone: "peach"
-    },
-    {
-      id: 6,
-      name: "Pr. Karim Meziane",
-      role: "dean",
-      identifier: "ID: DEAN-25-0011",
-      affiliation: "University of Constantine 1 — Dean",
-      wilaya: "25 - Constantine",
-      status: "Certified Active",
-      statusTone: "green",
-      initials: "KM",
-      avatarTone: ""
-    },
-    {
       id: 7,
       name: "Lila Haddad",
       role: "student",
@@ -763,8 +739,7 @@ const userTabs = document.querySelectorAll(".tab");
 
 const roleNames = {
   student: "Students",
-  enterprise: "Enterprises",
-  dean: "University Deans"
+  enterprise: "Enterprises"
 };
 
 let activeRole = "all";
@@ -1193,7 +1168,7 @@ function createFeedbackItem(feedback) {
     makeElement(
       "p",
       "item-note",
-      `Academic Deans Satisfaction: ${feedback.satisfaction}% · ` +
+      `University satisfaction: ${feedback.satisfaction}% · ` +
       `Executive Decree 13-306 Honor Roll`
     )
   );
@@ -1390,7 +1365,7 @@ index c3bdfab..31eddb4 100644
 +| Key | Type | Meaning |
 +|---|---|---|
 +| `accounts` | array of objects | Admin supervisors allowed to sign in. Keys: `id` (number), `name` (string), `address` (string), `email` (string), `username` (string), `password` (string). |
-+| `users` | array of objects | National directory entries. Keys: `id` (number), `name`, `role` (`student`, `enterprise`, `dean`), `identifier` (student ID or NIF), `affiliation`, `wilaya`, `status`, `statusTone` (badge colour), `initials`, `avatarTone` (avatar colour). |
++| `users` | array of objects | National directory entries. Keys: `id` (number), `name`, `role` (`student`, `enterprise`), `identifier` (student ID or NIF), `affiliation`, `wilaya`, `status`, `statusTone` (badge colour), `initials`, `avatarTone` (avatar colour). |
 +| `companies` | array of objects | Enterprises in the accreditation queue. Keys: `id`, `name`, `wilaya`, `cnrc`, `nif`, `details`, `initials`, `tone`, `audit` (percentage), `status` (`pending` or `approved`). |
 +| `offers` | array of objects | Internship offers to moderate. Keys: `id`, `company`, `title`, `stipend` (DZD per month, number), `mentor`, `wilaya`, `initials`, `tone`, `note`, `noteTone` (colour of the note), `status` (`pending` or `approved`). |
 +| `reports` | array of objects | Grievance cases. Keys: `id`, `reference`, `title`, `summary`, `note`, `initials`, `tone`, `status` (`open` or `resolved`). |
@@ -1692,7 +1667,7 @@ index 9db70a0..070f21c 100644
 -          <div class="item-body">
 -            <h3 class="item-title">Sonatrach R&amp;D Division (Boumerd&egrave;s)</h3>
 -            <p class="item-meta">142 Completed Conventions &middot; 96% of Trainees Recommended Corporate Hiring</p>
--            <p class="item-note">Academic Deans Satisfaction: 98.4% &middot; Executive Decree 13-306 Honor Roll</p>
+-            <p class="item-note">University satisfaction: 98.4% &middot; Executive Decree 13-306 Honor Roll</p>
 -          </div>
 -          <p class="score">4.9 <small>/ 5.0 &#9733;</small></p>
 -          <a class="btn" href="#">Audit Dossier &#8599;</a>
@@ -1925,7 +1900,7 @@ I opened every admin page in headless Chromium and checked the rendered DOM:
 | Test | Result |
 |---|---|
 | Dashboard rows built from data | 9 rows; conventions `24,850`; compliance `99.4%` |
-| Users table + tab counts | 7 rows; `All Users (7)`, `Students (3)`, `Enterprises (2)`, `University Deans (2)` |
+| Users table + tab counts | 5 rows; `All Users (5)`, `Students (3)`, `Enterprises (2)` |
 | Accreditation approve | 4 → 3 items; status message shown |
 | Offer approve | 4 → 3 items; status message shown |
 | Grievance resolve | `2 Open, 1 Resolved` → `1 Open, 2 Resolved` |

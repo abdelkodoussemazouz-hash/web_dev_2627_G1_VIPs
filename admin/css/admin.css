@@ -437,6 +437,13 @@ button { font-family: inherit; }
   border: 1.2px solid var(--glass-stroke);
   border-radius: var(--radius-row);
 }
+.item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .item-mark {
   display: grid;
   place-items: center;
@@ -553,6 +560,7 @@ button { font-family: inherit; }
   .search { display: none; }
   .item { grid-template-columns: auto 1fr; }
   .item > :nth-child(n+3) { grid-column: 2; justify-self: start; }
+  .item-actions { justify-content: flex-start; }
   .score { text-align: left; }
 }
 
