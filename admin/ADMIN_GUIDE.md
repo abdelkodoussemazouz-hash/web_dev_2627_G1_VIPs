@@ -15,7 +15,7 @@ From these pages, an admin can:
 - approve internship offers,
 - follow complaints,
 - check company ratings,
-- open the existing project detail page for a user, a company check, or an offer,
+- open an admin-only details page for a user, a company check, or an offer,
 - sign in on the admin login page.
 
 All admin pages use the same design:
@@ -33,6 +33,7 @@ All admin pages use the same design:
 - `admin/offers.html` — internship offers waiting for approval.
 - `admin/reports.html` — complaints/problems.
 - `admin/feedback.html` — company ratings.
+- `admin/details.html` — admin-only page that shows one user, company check, or offer.
 
 ### CSS
 - `admin/css/admin.css` — all styles for the admin pages.
@@ -48,6 +49,7 @@ All admin pages use the same design:
 - `admin/js/offers.js` — code for internship offers.
 - `admin/js/reports.js` — code for complaints.
 - `admin/js/feedback.js` — code for ratings.
+- `admin/js/details.js` — code for the admin-only details page.
 
 ## 3. How the data works
 
@@ -112,6 +114,24 @@ It makes both lowercase, so search is not case-sensitive.
 It also removes extra spaces from the search text.
 
 This is used by the search boxes.
+
+### `detailsUrl(type, id)`
+This builds the link to the admin-only details page.
+
+Example:
+
+```js
+detailsUrl("offer", 2)
+```
+
+This returns:
+
+```text
+details.html?type=offer&id=2
+```
+
+The `type` tells the details page what kind of record it is.
+The `id` tells it which record to show.
 
 ## 6. Login page (`admin/login.html`)
 
@@ -242,9 +262,14 @@ It shows:
 - a "View details" link
 
 The status badge uses the color from `user.statusTone`.
-The "View details" link opens the existing profile page of that user:
-- students go to `../student/profile.html`
-- companies go to `../company/profile.html`
+The "View details" link opens the admin-only details page:
+
+```text
+details.html?type=user&id=<user id>
+```
+
+That page shows only the account information an admin needs.
+It does not open the student profile page or the company profile page.
 
 #### `updateTabCounts()`
 Counts how many users are in each group and writes the number on each tab.
@@ -291,7 +316,7 @@ It shows:
 - company name and wilaya
 - CNRC, NIF, and details
 - a green badge like `Checks passed: 100%`
-- a `View details` link to `../company/verification.html`
+- a `View details` link to `details.html?type=company&id=<company id>`
 - an `Approve company` button
 
 The approve button has `data-action="approve"`.
@@ -338,7 +363,7 @@ It shows:
 - pay, supervisor, wilaya
 - a note
 - `Waiting for review` badge
-- a `View details` link to `../student/internship-details.html?id=<offer id>`
+- a `View details` link to `details.html?type=offer&id=<offer id>`
 - `Approve offer` button
 
 #### `renderOffers()`
@@ -441,7 +466,31 @@ When `Mark as checked` is clicked:
 
 The button becomes disabled after checking.
 
-## 13. The logo
+## 13. Details page (`admin/details.html` + `admin/js/details.js`)
+
+This page shows one record. The record type and id come from the URL.
+
+Supported types:
+- `user` — a student or company account.
+- `company` — a company waiting for verification.
+- `offer` — an internship offer waiting for approval.
+
+The page only shows information that an admin needs:
+- account identity, identifier, affiliation, wilaya, and status,
+- company CNRC, NIF, verification details, and checks passed,
+- offer company, location, pay, supervisor, moderation note, and status.
+
+It does not reuse the student portal or the company portal detail pages.
+So an admin does not see student actions like editing a profile or applying,
+and does not see company actions like signing conventions or messaging a candidate.
+
+The page also has a back link to the correct list page.
+For a pending company or offer, it shows an `Approve company` or `Approve offer`
+button. Clicking it marks the record as approved and shows a message.
+
+If the type or id is wrong, the page shows a friendly "not found" message.
+
+## 14. The logo
 
 The admin pages now use the same logo as the student section:
 
@@ -454,7 +503,7 @@ This file is:
 
 The path `../logo/official.svg` works from files inside `admin/`.
 
-## 14. How to test
+## 15. How to test
 
 Run these commands from the project root:
 
@@ -471,17 +520,21 @@ To do a quick browser test, open:
 - `admin/offers.html`
 - `admin/reports.html`
 - `admin/feedback.html`
+- `admin/details.html?type=user&id=1`
+- `admin/details.html?type=company&id=1`
+- `admin/details.html?type=offer&id=1`
 
 Manual checks:
 - Login: wrong password shows error, correct password goes to dashboard.
 - Dashboard: table rows show and search filters rows.
-- Users: tab buttons filter users, search filters users, and `View details` opens the student or company profile page.
-- Company checks: `View details` opens `company/verification.html`, and `Approve company` removes the company from the waiting list.
-- Offers: `View details` opens `student/internship-details.html?id=<offer id>`, and `Approve offer` removes the offer from the waiting list.
+- Users: tab buttons filter users, search filters users, and `View details` opens the admin-only account details page.
+- Company checks: `View details` opens the admin-only company details page, and `Approve company` removes the company from the waiting list.
+- Offers: `View details` opens the admin-only offer details page, and `Approve offer` removes the offer from the waiting list.
+- Details page: `Approve company` and `Approve offer` change the record status and show a message.
 - Problems: `Mark as solved` changes the complaint to solved, and `Reopen case` changes it back to open.
 - Ratings: `Mark as checked` disables the button and shows a message.
 
-## 15. Important note
+## 16. Important note
 
 This is a front-end demo.
 

@@ -37,7 +37,7 @@ function createOfferItem(offer) {
 
   const actions = makeElement("div", "item-actions");
   const viewLink = makeElement("a", "btn ghost", "View details");
-  viewLink.href = `../student/internship-details.html?id=${offer.id}`;
+  viewLink.href = detailsUrl("offer", offer.id);
 
   const approveButton = makeElement("button", "btn", "Approve offer ↗");
   approveButton.type = "button";

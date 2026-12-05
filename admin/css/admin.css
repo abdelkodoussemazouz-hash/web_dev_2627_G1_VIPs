@@ -336,6 +336,8 @@ button { font-family: inherit; }
 .person .avatar { width: 46px; height: 46px; }
 .avatar.peach { background: var(--peach); color: var(--navy); }
 .avatar.green { background: var(--emerald); }
+.avatar.rose { background: var(--rose); color: var(--navy); }
+.avatar.lavender { background: var(--lavender); color: var(--navy); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -474,6 +476,83 @@ button { font-family: inherit; }
 
 .panel-foot { margin-top: 28px; }
 
+/* ---------- Admin details page ---------- */
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.detail-avatar {
+  width: 64px;
+  height: 64px;
+  font-size: 18px;
+}
+.detail-heading { min-width: 0; }
+.detail-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--peach);
+  text-transform: uppercase;
+}
+.detail-title {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.5px;
+}
+.detail-subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--slate-400);
+}
+.detail-heading .badge { margin-top: 12px; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.detail-row {
+  padding: 18px 20px;
+  background: var(--glass-soft);
+  border: 1.2px solid var(--glass-stroke);
+  border-radius: var(--radius-row);
+}
+.detail-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  color: var(--slate-400);
+  text-transform: uppercase;
+}
+.detail-value {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.detail-missing {
+  padding: 32px 20px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--slate-400);
+  background: var(--glass-soft);
+  border: 1.2px solid var(--glass-stroke);
+  border-radius: var(--radius-row);
+}
+.detail-status { margin: 20px 0 0; }
+
 /* ---------- Login page ---------- */
 .login-page {
   display: grid;
@@ -562,6 +641,11 @@ button { font-family: inherit; }
   .item > :nth-child(n+3) { grid-column: 2; justify-self: start; }
   .item-actions { justify-content: flex-start; }
   .score { text-align: left; }
+}
+
+@media (max-width: 720px) {
+  .detail-head { flex-direction: column; }
+  .detail-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 860px) {

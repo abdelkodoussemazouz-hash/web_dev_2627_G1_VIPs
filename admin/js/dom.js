@@ -23,3 +23,8 @@ function makeElement(tag, className, text) {
 function matchesSearch(text, query) {
   return text.toLowerCase().includes(query.trim().toLowerCase());
 }
+
+/** Build the link to the admin-only details page. */
+function detailsUrl(type, id) {
+  return `details.html?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`;
+}

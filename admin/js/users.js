@@ -50,9 +50,7 @@ function createUserRow(user) {
 
   const actionsCell = document.createElement("td");
   const viewLink = makeElement("a", "btn", "View details");
-  viewLink.href = user.role === "student"
-    ? "../student/profile.html"
-    : "../company/profile.html";
+  viewLink.href = detailsUrl("user", user.id);
   actionsCell.append(viewLink);
 
   row.append(personCell, roleCell, wilayaCell, statusCell, actionsCell);

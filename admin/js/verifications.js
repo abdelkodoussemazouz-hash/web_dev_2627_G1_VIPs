@@ -35,7 +35,7 @@ function createCompanyItem(company) {
 
   const actions = makeElement("div", "item-actions");
   const viewLink = makeElement("a", "btn ghost", "View details");
-  viewLink.href = "../company/verification.html";
+  viewLink.href = detailsUrl("company", company.id);
 
   const approveButton = makeElement("button", "btn", "Approve company ↗");
   approveButton.type = "button";

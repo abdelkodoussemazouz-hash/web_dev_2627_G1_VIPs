@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Details | FinDZ Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <a class="logo" href="dashboard.html" aria-label="FinDZ admin home">
+      <img src="../logo/official.svg" alt="FinDZ logo" class="logo-img">
+      <span class="logo-tag">ALGERIA</span>
+    </a>
+    <p class="role-badge">ADMIN PANEL</p>
+    <nav class="nav" aria-label="Admin navigation">
+        <a href="dashboard.html" data-nav="wilaya">Dashboard</a>
+        <a href="users.html" data-nav="user">Users</a>
+        <a href="verifications.html" data-nav="company">Company checks</a>
+        <a href="offers.html" data-nav="offer">Internship offers</a>
+        <a href="reports.html" data-nav="report">Problems</a>
+        <a href="feedback.html" data-nav="feedback">Ratings</a>
+    </nav>
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">YB</div>
+      <div>
+        <strong>Admin</strong>
+        <small>Admin account</small>
+      </div>
+    </div>
+    <a class="signout" href="login.html">Sign out</a>
+  </aside>
+
+  <header class="topbar">
+    <div>
+      <h1><span id="detail-page-title">Details</span><i>.</i></h1>
+      <p id="detail-page-subtitle">Admin information</p>
+    </div>
+    <div class="topbar-tools">
+      <a class="btn ghost" id="back-link" href="dashboard.html">&#8592; Back</a>
+      <span class="chip">Admin view</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="glass panel" aria-labelledby="detail-page-title">
+      <div id="detail-content"></div>
+      <p class="list-status detail-status" id="detail-status" role="status"></p>
+    </section>
+  </main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/dom.js" defer></script>
+  <script src="js/details.js" defer></script>
+</body>
+</html>
