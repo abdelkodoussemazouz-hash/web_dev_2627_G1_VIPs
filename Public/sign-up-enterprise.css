@@ -1,0 +1,259 @@
+/* =========================================================
+   FinDZ — sign-up-enterprise.css
+   Page: sign-up-enterprise.html (Enterprise Portal Registration)
+   ========================================================= */
+
+.form-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0 50px;
+}
+
+.card--enterprise {
+  width: 100%;
+  max-width: 860px;
+  padding: clamp(28px, 4vw, 50px);
+  background: var(--glass-strong);
+  border: 1px solid rgba(61, 63, 145, .4);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.tagrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.badge--indigo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #aab2ff;
+  background: rgba(61, 63, 145, .28);
+  border: 1px solid rgba(170, 178, 255, .35);
+  border-radius: var(--r-pill);
+}
+
+.chip__dot--indigo {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #aab2ff;
+  box-shadow: 0 0 0 3px rgba(170, 178, 255, .25);
+}
+
+.tagrow__text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.card__title {
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.card__title b {
+  color: #aab2ff;
+}
+
+.card__sub {
+  margin-top: 10px;
+  margin-bottom: 28px;
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* Grid layout for form fields */
+.signup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field__label {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: .9;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 18px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--stroke-soft);
+  border-radius: 16px;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.input:hover {
+  border-color: rgba(170, 178, 255, .4);
+}
+
+.input:focus-within {
+  border-color: #aab2ff;
+  background: rgba(255, 255, 255, .1);
+  box-shadow: 0 0 0 4px rgba(61, 63, 145, .35);
+}
+
+.input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.input input::placeholder {
+  color: rgba(244, 246, 251, .4);
+  font-weight: 500;
+}
+
+/* Select element styling */
+.input--select select {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+}
+
+.input--select select option {
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+/* Checkbox styling */
+.check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-dim);
+  cursor: pointer;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check i {
+  position: relative;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid var(--stroke-soft);
+  border-radius: 6px;
+  transition: all .18s ease;
+}
+
+.check input:checked + i {
+  background: #3d3f91;
+  border-color: #aab2ff;
+}
+
+.check input:checked + i::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.link {
+  color: #aab2ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color .2s ease;
+}
+
+.link:hover {
+  color: var(--white);
+}
+
+/* Action buttons and footer notes */
+.actions-row {
+  margin-top: 10px;
+}
+
+.switch-note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* Inline registration error */
+.signup-error {
+  grid-column: 1 / -1;
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, .12);
+  border: 1px solid rgba(255, 107, 107, .35);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 760px) {
+  .signup-grid {
+    grid-template-columns: 1fr;
+  }
+  .card--enterprise {
+    padding: 24px 20px;
+  }
+}

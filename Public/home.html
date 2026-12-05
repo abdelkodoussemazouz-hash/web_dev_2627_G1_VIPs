@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinDZ — Shape the Algerian Dream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+
+  <header class="header-nav">
+    <nav class="nav">
+      <a href="#ecosystem" class="nav__logo" aria-label="FinDZ home">
+        <img src="assets/logo.svg" alt="FinDZ">
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="#ecosystem" class="nav-link is-active">The Ecosystem</a>
+        <a href="#internships" class="nav-link">Internships &amp; PFE</a>
+        <a href="#universities" class="nav-link" id="nav-universities">Universities (<span id="nav-universities-count">4</span>)</a>
+        <a href="#companies" class="nav-link">For Companies</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="sign-in.html" class="btn btn--ghost btn--sm">Log In</a>
+        <a href="sign-up.html" class="btn btn--primary btn--sm">Register <span class="arrow">→</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="ecosystem">
+      <div class="hero__content">
+        <h1>Shape the<br><span>Algerian Dream</span><i class="dot"></i></h1>
+        <p class="hero__lead">
+          The premier national ecosystem connecting Algerian university talent<br>
+          with leading industries, R&amp;D laboratories, and verified corporate PFE missions.
+        </p>
+
+        <div class="hero__cta">
+          <a href="sign-up.html" class="btn btn--primary btn--lg">Start Your Journey <span class="arrow">→</span></a>
+          <a href="sign-up.html" class="btn btn--outline btn--lg">Enterprise Portal <span class="arrow">→</span></a>
+        </div>
+
+        <p class="wilaya__label">Verified opportunities by Wilaya (<span id="total-opportunities">0</span> total, <span id="total-wilayas">0</span> wilayas, avg <span id="avg-opportunities">0</span>) :</p>
+        
+        <ul class="wilaya" id="wilaya-list"></ul>
+      </div>
+
+      <div class="bar">
+        <p>Your journey to success starts with FinDZ. Welcome aboard!</p>
+        <p class="bar__meta"><b id="bar-wilayas-count">0</b> Wilayas - <span id="bar-opportunities-count">0</span> Opportunities - Study - Intern - Succeed</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Internships & PFE -->
+    <section class="section" id="internships">
+      <div class="section__header">
+        <span class="badge"><i class="chip__dot"></i> Verified Missions</span>
+        <h2 class="section__title">Internships &amp; <span>PFE Opportunities</span></h2>
+        <p class="section__lead">
+          Explore cutting-edge graduation projects, industrial internships, and R&amp;D positions posted by verified Algerian companies.
+        </p>
+      </div>
+
+      <div class="internships-grid" id="internships-list"></div>
+    </section>
+
+    <!-- Section 3: Partner Universities -->
+    <section class="section section--alt" id="universities">
+      <div class="section__header">
+        <span class="badge"><i class="chip__dot"></i> Higher Education Network</span>
+        <h2 class="section__title">Partner <span>Academic Institutions</span></h2>
+        <p class="section__lead">
+          Connecting students from national higher schools and universities across Algeria to leading industrial partners.
+        </p>
+      </div>
+
+      <div class="universities-grid" id="universities-list"></div>
+    </section>
+
+    <!-- Section 4: For Companies -->
+    <section class="section" id="companies">
+      <div class="section__header">
+        <span class="badge"><i class="chip__dot"></i> Enterprise Portal</span>
+        <h2 class="section__title">Empower Your <span>Industrial R&amp;D</span></h2>
+        <p class="section__lead">
+          Publish PFE offers, access verified student dossiers, and sign legal tripartite MESRS conventions seamlessly.
+        </p>
+      </div>
+
+      <div class="companies-cards">
+        <div class="company-card">
+          <div class="company-card__icon">📜</div>
+          <h3>MESRS Digital Conventions</h3>
+          <p>Generate tripartite conventions with digital seals recognized by all Algerian public universities.</p>
+        </div>
+        <div class="company-card">
+          <div class="company-card__icon">⚡</div>
+          <h3>Top Engineering Talent</h3>
+          <p>Access qualified students from specialized national schools like ENSIA, USTHB, and engineering institutes.</p>
+        </div>
+        <div class="company-card">
+          <div class="company-card__icon">🛡️</div>
+          <h3>Verified CNRC Directory</h3>
+          <p>Tax compliance and certified industrial directory ensuring high-standard collaboration and compliance.</p>
+        </div>
+      </div>
+
+      <div class="companies-cta">
+        <a href="sign-up.html" class="btn btn--primary btn--lg">Register Your Enterprise <span class="arrow">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Complete Site Footer -->
+  <footer class="site-footer">
+    <div class="footer__container">
+      <div class="footer__brand">
+        <a href="#ecosystem" class="footer__logo">
+          <img src="assets/logo.svg" alt="FinDZ">
+        </a>
+        <p class="footer__desc">
+          FinDZ (DZ Talent Bridge) is the premier national platform connecting Algerian academic excellence with industrial innovation across all Wilayas.
+        </p>
+        <span class="badge"><i class="chip__dot chip__dot--green"></i> MESRS Accredited National Portal</span>
+      </div>
+
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#ecosystem">The Ecosystem</a></li>
+          <li><a href="#internships">Internships &amp; PFE</a></li>
+          <li><a href="#universities">Universities</a></li>
+          <li><a href="#companies">For Companies</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Portals &amp; Access</h4>
+        <ul>
+          <li><a href="sign-in.html">Student Sign In</a></li>
+          <li><a href="sign-in.html">Enterprise Portal</a></li>
+          <li><a href="sign-up.html">Create New Account</a></li>
+          <li><a href="sign-in.html">MESRS PROGRES Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact &amp; Support</h4>
+        <p class="footer__info">Email: support.team@findz.dz</p>
+        <p class="footer__info">Phone: 0555 51 52 53</p>
+        <p class="footer__info">Support: 24/7 Academic Assistance</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 FinDZ — DZ.All rights reserved.</p>
+      <a href="#ecosystem" class="footer__back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>

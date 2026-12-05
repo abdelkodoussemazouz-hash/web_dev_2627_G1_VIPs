@@ -86,15 +86,15 @@ Each page has one responsible owner and one different reviewer.
 
 
 
-| Page | File | Owner | Reviewer | Status |
+| Page | File | Owner | Reviewer | Type | Status |
 
-|---|---|---|---|---|
+|---|---|---|---|---|---|
 
-| Home | `index.html` | Member 1 | Member 2 | Not started |
+| Home | `Public/home.html` (`index.html`) | Member 1 | Member 2 | **Dynamic** (Opportunities list, statistics) | In progress |
 
-| Login | `login.html` | Member 1 | Member 2 | Not started |
+| Login | `Public/sign-in.html` (`login.html`) | Member 1 | Member 2 | **Dynamic** (Authentication check) | In progress |
 
-| Registration | `register.html` | Member 1 | Member 2 | Not started |
+| Registration | `Public/sign-up.html` (`register.html`) | Member 1 | Member 2 | **Dynamic** (User registration, role flow) | In progress |
 
 
 
@@ -102,25 +102,25 @@ Each page has one responsible owner and one different reviewer.
 
 
 
-| Page | File | Owner | Reviewer | Status |
+| Page | File | Owner | Reviewer | Dynamic? | Status |
 
-|---|---|---|---|---|
+|---|---|---|---|---|---|
 
-| Student Dashboard | `student/dashboard.html` | Member 2 | Member 3 | Not started |
+| Student Dashboard | `student/dashboard.html` | Member 2 | Member 3 | Yes (KPI stats & profile) | Complete (Lab 6 done — JS connected) |
 
-| Student Profile | `student/profile.html` | Member 2 | Member 3 | Not started |
+| Student Profile | `student/profile.html` | Member 2 | Member 3 | Yes (profile data & competencies) | Complete (Lab 6 done — JS connected) |
 
-| CV Builder | `student/cv.html` | Member 2 | Member 3 | Not started |
+| CV Builder | `student/cv.html` | Member 2 | Member 3 | Yes (form validation & export) | Complete (Lab 6 done — JS connected) |
 
-| Browse Internships | `student/internships.html` | Member 2 | Member 3 | Not started |
+| Browse Internships | `student/internships.html` | Member 2 | Member 3 | Yes (internships list, search & filters) | Complete (Lab 6 done — JS connected) |
 
-| Internship Details | `student/internship-details.html` | Member 2 | Member 3 | Not started |
+| Internship Details | `student/internship-details.html` | Member 2 | Member 3 | Yes (offer details & application modal) | Complete (Lab 6 done — JS connected) |
 
-| Applications | `student/applications.html` | Member 2 | Member 3 | Not started |
+| Applications | `student/applications.html` | Member 2 | Member 3 | Yes (Kanban pipeline & status tracking) | Complete (Lab 6 done — JS connected) |
 
-| Saved Internships | `student/saved.html` | Member 2 | Member 3 | Not started |
+| Saved Internships | `student/saved.html` | Member 2 | Member 3 | Yes (saved offers list & bookmark removal) | Complete (Lab 6 done — JS connected) |
 
-| Notifications | `student/notifications.html` | Member 2 | Member 3 | Not started |
+| Notifications | `student/notifications.html` | Member 2 | Member 3 | Yes (alerts list & category filters) | Complete (Lab 6 done — JS connected) |
 
 
 
@@ -128,25 +128,25 @@ Each page has one responsible owner and one different reviewer.
 
 
 
-| Page | File | Owner | Reviewer | Status |
+| Page | File | Owner | Reviewer | Type | Status |
 
-|---|---|---|---|---|
+|---|---|---|---|---|---|
 
-| Company Dashboard | `company/dashboard.html` | Member 3 | Member 4 | Not started |
+| Company Dashboard | `company/dashboard.html` | Member 3 | Member 4 | **Dynamic** (Company stats, active listings) | In progress |
 
-| Company Profile | `company/profile.html` | Member 3 | Member 4 | Not started |
+| Company Profile | `company/profile.html` | Member 3 | Member 4 | **Dynamic** (Company info form) | In progress |
 
-| Company Verification | `company/verification.html` | Member 3 | Member 4 | Not started |
+| Company Verification | `company/verification.html` | Member 3 | Member 4 | **Dynamic** (Document submission & status) | In progress |
 
-| Company Offers | `company/offers.html` | Member 3 | Member 4 | Not started |
+| Company Offers | `company/offers.html` | Member 3 | Member 4 | **Dynamic** (Offers list & status) | In progress |
 
-| Create/Edit Offer | `company/offer-form.html` | Member 3 | Member 4 | Not started |
+| Create/Edit Offer | `company/offer-form.html` | Member 3 | Member 4 | **Dynamic** (Offer form submission) | In progress |
 
-| Applicants | `company/applicants.html` | Member 3 | Member 4 | Not started |
+| Applicants | `company/applicants.html` | Member 3 | Member 4 | **Dynamic** (Applicants list by offer) | In progress |
 
-| Applicant Details | `company/applicant-details.html` | Member 3 | Member 4 | Not started |
+| Applicant Details | `company/applicant-details.html` | Member 3 | Member 4 | **Dynamic** (Candidate dossier details) | In progress |
 
-| Company Notifications | `company/notifications.html` | Member 3 | Member 4 | Not started |
+| Company Notifications | `company/notifications.html` | Member 3 | Member 4 | **Dynamic** (Notifications feed) | In progress |
 
 
 
@@ -154,9 +154,10 @@ Each page has one responsible owner and one different reviewer.
 
 
 
-| Page | File | Owner | Reviewer | Status |
+| Page | File | Owner | Reviewer | Type | Status |
 
-|---|---|---|---|---|
+|---|---|---|---|---|---|
+
 
 | Admin Dashboard | `admin/dashboard.html` | Member 4 | Member 1 | Ready for review (dynamic) |
 
@@ -172,7 +173,7 @@ Each page has one responsible owner and one different reviewer.
 
 
 
-\---
+
 
 
 

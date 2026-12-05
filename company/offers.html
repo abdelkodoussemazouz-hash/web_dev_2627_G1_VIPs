@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Published PFE Offers - finDZ Company Portal</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/offers.css">
+</head>
+
+<body>
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <span class="logo-text">fin<span>DZ</span></span>
+      <span class="logo-tag">ALGERIA</span>
+    </div>
+
+    <div class="role-badge">COMPANY PORTAL - MESRS VERIFIED</div>
+
+    <nav>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="profile.html" class="nav-link">Company Profile</a>
+      <a href="verification.html" class="nav-link">Accreditation &amp; Tax ID</a>
+      <a href="offers.html" class="nav-link active">Manage Offers</a>
+      <a href="create-offer.html" class="nav-link">Post New Offer</a>
+      <a href="applicants.html" class="nav-link">Applicants CRM</a>
+      <a href="messages.html" class="nav-link">Recruiter Messages</a>
+      <a href="notifications.html" class="nav-link">Alerts &amp; Agreements</a>
+    </nav>
+
+    <div class="user-card">
+      <div class="avatar avatar-md bg-indigo">YB</div>
+      <div>
+        <p class="user-name">Sonatrach HR</p>
+        <p class="user-role">Verified Recruiter</p>
+      </div>
+    </div>
+
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+
+      <div>
+        <h1>Manage Published PFE Offers<span>.</span></h1>
+        <p>Directory of active internship campaigns and talent applications</p>
+      </div>
+
+      <div class="topbar-right">
+
+        <input
+          type="text"
+          id="offer-search"
+          class="search-box"
+          placeholder="Search internships, roles..."
+        >
+
+        <div class="city">Boumerdès</div>
+
+        <a href="create-offer.html" class="btn btn-coral">
+          + Apply
+        </a>
+
+      </div>
+
+    </header>
+
+    <main class="content">
+
+      <section class="card offers-card">
+
+        <div class="offers-header">
+          <div>
+            <h2 id="offers-heading">Current PFE Postings</h2>
+            <p id="offer-count">Loading offers...</p>
+          </div>
+
+          <select id="status-filter" class="search-box">
+            <option value="All">All Offers</option>
+            <option value="Active">Active</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+
+          <table class="table">
+
+            <thead>
+              <tr>
+                <th>MISSION TITLE &amp; DEPARTMENT</th>
+                <th>APPLICANTS</th>
+                <th>STATUS</th>
+                <th>DEADLINE</th>
+                <th class="right">ACTIONS</th>
+              </tr>
+            </thead>
+
+            <tbody id="offers-list">
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <a href="create-offer.html" class="btn btn-coral btn-large">
+          + Publish New PFE Offer ↗
+        </a>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/offers.js"></script>
+
+</body>
+</html>

@@ -1,97 +1,174 @@
-# DZ Talent Bridge
 
-A web platform connecting ENSIA students with Algerian startups for internships,
-applications, and recruitment.
+# web_dev_2627_G1_VIPs
+# FinDZ — Internship and PFE Platform
 
-- **Public pages:** `index.html`, `login.html`, `register.html`
-- **Student pages:** `student/`
-- **Company pages:** `company/`
-- **Admin pages:** `admin/` (FinDZ / MESRS supervision portal)
+## Project Description
+
+FinDZ is a web platform that connects university students with Algerian companies offering internships and PFE opportunities.
+
+The platform provides different interfaces for students, companies, and administrators.
+
+## Project Structure
+
+- `index.html`: Main homepage.
+- `login.html`: Login page.
+- `register.html`: Registration page.
+- `student/`: Student interface.
+- `company/`: Company interface.
+- `admin/`: Administrator interface.
+- `js/`: JavaScript files (data, auth, login, register).
+- `student/js/`: Student-specific JavaScript files.
 
 ---
 
-## Admin area — Lab 6 (DOM and events)
+## Data Structure (`js/data.js` / `student/js/data.js`)
 
-The admin pages load their content from one JavaScript data object, then build
-the tables and lists with `createElement` and `render()`.
+All hard-coded dynamic data lives in a single `siteData` object. Each key is documented below.
 
-### How to run
+---
 
-Open `admin/dashboard.html` in a browser, or serve the repository locally:
+### `siteData.accounts` — Array of user account objects
 
-```bash
-python3 -m http.server 8000
-# then open http://localhost:8000/admin/dashboard.html
-```
-
-### Files
-
-```text
-admin/
-|-- css/admin.css          styles shared by all admin pages
-|-- js/data.js             Task 2: all hard-coded admin data
-|-- js/dom.js              small createElement / search helpers
-|-- js/auth.js             Task 3: findAccount(username, password)
-|-- js/login.js            Task 5: login form behaviour
-|-- js/dashboard.js        wilaya table + computed national figures
-|-- js/users.js            directory table, role tabs, search
-|-- js/verifications.js    accreditation queue, approve action
-|-- js/offers.js           offer moderation queue, approve action
-|-- js/reports.js          grievance log, resolve action
-|-- js/feedback.js         quality ratings, audit action
-|-- dashboard.html
-|-- users.html
-|-- verifications.html
-|-- offers.html
-|-- reports.html
-|-- feedback.html
-`-- login.html             admin login (simulation)
-```
-
-Every page loads the scripts in this order:
-
-```html
-<script src="js/data.js" defer></script>
-<script src="js/dom.js" defer></script>
-<script src="js/PAGE.js" defer></script>
-```
-
-`login.html` loads `data.js`, `auth.js`, then `login.js`.
-
-### `siteData` keys (Task 2)
+Used by: `auth.js` (login check), `register.js` / `initSignUp()` (sign-up validation).
 
 | Key | Type | Meaning |
 |---|---|---|
-| `accounts` | array of objects | Admin supervisors allowed to sign in. Keys: `id` (number), `name` (string), `address` (string), `email` (string), `username` (string), `password` (string). |
-| `users` | array of objects | National directory entries. Keys: `id` (number), `name`, `role` (`student`, `enterprise`, `dean`), `identifier` (student ID or NIF), `affiliation`, `wilaya`, `status`, `statusTone` (badge colour), `initials`, `avatarTone` (avatar colour). |
-| `companies` | array of objects | Enterprises in the accreditation queue. Keys: `id`, `name`, `wilaya`, `cnrc`, `nif`, `details`, `initials`, `tone`, `audit` (percentage), `status` (`pending` or `approved`). |
-| `offers` | array of objects | Internship offers to moderate. Keys: `id`, `company`, `title`, `stipend` (DZD per month, number), `mentor`, `wilaya`, `initials`, `tone`, `note`, `noteTone` (colour of the note), `status` (`pending` or `approved`). |
-| `reports` | array of objects | Grievance cases. Keys: `id`, `reference`, `title`, `summary`, `note`, `initials`, `tone`, `status` (`open` or `resolved`). |
-| `feedback` | array of objects | Post-PFE quality ratings. Keys: `id`, `company`, `completed` (number), `recommended` (percentage), `satisfaction` (percentage), `score` (out of 5), `initials`, `tone`, `status` (`new` or `audited`). |
-| `wilayas` | array of objects | National conventions table. Keys: `id`, `code`, `name`, `universities`, `conventions` (number), `compliance` (percentage). |
+| `id` | number | Unique identifier for the account |
+| `name` | string | Full display name of the user |
+| `address` | string | Home address (city, wilaya) |
+| `email` | string | Contact email address |
+| `username` | string | Login username (unique, no spaces) |
+| `password` | string | Login password (**simulation only** — never store plaintext in production) |
+| `role` | string | User role: `"student"` or `"company"` |
+| `avatar` | string | Two-letter initials shown in the sidebar avatar |
+| `avatarColor` | string | CSS hex color for the avatar background |
+| `university` | string | Full university name |
+| `year` | string | Academic year / program (e.g. `"2nd Year Artificial Intelligence"`) |
 
-### Demo admin accounts (login simulation)
+---
 
-| Username | Password |
-|---|---|
-| `yacine` | `Admin2026!` |
-| `nadia` | `Mesrs2026#` |
-| `omar` | `AdminDZ26@` |
+### `siteData.internships` — Array of internship offer objects
 
-### Business rules (Task 6)
+Used by: `internships.html` (browse, filter), `saved.html` (saved list), `internship-details.html`.
 
-- **Login:** only a matching `username` + `password` in `siteData.accounts` opens
-  `dashboard.html`; otherwise an inline error is shown and the password field is cleared.
-- **Directory:** the tabs filter users by role; the search box filters by name,
-  affiliation, wilaya, or status; tab counts are computed from the data.
-- **Accreditation:** only companies with `status: "pending"` appear in the queue.
-  “Approve License” sets the status to `approved`, removes it from the queue, and
-  updates the pending counter.
-- **Offers:** only offers with `status: "pending"` are listed. “Approve Listing”
-  sets the status to `approved` and updates the pending counter.
-- **Grievances:** the title shows the number of open and resolved cases. “Resolve Case”
-  changes `open` to `resolved` and updates both counters.
-- **Quality:** the title shows the computed average score. “Audit Dossier” marks a
-  rating as `audited` and disables its button.
-- **Search:** every admin page has a search box that filters the visible table rows
-  or queue items without reloading the page.
+| Key | Type | Meaning |
+|---|---|---|
+| `id` | number | Unique identifier for the offer |
+| `company` | string | Company name |
+| `avatar` | string | Two-letter initials shown in the company avatar |
+| `color` | string | CSS hex color for the company avatar background |
+| `title` | string | Internship / PFE offer title |
+| `location` | string | City name |
+| `wilaya` | string | Wilaya number and name (e.g. `"Wilaya 16 — Algiers"`) |
+| `duration` | number | Internship length in months |
+| `level` | string | Required academic level (e.g. `"Master 2 / 5th Year"`) |
+| `stipend` | number | Monthly stipend in DZD (Algerian Dinar) |
+| `sector` | string | Industry sector (e.g. `"Energy / AI"`) |
+| `skills` | array of strings | Required technical skills |
+| `deadline` | string | Application deadline date string |
+| `daysLeft` | number | Days remaining before the deadline |
+| `saved` | boolean | `true` if the student has bookmarked this offer |
+| `applied` | boolean | `true` if the student has already applied |
+
+---
+
+### `siteData.applications` — Array of the student's application objects
+
+Used by: `applications.html` (Kanban board), `dashboard.html` (KPI stats).
+
+| Key | Type | Meaning |
+|---|---|---|
+| `id` | number | Unique identifier for the application |
+| `internshipId` | number | Foreign key linking to `siteData.internships[].id` |
+| `company` | string | Company name |
+| `offer` | string | Internship offer title |
+| `location` | string | City and wilaya |
+| `stipend` | number | Monthly stipend in DZD |
+| `status` | string | Pipeline stage: `"submitted"`, `"interviewing"`, `"offer"`, or `"signed"` |
+| `statusLabel` | string | Human-readable label for the status badge |
+| `badgeClass` | string | CSS class for the badge color (e.g. `"badge-blue"`) |
+| `dotClass` | string | CSS class for the badge dot color (e.g. `"badge-dot blue"`) |
+| `submittedDaysAgo` | number | How many days ago the application was submitted |
+
+---
+
+### `siteData.notifications` — Array of notification objects
+
+Used by: `notifications.html` (notification list, filters, dismiss).
+
+| Key | Type | Meaning |
+|---|---|---|
+| `id` | number | Unique identifier for the notification |
+| `type` | string | Category: `"convention"`, `"interview"`, `"message"`, `"offer"`, or `"academic"` |
+| `icon` | string | Emoji icon displayed in the notification row |
+| `color` | string | CSS hex accent color for the notification type |
+| `title` | string | Short notification headline |
+| `body` | string | Full notification body text |
+| `time` | string | Human-readable timestamp (e.g. `"2 hours ago"`) |
+| `ref` | string | Reference label (e.g. `"Convention #DZ-SH-2026"`) |
+| `urgent` | boolean | `true` if the notification is marked urgent (shown with red highlight) |
+| `read` | boolean | `true` if the notification has been read |
+
+---
+
+### `siteData.profile` — Single profile object for the logged-in student
+
+Used by: `profile.html` (display), `cv.html` (pre-fill form fields).
+
+| Key | Type | Meaning |
+|---|---|---|
+| `id` | number | Unique identifier (matches `siteData.accounts[0].id`) |
+| `name` | string | Student's full name |
+| `avatar` | string | Two-letter initials |
+| `avatarColor` | string | CSS hex color for the avatar |
+| `degree` | string | Academic degree and year |
+| `university` | string | Full university name and class year |
+| `studentId` | string | PROGRES national student ID number |
+| `email` | string | Student's official email address |
+| `location` | string | Home address / city |
+| `github` | string | Full URL of the student's GitHub profile |
+| `skills` | array of objects | Each object: `{ name, badge, dot }` — the skill name and its CSS badge classes |
+| `languages` | array of objects | Each object: `{ name, level, cssClass }` — language name, proficiency level, and CSS class |
+
+---
+
+## Sign-Up & Login Rules (Task 6)
+
+### Login (`login.html`)
+1. Username and password are looked up in `siteData.accounts` via `findAccount()`.
+2. On success → redirect to `student/dashboard.html`.
+3. On failure → show inline error in `#login-error`; clear the password field. No `alert()` is used.
+
+### Sign-Up (`register.html`)
+1. **Username must not already exist** in `siteData.accounts` (checked by `usernameExists()`).
+2. **Email must not already exist** in `siteData.accounts` (checked by `emailExists()`).
+3. **Password must be at least 8 characters** long.
+4. **Confirm password must match** the password field.
+5. On success → new account added to `siteData.accounts` via `addAccount()` and user is redirected to `login.html`.
+6. All errors are shown inline in `#signup-error` (no `alert()`, no page reload).
+
+### Internships (`student/internships.html`)
+- Offers with `applied: true` are marked with the `applied` CSS class (greyed out).
+- Keyword search filters by title, company, and sector.
+- Wilaya and sector selects filter the list in real-time.
+- Save/unsave button toggles `saved` on the data object.
+
+### Applications (`student/applications.html`)
+- Applications are grouped by `status` into 4 Kanban columns: Submitted, Interviewing, Offer, Signed.
+- Offers with status `"offer"` show a "Decline" button that removes the card and shows a toast.
+
+### Notifications (`student/notifications.html`)
+- Unread notifications are highlighted; read ones are dimmed.
+- Filter pills show All / Unread / Urgent subsets.
+- "Mark All as Read" sets all `read` flags to `true`.
+- Each notification has a dismiss (×) button that removes it from the list.
+
+### Saved Internships (`student/saved.html`)
+- Shows only internships with `saved: true`.
+- Remove button sets `saved: false` and re-renders the list.
+
+---
+
+## Team — ENSIA · National Higher School of AI
+
+**Member: Mazouz Abdelkodousse** — Student section (`student/`)

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Notification Center — Real-time alerts regarding conventions, interviews, and academic approvals on finDZ.">
+  <title>Notifications | finDZ</title>
+  <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="dashboard.html" class="sidebar-logo" aria-label="finDZ Home">
+        <img src="../logo/official.svg" alt="finDZ Logo" class="sidebar-logo-img">
+        <span class="logo-badge" style="transform:none; margin-left:0;">ALGERIA</span>
+      </a>
+
+      <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
+
+      <nav class="sidebar-nav" aria-label="Student navigation">
+        <a href="dashboard.html"     class="nav-item">Dashboard</a>
+        <a href="profile.html"       class="nav-item">My Profile &amp; CV</a>
+        <a href="internships.html"   class="nav-item">Internship Offers</a>
+        <a href="applications.html"  class="nav-item">My Applications</a>
+        <a href="saved.html"         class="nav-item">Saved Internships</a>
+        <a href="messages.html"      class="nav-item">Direct Messages</a>
+        <a href="notifications.html" class="nav-item active">Notifications</a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-avatar">MA</div>
+        <div class="user-info">
+          <div class="user-name">Mazouz Abdelkodousse</div>
+          <div class="user-sub">ENSIA — 2nd Year AI</div>
+        </div>
+      </div>
+    </aside><!-- /sidebar -->
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrapper">
+
+      <!-- TOP HEADER -->
+      <header class="top-header">
+        <div class="flex items-center gap-12">
+          <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
+          <div class="header-title">
+            <h1 class="page-title">Notification Center<span>.</span></h1>
+            <p class="page-subtitle">Real-time alerts regarding conventions, interviews, and academic approvals · <span id="notif-unread-label" class="text-accent font-700"></span></p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <input type="search" class="header-search" placeholder="Search alerts..." aria-label="Search notifications">
+          <span class="header-location">Algiers</span>
+          <a href="internships.html" class="btn-primary">+ Apply</a>
+        </div>
+      </header><!-- /top-header -->
+
+      <!-- MAIN CONTENT -->
+      <main class="content">
+        <div class="card p-32">
+
+          <div class="flex items-center justify-between mb-20" style="flex-wrap:wrap; gap:12px;">
+            <div>
+              <h2 class="section-title" style="font-size: 22px;">All System Alerts</h2>
+              <p class="section-subtitle" style="margin-bottom: 0;">Click any alert to mark it as read, or filter by category.</p>
+            </div>
+            <button type="button" id="mark-all-read" class="btn-ghost" style="padding: 9px 18px; font-size: 13px;">Mark All as Read ✓</button>
+          </div>
+
+          <!-- Category Filter Pills (counts updated dynamically) -->
+          <div class="flex gap-12 mb-24" style="flex-wrap: wrap;">
+            <button type="button" class="btn-primary notif-filter-pill" data-filter="all" style="padding: 8px 20px; font-size: 13px; border-radius: 18px;">All (<span id="notif-count">5</span>)</button>
+            <button type="button" class="btn-ghost notif-filter-pill" data-filter="unread" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Unread (<span id="notif-count-unread">5</span>)</button>
+            <button type="button" class="btn-ghost notif-filter-pill" data-filter="convention" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Conventions (<span id="notif-count-convention">1</span>)</button>
+            <button type="button" class="btn-ghost notif-filter-pill" data-filter="interview" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Interviews (<span id="notif-count-interview">1</span>)</button>
+            <button type="button" class="btn-ghost notif-filter-pill" data-filter="offer" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Offers (<span id="notif-count-offer">1</span>)</button>
+            <button type="button" class="btn-ghost notif-filter-pill" data-filter="academic" style="padding: 8px 18px; font-size: 13px; border-radius: 18px;">Academic (<span id="notif-count-academic">1</span>)</button>
+          </div>
+
+          <!-- Notification Feed List (built dynamically by student.js) -->
+          <div class="flex flex-col gap-16" id="notif-list"></div>
+
+        </div><!-- /card -->
+      </main><!-- /content -->
+
+    </div><!-- /main-wrapper -->
+  </div><!-- /page-wrapper -->
+
+  <script src="js/data.js" defer></script>
+  <script src="js/student.js" defer></script>
+</body>
+</html>

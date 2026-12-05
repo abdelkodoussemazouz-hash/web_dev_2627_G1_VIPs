@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Registration — FinDZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="sign-up.css">
+  <link rel="stylesheet" href="sign-up-enterprise.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/signup.js" defer></script>
+</head>
+<body class="night">
+  <div class="page">
+
+    <header class="nav">
+      <a href="home.html" class="nav__logo" aria-label="FinDZ home"><img src="assets/logo.svg" alt="FinDZ"></a>
+      <div class="nav__actions">
+        <a href="home.html" class="btn btn--ghost btn--sm">← Back to Home</a>
+        <a href="sign-in.html" class="btn btn--ghost btn--sm">Already Registered? <span class="peach">Log In</span></a>
+      </div>
+    </header>
+
+    <main class="form-wrapper">
+      <section class="card card--enterprise" aria-labelledby="ent-title">
+        <div class="tagrow">
+          <span class="badge badge--indigo"><i class="chip__dot chip__dot--indigo"></i>Enterprise Portal</span>
+          <span class="tagrow__text">CNRC Verified • Corporate Recruitment</span>
+        </div>
+
+        <h1 id="ent-title" class="card__title">Register Your Enterprise<b>.</b></h1>
+        <p class="card__sub">Post graduation PFE missions, access student dossiers, and sign legal MESRS tripartite conventions.</p>
+
+        <form id="enterprise-signup-form" class="signup-grid">
+          
+          <label class="field">
+            <span class="field__label">Company / Organization Legal Name</span>
+            <span class="input">
+              <input type="text" id="enterprise-company-name" placeholder="e.g. Sonatrach R&amp;D, Yassir Tech" required autocomplete="organization">
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Industry Sector</span>
+            <span class="input input--select">
+              <select required>
+                <option value="" disabled selected>Select Industry Sector</option>
+                <option value="tech">Artificial Intelligence &amp; Software Tech</option>
+                <option value="energy">Energy, Petroleum &amp; Renewables</option>
+                <option value="telecom">Telecommunications &amp; Networks</option>
+                <option value="electronics">Electronics &amp; Hardware Engineering</option>
+                <option value="pharmaceutical">Health, Biotech &amp; Pharmaceuticals</option>
+                <option value="finance">Banking, Fintech &amp; Insurance</option>
+                <option value="other">Other Industrial / Commercial Group</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Commercial Registry (CNRC / NIF)</span>
+            <span class="input">
+              <input type="text" placeholder="e.g. 16/00-1234567B22" required>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Headquarters Wilaya</span>
+            <span class="input input--select">
+              <select required>
+                <option value="" disabled selected>Select Headquarters Wilaya</option>
+                <option value="16">16 - Algiers</option>
+                <option value="31">31 - Oran</option>
+                <option value="25">25 - Constantine</option>
+                <option value="19">19 - Setif</option>
+                <option value="35">35 - Boumerdes</option>
+                <option value="15">15 - Tizi Ouzou</option>
+                <option value="30">30 - Ouargla</option>
+                <option value="other">Other Wilaya (58 Wilayas)</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Authorized Representative Full Name</span>
+            <span class="input">
+              <input type="text" placeholder="e.g. Dr. Ziad Harbache" required autocomplete="name">
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Representative Title / Position</span>
+            <span class="input">
+              <input type="text" placeholder="e.g. Head of R&amp;D / Talent Director" required>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Corporate Business Email</span>
+            <span class="input">
+              <input type="email" id="enterprise-email" placeholder="contact@company.dz" required autocomplete="email">
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Official Phone Number</span>
+            <span class="input">
+              <input type="tel" placeholder="+213 21 00 00 00" required autocomplete="tel">
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Account Password</span>
+            <span class="input">
+              <input type="password" id="enterprise-password" placeholder="••••••••" required autocomplete="new-password">
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Confirm Password</span>
+            <span class="input">
+              <input type="password" id="enterprise-confirm-password" placeholder="••••••••" required autocomplete="new-password">
+            </span>
+          </label>
+
+          <p id="enterprise-signup-error" class="signup-error" role="alert" style="display: none;"></p>
+
+          <div class="field field--full">
+            <label class="check">
+              <input type="checkbox" required checked>
+              <i></i>
+              <span>I confirm legal authority on behalf of this company and accept the <a href="#" class="link">Tripartite MESRS Agreement</a> and <a href="#" class="link">Corporate Partnership Terms</a>.</span>
+            </label>
+          </div>
+
+          <div class="field field--full actions-row">
+            <button type="submit" class="btn btn--indigo btn--block">Register Enterprise Portal →</button>
+            <p class="switch-note">Are you a university or engineering student? <a href="sign-up-student.html" class="link">Register as Student →</a></p>
+          </div>
+
+        </form>
+      </section>
+    </main>
+
+    <footer class="bar">
+      <p>Your journey to success starts with FinDZ. Welcome aboard!</p>
+      <p class="bar__meta"><b>CNRC</b> Verified - Enterprise Portal</p>
+    </footer>
+
+  </div>
+</body>
+</html>

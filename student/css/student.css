@@ -1,0 +1,1781 @@
+/* ============================================================
+   finDZ — Student Section Stylesheet
+   File: css/student.css
+   Description: Styles for all student pages (profile, cv,
+   internships, internship-details, applications, saved).
+   Design: Spatial Dark Glass — deep navy background with
+   frosted-glass cards and warm peach accent (#F5B69E).
+   ============================================================ */
+
+
+/* ─────────────────────────────────────────────
+   1. GOOGLE FONT IMPORT
+   ───────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+
+/* ─────────────────────────────────────────────
+   2. CSS CUSTOM PROPERTIES (design tokens)
+   All colours, sizes and shadows live here.
+   Change a value once → it updates everywhere.
+   ───────────────────────────────────────────── */
+:root {
+    /* Background gradient stops */
+    --bg-start:   #141B2D;
+    --bg-mid:     #1B243B;
+    --bg-end:     #24304F;
+
+    /* Sidebar */
+    --sidebar-bg: rgba(20, 27, 45, 0.92);
+    --sidebar-border: rgba(255, 255, 255, 0.12);
+    --sidebar-width: 280px;
+
+    /* Top header */
+    --header-bg: rgba(20, 27, 45, 0.80);
+    --header-h:  80px;
+
+    /* Glass card */
+    --card-bg:     rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.18);
+    --card-radius: 24px;
+    --card-shadow: 0 16px 48px rgba(10, 15, 29, 0.40),
+                   0 2px  8px  rgba(10, 15, 29, 0.20);
+
+    /* Inner card (nested) */
+    --inner-bg:     rgba(255, 255, 255, 0.05);
+    --inner-radius: 16px;
+
+    /* Primary CTA — warm peach */
+    --accent:       #F5B69E;
+    --accent-light: #F7C8B6;
+    --accent-text:  #141B2D;   /* dark text on peach buttons */
+
+    /* Indigo / lavender */
+    --indigo:       #4B51B5;
+    --indigo-dark:  #343782;
+    --lavender:     #A9A6DD;
+    --lavender-dim: #7B8CD0;
+
+    /* Status colours */
+    --green:        #39866A;
+    --green-light:  #48A886;
+    --amber:        #F59E0B;
+    --amber-light:  #FBBF24;
+    --red:          #E11D48;
+    --blue-tag:     #2563EB;
+    --orange:       #FF633E;
+
+    /* Text */
+    --text-white:   #FFFFFF;
+    --text-primary: #CBD5E1;
+    --text-muted:   #94A3B8;
+
+    /* Misc */
+    --transition: 0.2s ease;
+}
+
+
+/* ─────────────────────────────────────────────
+   3. RESET & BASE
+   ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+                 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    color: var(--text-white);
+    background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text-white);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ─────────────────────────────────────────────
+   4. AMBIENT BACKGROUND BLOOMS
+   Soft glowing circles behind everything,
+   mimicking the SVG design exactly.
+   ───────────────────────────────────────────── */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(110px);
+}
+
+/* Top-right peach bloom */
+body::before {
+    width: 840px;
+    height: 840px;
+    top: -200px;
+    right: -200px;
+    background: #F5B69E;
+    opacity: 0.22;
+}
+
+/* Bottom-centre blue bloom */
+body::after {
+    width: 840px;
+    height: 840px;
+    bottom: -300px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #4561B5;
+    opacity: 0.28;
+}
+
+/* Left-mid indigo bloom — extra pseudo on .page-wrapper */
+.page-wrapper::before {
+    content: '';
+    position: fixed;
+    width: 880px;
+    height: 880px;
+    top: 50%;
+    left: 60px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: #3B3F94;
+    opacity: 0.40;
+    filter: blur(110px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* ─────────────────────────────────────────────
+   5. PAGE WRAPPER — sidebar + content side by side
+   ───────────────────────────────────────────── */
+.page-wrapper {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ─────────────────────────────────────────────
+   6. SIDEBAR
+   ───────────────────────────────────────────── */
+.sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: var(--sidebar-bg);
+    border-right: 1.5px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 28px 20px;
+}
+
+/* Logo */
+.sidebar-logo {
+    padding: 0 4px 20px 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-logo-img {
+    height: 54px;
+    width: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar-logo .logo-text {
+    font-size: 26px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.5px;
+    color: var(--text-white);
+    line-height: 1;
+}
+
+.sidebar-logo .logo-dz {
+    color: var(--lavender);
+}
+
+.logo-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: rgba(245, 182, 158, 0.20);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+    vertical-align: middle;
+    transform: translateY(-4px);
+}
+
+/* Role badge bar */
+.sidebar-role-badge {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+}
+
+/* Navigation */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: background var(--transition), color var(--transition);
+    position: relative;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-white);
+}
+
+/* Active nav item */
+.nav-item.active {
+    background: rgba(245, 182, 158, 0.16);
+    border: 1.5px solid var(--accent);
+    color: var(--text-white);
+    font-weight: 800;
+}
+
+/* Active dot indicator */
+.nav-item.active::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+}
+
+/* User card at the bottom of sidebar */
+.sidebar-user {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--indigo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-white);
+    flex-shrink: 0;
+}
+
+.user-info .user-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-white);
+}
+
+.user-info .user-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+
+/* ─────────────────────────────────────────────
+   7. MAIN CONTENT AREA (right of sidebar)
+   ───────────────────────────────────────────── */
+.main-wrapper {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ─────────────────────────────────────────────
+   8. TOP HEADER BAR
+   ───────────────────────────────────────────── */
+.top-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    height: var(--header-h);
+    background: var(--header-bg);
+    border-bottom: 1.2px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.header-title .page-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--text-white);
+}
+
+.header-title .page-title span {
+    color: var(--accent);   /* the trailing dot in designs */
+}
+
+.header-title .page-subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* Right-side header controls */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-search {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.2px solid rgba(255, 255, 255, 0.20);
+    border-radius: 22px;
+    padding: 10px 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    outline: none;
+    width: 260px;
+    transition: border-color var(--transition);
+}
+
+.header-search::placeholder {
+    color: var(--text-muted);
+}
+
+.header-search:focus {
+    border-color: var(--accent);
+    color: var(--text-white);
+}
+
+.header-location {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.2px solid rgba(255, 255, 255, 0.20);
+    border-radius: 22px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-white);
+    white-space: nowrap;
+}
+
+/* Primary CTA button */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 11px 22px;
+    border-radius: 22px;
+    border: none;
+    cursor: pointer;
+    transition: opacity var(--transition), transform var(--transition);
+    box-shadow: 0 4px 12px rgba(20, 27, 45, 0.40);
+    white-space: nowrap;
+}
+
+.btn-primary:hover {
+    opacity: 0.90;
+    transform: translateY(-1px);
+}
+
+/* Ghost / secondary button */
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.2px solid rgba(255, 255, 255, 0.20);
+    color: var(--text-white);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 22px;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    white-space: nowrap;
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-1px);
+}
+
+
+/* ─────────────────────────────────────────────
+   9. CONTENT AREA (scrollable)
+   ───────────────────────────────────────────── */
+.content {
+    flex: 1;
+    padding: 24px 28px;
+    overflow-y: auto;
+}
+
+
+/* ─────────────────────────────────────────────
+   10. GLASS CARD COMPONENT
+   ───────────────────────────────────────────── */
+.card {
+    background: var(--card-bg);
+    border: 1.4px solid var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sheen: a subtle lighter strip at the top of each card */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 32px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.14), rgba(255,255,255,0));
+    border-radius: var(--card-radius) var(--card-radius) 0 0;
+    pointer-events: none;
+}
+
+/* Inner card — a smaller panel inside a card */
+.inner-card {
+    background: var(--inner-bg);
+    border: 1.2px solid var(--card-border);
+    border-radius: var(--inner-radius);
+    padding: 20px 24px;
+}
+
+
+/* ─────────────────────────────────────────────
+   11. SKILL / STATUS BADGE PILLS
+   ───────────────────────────────────────────── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 13px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+/* Colour variants — add class alongside .badge */
+.badge-indigo {
+    background: rgba(59, 63, 148, 0.35);
+    border: 1px solid var(--indigo);
+    color: var(--lavender);
+}
+
+.badge-green {
+    background: rgba(57, 134, 106, 0.30);
+    border: 1px solid var(--green);
+    color: var(--green-light);
+}
+
+.badge-peach {
+    background: rgba(245, 182, 158, 0.20);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.badge-amber {
+    background: rgba(245, 158, 11, 0.20);
+    border: 1px solid var(--amber);
+    color: var(--amber-light);
+}
+
+.badge-blue {
+    background: rgba(37, 99, 235, 0.25);
+    border: 1px solid var(--blue-tag);
+    color: #60A5FA;
+}
+
+/* Coloured dot inside badges */
+.badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.badge-dot.indigo { background: var(--lavender); }
+.badge-dot.green  { background: var(--green-light); }
+.badge-dot.peach  { background: var(--accent); }
+.badge-dot.amber  { background: var(--amber-light); }
+.badge-dot.blue   { background: #60A5FA; }
+
+
+/* ─────────────────────────────────────────────
+   12. FORM INPUT FIELDS
+   ───────────────────────────────────────────── */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    background: var(--inner-bg);
+    border: 1.4px solid var(--card-border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-white);
+    outline: none;
+    transition: border-color var(--transition);
+    width: 100%;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    border-color: var(--accent);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394A3B8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+    color: var(--text-white);
+}
+
+.form-select option {
+    background: var(--bg-mid);
+    color: var(--text-white);
+}
+
+
+/* ─────────────────────────────────────────────
+   13. SECTION HEADINGS (inside cards)
+   ───────────────────────────────────────────── */
+.section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 4px;
+}
+
+.section-subtitle {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* Small all-caps label above a data value */
+.data-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.data-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+
+/* ─────────────────────────────────────────────
+   14. COMPANY AVATAR CIRCLE
+   ───────────────────────────────────────────── */
+.company-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-white);
+    flex-shrink: 0;
+}
+
+
+/* ─────────────────────────────────────────────
+   15. TAB SWITCHER (used in CV Builder)
+   ───────────────────────────────────────────── */
+.tab-bar {
+    display: flex;
+    background: var(--inner-bg);
+    border: 1.2px solid var(--card-border);
+    border-radius: 23px;
+    padding: 4px;
+    gap: 2px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 9px 16px;
+    border-radius: 19px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-white);
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: background var(--transition);
+    text-align: center;
+}
+
+.tab-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+.tab-btn:not(.active):hover {
+    background: rgba(255,255,255,0.08);
+}
+
+
+/* ─────────────────────────────────────────────
+   16. FILTER BAR (used in Internships page)
+   ───────────────────────────────────────────── */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card-bg);
+    border: 1.6px solid var(--card-border);
+    border-radius: 22px;
+    padding: 12px 16px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.filter-search {
+    flex: 1;
+    min-width: 200px;
+    background: var(--inner-bg);
+    border: 1.2px solid var(--card-border);
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    outline: none;
+}
+
+.filter-search:focus {
+    border-color: var(--accent);
+    color: var(--text-white);
+}
+
+.filter-select {
+    background: var(--inner-bg);
+    border: 1.2px solid var(--card-border);
+    border-radius: 14px;
+    padding: 10px 36px 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-white);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394A3B8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+.filter-select option {
+    background: var(--bg-mid);
+}
+
+
+/* ─────────────────────────────────────────────
+   17. INTERNSHIP CARD (grid card in Browse page)
+   ───────────────────────────────────────────── */
+.internship-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.internship-card {
+    background: var(--card-bg);
+    border: 1.4px solid var(--card-border);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition), border-color var(--transition);
+}
+
+.internship-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 32px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.12), rgba(255,255,255,0));
+    pointer-events: none;
+}
+
+.internship-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.internship-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.internship-card-titles {
+    flex: 1;
+}
+
+.company-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 3px;
+}
+
+.offer-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.card-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.card-stipend {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Details button inside card — pushed to the right */
+.card-action {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+
+/* ─────────────────────────────────────────────
+   18. KANBAN PIPELINE (Applications page)
+   ───────────────────────────────────────────── */
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.kanban-column {
+    background: var(--card-bg);
+    border: 1.6px solid var(--card-border);
+    border-radius: 22px;
+    padding: 24px 20px;
+    box-shadow: var(--card-shadow);
+}
+
+.kanban-column-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.kanban-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.kanban-col-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-white);
+}
+
+/* Application mini-card inside a kanban column */
+.app-card {
+    background: var(--inner-bg);
+    border: 1.2px solid var(--card-border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color var(--transition);
+}
+
+.app-card:hover {
+    border-color: rgba(255,255,255,0.28);
+}
+
+/* Special border for the signed/accepted card */
+.app-card.accepted {
+    border-color: var(--green);
+    border-width: 1.6px;
+}
+
+.app-company {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-white);
+}
+
+.app-offer {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.app-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.app-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--lavender-dim);
+}
+
+.app-interview-time {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+
+/* ─────────────────────────────────────────────
+   19. SAVED INTERNSHIPS LIST
+   ───────────────────────────────────────────── */
+.saved-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--inner-bg);
+    border: 1.2px solid var(--card-border);
+    border-radius: 18px;
+    padding: 18px 24px;
+    margin-bottom: 14px;
+    transition: border-color var(--transition), transform var(--transition);
+}
+
+.saved-row:hover {
+    border-color: rgba(255,255,255,0.28);
+    transform: translateX(2px);
+}
+
+.saved-info {
+    flex: 1;
+}
+
+.saved-company {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 3px;
+}
+
+.saved-offer {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.saved-deadline {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+
+/* ─────────────────────────────────────────────
+   20. CV PREVIEW PANEL (white A4 card)
+   ───────────────────────────────────────────── */
+.cv-preview {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 48px;
+    box-shadow: var(--card-shadow);
+    color: #0A0F1D;
+    min-height: 700px;
+}
+
+.cv-preview h1 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: #0A0F1D;
+    margin-bottom: 4px;
+}
+
+.cv-preview .cv-headline {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--indigo-dark);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.cv-preview .cv-contact {
+    font-size: 12px;
+    color: #64748B;
+    margin-bottom: 16px;
+}
+
+.cv-divider {
+    border: none;
+    border-top: 2px solid #0A0F1D;
+    margin: 12px 0 20px;
+}
+
+.cv-section-title {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    color: #0A0F1D;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.cv-section-line {
+    border: none;
+    border-top: 1px solid #E2E8F0;
+    margin-bottom: 12px;
+}
+
+.cv-entry-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0A0F1D;
+    margin-bottom: 2px;
+}
+
+.cv-entry-school {
+    font-size: 12px;
+    color: #64748B;
+    margin-bottom: 2px;
+}
+
+.cv-entry-detail {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.cv-bullet {
+    font-size: 12px;
+    color: #334155;
+    margin-bottom: 4px;
+    padding-left: 12px;
+    position: relative;
+}
+
+.cv-bullet::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    color: var(--indigo);
+}
+
+/* QR strip at bottom of CV preview */
+.cv-qr-strip {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.cv-qr-box {
+    width: 48px;
+    height: 48px;
+    background: #0A0F1D;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.cv-qr-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0A0F1D;
+}
+
+.cv-qr-sub {
+    font-size: 11px;
+    color: #64748B;
+}
+
+/* Export PDF button (inside white CV panel) */
+.btn-cv-export {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 11px 24px;
+    border-radius: 24px;
+    border: none;
+    cursor: pointer;
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: opacity var(--transition);
+    box-shadow: 0 4px 12px rgba(20, 27, 45, 0.30);
+}
+
+.btn-cv-export:hover {
+    opacity: 0.90;
+}
+
+
+/* ─────────────────────────────────────────────
+   21. INTERNSHIP DETAILS PAGE SPECIFICS
+   ───────────────────────────────────────────── */
+.details-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Sticky apply panel on the right */
+.apply-panel {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+}
+
+.match-score {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1.5px solid var(--green);
+    border-radius: 18px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.match-check {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    color: white;
+    flex-shrink: 0;
+}
+
+.match-pct {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.match-sub {
+    font-size: 12px;
+    color: var(--text-primary);
+}
+
+/* Mentor card inside apply panel */
+.mentor-card {
+    background: var(--inner-bg);
+    border: 1.2px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 14px;
+}
+
+.mentor-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.mentor-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.mentor-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--blue-tag);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.mentor-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-white);
+}
+
+.mentor-role {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.mentor-org {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.mentor-response {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 12px;
+}
+
+
+/* ─────────────────────────────────────────────
+   22. EDUCATION TIMELINE (profile page)
+   ───────────────────────────────────────────── */
+.edu-entry {
+    background: var(--inner-bg);
+    border: 1.2px solid var(--card-border);
+    border-radius: 18px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+
+.edu-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.edu-degree {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 3px;
+}
+
+.edu-school {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.edu-detail {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+
+/* ─────────────────────────────────────────────
+   23. PROFILE PAGE LAYOUT
+   ───────────────────────────────────────────── */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 500px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.profile-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.profile-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--blue-tag);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+}
+
+.profile-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 4px;
+}
+
+.profile-degree {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 2px;
+}
+
+.profile-university {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+
+/* ─────────────────────────────────────────────
+   24. CV BUILDER LAYOUT
+   ───────────────────────────────────────────── */
+.cv-layout {
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* ─────────────────────────────────────────────
+   25. LEGAL / CONVENTION BADGE (details page)
+   ───────────────────────────────────────────── */
+.legal-box {
+    background: var(--inner-bg);
+    border: 1.2px solid var(--card-border);
+    border-radius: 18px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.legal-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.legal-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 4px;
+}
+
+.legal-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+
+/* ─────────────────────────────────────────────
+   26. UTILITY HELPERS
+   ───────────────────────────────────────────── */
+.flex         { display: flex; }
+.flex-col     { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.items-start  { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.gap-8  { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.gap-20 { gap: 20px; }
+.gap-24 { gap: 24px; }
+.mt-8   { margin-top: 8px; }
+.mt-12  { margin-top: 12px; }
+.mt-16  { margin-top: 16px; }
+.mt-20  { margin-top: 20px; }
+.mt-24  { margin-top: 24px; }
+.mb-8   { margin-bottom: 8px; }
+.mb-12  { margin-bottom: 12px; }
+.mb-16  { margin-bottom: 16px; }
+.mb-20  { margin-bottom: 20px; }
+.mb-24  { margin-bottom: 24px; }
+.p-20   { padding: 20px; }
+.p-24   { padding: 24px; }
+.p-28   { padding: 28px; }
+.p-32   { padding: 32px; }
+.text-accent  { color: var(--accent); }
+.text-muted   { color: var(--text-muted); }
+.text-green   { color: var(--green); }
+.text-green-l { color: var(--green-light); }
+.text-lavender{ color: var(--lavender); }
+.text-amber   { color: var(--amber-light); }
+.font-800     { font-weight: 800; }
+.font-700     { font-weight: 700; }
+.font-600     { font-weight: 600; }
+.text-sm      { font-size: 12px; }
+.text-base    { font-size: 14px; }
+.text-lg      { font-size: 17px; }
+.text-xl      { font-size: 20px; }
+.w-full       { width: 100%; }
+.flex-1       { flex: 1; }
+
+
+/* Missing utility helpers used in HTML */
+.items-end    { align-items: flex-end; }
+.gap-10       { gap: 10px; }
+.gap-14       { gap: 14px; }
+.mt-4         { margin-top: 4px; }
+.mb-4         { margin-bottom: 4px; }
+.text-primary { color: var(--text-primary); }
+
+
+/* ─────────────────────────────────────────────
+   27. DYNAMIC STATE CLASSES (used by student.js)
+   ───────────────────────────────────────────── */
+
+/* Already-applied internship card */
+.internship-card.applied {
+    border-color: rgba(72, 168, 134, 0.55);
+}
+
+.applied-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(57, 134, 106, 0.28);
+    border: 1px solid var(--green);
+    color: var(--green-light);
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Urgent saved internship row (deadline <= 5 days) */
+.saved-row.urgent {
+    border-color: rgba(245, 182, 158, 0.65);
+    background: rgba(245, 182, 158, 0.08);
+}
+
+/* Read notification row */
+.saved-row.read-notif {
+    opacity: 0.55;
+}
+
+/* Save button active state */
+.btn-saved {
+    color: #FB7185;
+    border-color: rgba(225, 29, 72, 0.45);
+    background: rgba(225, 29, 72, 0.10);
+}
+
+/* Empty state message inside lists/columns */
+.empty-state {
+    color: var(--text-muted);
+    padding: 36px 20px;
+    text-align: center;
+    font-size: 14px;
+    background: var(--inner-bg);
+    border: 1px dashed var(--card-border);
+    border-radius: 16px;
+}
+
+
+/* ─────────────────────────────────────────────
+   28. MESSAGES PAGE LAYOUT & CHAT BUBBLES
+   ───────────────────────────────────────────── */
+.messages-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    min-height: 700px;
+}
+
+.contacts-pane {
+    border-right: 1.4px solid var(--card-border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.conversation-item {
+    cursor: pointer;
+    padding: 14px;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.conversation-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.conversation-item.active {
+    background: rgba(245, 182, 158, 0.14);
+    border-color: var(--accent);
+}
+
+.chat-pane {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 700px;
+}
+
+.chat-header {
+    padding: 20px 28px;
+    border-bottom: 1.4px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.chat-messages {
+    padding: 28px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-height: 540px;
+}
+
+.chat-input-bar {
+    padding: 18px 24px;
+    border-top: 1.4px solid var(--card-border);
+    background: rgba(20, 27, 45, 0.60);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-bubble-student {
+    background: rgba(245, 182, 158, 0.22);
+    border: 1.2px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 18px 4px 18px 18px;
+    text-align: left;
+}
+
+
+/* ─────────────────────────────────────────────
+   29. ACCESSIBILITY & SCROLLBAR POLISH
+   ───────────────────────────────────────────── */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(20, 27, 45, 0.40);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(245, 182, 158, 0.45);
+}
+
+/* Mobile sidebar toggle button (hidden on desktop) */
+.mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.2px solid rgba(255, 255, 255, 0.20);
+    color: var(--text-white);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+
+/* ─────────────────────────────────────────────
+   30. RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ───────────────────────────────────────────── */
+@media (max-width: 1240px) {
+    .kanban-board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-layout,
+    .cv-layout,
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .apply-panel {
+        position: static;
+    }
+}
+
+@media (max-width: 960px) {
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-wrapper {
+        margin-left: 0;
+    }
+
+    .top-header {
+        height: auto;
+        min-height: var(--header-h);
+        padding: 14px 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header-search {
+        width: 180px;
+    }
+
+    .internship-grid,
+    .messages-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contacts-pane {
+        border-right: none;
+        border-bottom: 1.4px solid var(--card-border);
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 640px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+
+    .header-controls {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .header-search {
+        flex: 1;
+        width: auto;
+    }
+
+    .header-location {
+        display: none;
+    }
+
+    .saved-row {
+        flex-wrap: wrap;
+    }
+
+    .content {
+        padding: 16px;
+    }
+}
+
+
+/* ─────────────────────────────────────────────
+   31. PRINT STYLES (for CV Builder Export PDF)
+   ───────────────────────────────────────────── */
+@media print {
+    body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+    }
+
+    body::before,
+    body::after,
+    .page-wrapper::before,
+    .sidebar,
+    .top-header,
+    .cv-layout > .card:first-child,
+    .btn-cv-export,
+    #findz-toast {
+        display: none !important;
+    }
+
+    .main-wrapper {
+        margin-left: 0 !important;
+    }
+
+    .content {
+        padding: 0 !important;
+    }
+
+    .cv-layout {
+        display: block !important;
+    }
+
+    .cv-preview {
+        box-shadow: none !important;
+        padding: 20px !important;
+    }
+}

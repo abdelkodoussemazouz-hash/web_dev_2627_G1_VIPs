@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talent ATS Directory - finDZ Company Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/applicants.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-text">fin<span>DZ</span></span>
+      <span class="logo-tag">ALGERIA</span>
+    </div>
+
+    <div class="role-badge">COMPANY PORTAL - MESRS VERIFIED</div>
+
+    <nav>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="profile.html" class="nav-link">Company Profile</a>
+      <a href="verification.html" class="nav-link">Accreditation &amp; Tax ID</a>
+      <a href="offers.html" class="nav-link">Manage Offers</a>
+      <a href="create-offer.html" class="nav-link">Post New Offer</a>
+      <a href="applicants.html" class="nav-link active">Applicants CRM</a>
+      <a href="messages.html" class="nav-link">Recruiter Messages</a>
+      <a href="notifications.html" class="nav-link">Alerts &amp; Agreements</a>
+    </nav>
+
+    <div class="user-card">
+      <div class="avatar avatar-md bg-indigo">YB</div>
+      <div>
+        <p class="user-name">Sonatrach HR</p>
+        <p class="user-role">Verified Recruiter</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Talent ATS Directory<span>.</span></h1>
+        <p>Review and shortlist candidate profiles from 115 universities</p>
+      </div>
+      <div class="topbar-right">
+        <input type="text" class="search-box" placeholder="Search internships, roles...">
+        <div class="city">Algiers</div>
+        <a href="#" class="btn btn-coral">+ Apply</a>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <section class="card applicants-card">
+        <h2 id="applicants-heading">Applicants Pipeline (42 Total · 8 Shortlisted)</h2>
+
+        <input type="text" id="applicant-search" class="filter-box"
+          placeholder="🔍 Filter by student name, university, degree, or AI match score...">
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>CANDIDATE</th>
+              <th>DEGREE &amp; FACULTY</th>
+              <th>MATCH SCORE</th>
+              <th>STAGE</th>
+              <th class="right">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="applicant-list"></tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/applicants.js"></script>
+</body>
+</html>
