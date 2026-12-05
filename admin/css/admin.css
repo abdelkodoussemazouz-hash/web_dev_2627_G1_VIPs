@@ -90,12 +90,13 @@ button { font-family: inherit; }
   align-items: center;
   gap: 10px;
   padding: 0 4px;
-  font-size: 28px;
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: -.5px;
 }
-.logo span { color: var(--lavender); }
+
+.logo-img {
+  display: block;
+  height: 34px;
+  width: auto;
+}
 .logo-tag {
   font-size: 8.5px;
   font-style: normal;
