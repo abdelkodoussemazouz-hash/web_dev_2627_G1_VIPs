@@ -85,6 +85,8 @@ verificationList.addEventListener("click", function (e) {
   if (!company) return;
 
   company.status = "approved";
+  company.prevStatus = "approved";
+  saveAdminState();
   verificationStatus.textContent = `${company.name} is now approved.`;
   renderVerifications();
 });

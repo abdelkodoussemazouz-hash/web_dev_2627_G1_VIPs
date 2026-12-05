@@ -36,7 +36,12 @@ function createWilayaRow(wilaya) {
   complianceBadge.classList.add(wilaya.compliance >= 99 ? "green" : "amber");
   complianceCell.append(complianceBadge);
 
-  row.append(nameCell, universitiesCell, conventionsCell, complianceCell);
+  const actionsCell = document.createElement("td");
+  const viewLink = makeElement("a", "btn", "View details");
+  viewLink.href = detailsUrl("wilaya", wilaya.id);
+  actionsCell.append(viewLink);
+
+  row.append(nameCell, universitiesCell, conventionsCell, complianceCell, actionsCell);
   return row;
 }
 

@@ -136,7 +136,7 @@ The `id` tells it which record to show.
 ## 6. Login page (`admin/login.html`)
 
 ### What the page contains
-- The finDZ logo (same logo used in the student section).
+- The FinDZ logo from `Public/assets/logo.svg`.
 - A username input.
 - A password input.
 - A "Log in" button.
@@ -198,6 +198,7 @@ It shows:
 - universities
 - number of agreements
 - rules followed percent
+- a `View details` link to `details.html?type=wilaya&id=<wilaya id>`
 
 It also adds:
 - `row.dataset.id = wilaya.id` (stores the id on the row)
@@ -471,37 +472,38 @@ The button becomes disabled after checking.
 This page shows one record. The record type and id come from the URL.
 
 Supported types:
+- `wilaya` — a wilaya internship summary from the dashboard.
 - `user` — a student or company account.
 - `company` — a company waiting for verification.
 - `offer` — an internship offer waiting for approval.
 
-The page only shows information that an admin needs:
-- account identity, identifier, affiliation, wilaya, and status,
-- company CNRC, NIF, verification details, and checks passed,
-- offer company, location, pay, supervisor, moderation note, and status.
+The page shows a complete read-only general overview for admins:
+- **Wilaya internship summaries**: regional agreement totals, compliance rate, host company count, completed PFE count, average stipend, regional coordinator contact, partner universities, active host companies, top sectors, and compliance notes.
+- **Student accounts**: identity and contact details, MESRS PROGRES ID, university, degree track, skills, languages, academic cursus, and registered PFE thesis overview.
+- **Company accounts & company checks**: organization and contact details, headquarters, operational area, accreditation level, CNRC, NIF, internship policy, compliance checks, and university relations leads.
+- **Internship offers**: company, division/lab, stipend, duration, academic level, supervisor, required skills, mission description, deliverables, and moderation note.
 
-It does not reuse the student portal or the company portal detail pages.
-So an admin does not see student actions like editing a profile or applying,
-and does not see company actions like signing conventions or messaging a candidate.
+It does not include student-only or company-only self-service actions (such as editing profiles, applying, saving offers, adding leads, or downloading documents).
 
-The page also has a back link to the correct list page.
-For a pending company or offer, it shows an `Approve company` or `Approve offer`
-button. Clicking it marks the record as approved and shows a message.
+Admin actions available on the details page:
+- **Ban account / Unban account** on user and company records (updates status to `Banned` with a red badge and persists across pages in `sessionStorage`).
+- **Approve company** on pending company checks.
+- **Approve offer** on pending internship offers.
 
 If the type or id is wrong, the page shows a friendly "not found" message.
 
 ## 14. The logo
 
-The admin pages now use the same logo as the student section:
+All admin pages use only the logo in `Public/assets`:
 
 ```html
-<img src="../logo/official.svg" alt="FinDZ logo" class="logo-img">
+<img src="../Public/assets/logo.svg" alt="FinDZ" class="logo-img">
 ```
 
 This file is:
-- `logo/official.svg` (in the project root)
+- `Public/assets/logo.svg` (in the project root)
 
-The path `../logo/official.svg` works from files inside `admin/`.
+The path `../Public/assets/logo.svg` works from files inside `admin/`.
 
 ## 15. How to test
 
@@ -520,17 +522,20 @@ To do a quick browser test, open:
 - `admin/offers.html`
 - `admin/reports.html`
 - `admin/feedback.html`
+- `admin/details.html?type=wilaya&id=1`
 - `admin/details.html?type=user&id=1`
+- `admin/details.html?type=user&id=2`
 - `admin/details.html?type=company&id=1`
 - `admin/details.html?type=offer&id=1`
 
 Manual checks:
+- Logo: every admin page renders only `../Public/assets/logo.svg`.
 - Login: wrong password shows error, correct password goes to dashboard.
-- Dashboard: table rows show and search filters rows.
-- Users: tab buttons filter users, search filters users, and `View details` opens the admin-only account details page.
-- Company checks: `View details` opens the admin-only company details page, and `Approve company` removes the company from the waiting list.
-- Offers: `View details` opens the admin-only offer details page, and `Approve offer` removes the offer from the waiting list.
-- Details page: `Approve company` and `Approve offer` change the record status and show a message.
+- Dashboard: table rows show, search filters rows, and `View details` opens the admin-only wilaya internship overview page.
+- Users: tab buttons filter users, search filters users, and `View details` opens the admin-only account overview page.
+- Company checks: `View details` opens the admin-only company overview page, and `Approve company` removes the company from the waiting list.
+- Offers: `View details` opens the admin-only offer overview page, and `Approve offer` removes the offer from the waiting list.
+- Details page: shows complete read-only profile/offer overview, `Ban account` / `Unban account` toggles account ban status (reflected when returning to `Users` or `Company checks`), and `Approve company` / `Approve offer` marks pending records as approved.
 - Problems: `Mark as solved` changes the complaint to solved, and `Reopen case` changes it back to open.
 - Ratings: `Mark as checked` disables the button and shows a message.
 
@@ -538,5 +543,4 @@ Manual checks:
 
 This is a front-end demo.
 
-The data is stored in JavaScript (`admin/js/data.js`), not in a real database.
-So when you refresh the page, the original data comes back.
+The base data is stored in JavaScript (`admin/js/data.js`), with moderation actions (bans and approvals) saved in browser `sessionStorage` for the active tab session.

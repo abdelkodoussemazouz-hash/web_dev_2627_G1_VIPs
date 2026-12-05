@@ -85,6 +85,7 @@ offerList.addEventListener("click", function (e) {
   if (!offer) return;
 
   offer.status = "approved";
+  saveAdminState();
   offerStatus.textContent = `The offer "${offer.title}" is now approved.`;
   renderOffers();
 });
