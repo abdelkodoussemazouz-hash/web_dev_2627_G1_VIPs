@@ -9,21 +9,97 @@
   align-items: stretch;
 }
 
-.contacts { flex: 26; }
-.chat     { flex: 74; display: flex; flex-direction: column; }
+.contacts { flex: 30; min-width: 0; }
+.chat     { flex: 70; min-width: 0; display: flex; flex-direction: column; }
+
+.contacts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.contacts-head h2 {
+  margin-bottom: 0;
+}
+
+.contact-search {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-row);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.contact-search::placeholder {
+  color: var(--muted);
+}
+
+.contact-search:focus {
+  outline: none;
+  border-color: var(--coral);
+}
 
 /* contact list */
 .contact {
+  width: 100%;
+  text-align: left;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
-  margin-bottom: 15px;
+  gap: 14px;
+  padding: 15px 18px;
+  margin-bottom: 12px;
   background: var(--glass-row);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
   color: var(--white);
-  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.unread-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--coral);
+  flex-shrink: 0;
+}
+
+.chat-head-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-prototype-note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 30px 16px;
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .contact:hover {

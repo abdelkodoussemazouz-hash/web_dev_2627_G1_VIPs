@@ -13,7 +13,7 @@
 
   <aside class="sidebar">
     <div class="logo">
-      <span class="logo-text">fin<span>DZ</span></span>
+      <img src="../Public/assets/logo.svg" alt="FinDZ" class="logo-img">
       <span class="logo-tag">ALGERIA</span>
     </div>
 
@@ -47,38 +47,56 @@
         <p>Review and shortlist candidate profiles from 115 universities</p>
       </div>
       <div class="topbar-right">
-        <input type="text" class="search-box" placeholder="Search internships, roles...">
         <div class="city">Algiers</div>
-        <a href="#" class="btn btn-coral">+ Apply</a>
+        <a href="create-offer.html" class="btn btn-coral">+ Post Offer</a>
       </div>
     </header>
 
     <main class="content">
 
       <section class="card applicants-card">
-        <h2 id="applicants-heading">Applicants Pipeline (42 Total · 8 Shortlisted)</h2>
+        <div class="applicants-header">
+          <h2 id="applicants-heading">Applicants Pipeline</h2>
+          <div class="applicants-filters">
+            <select id="offer-filter" class="filter-select" aria-label="Filter by offer">
+              <option value="All">All Offers</option>
+            </select>
+            <select id="stage-filter" class="filter-select" aria-label="Filter by stage">
+              <option value="All">All Stages</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Interview Scheduled">Interview Scheduled</option>
+              <option value="Convention Sealed">Convention Sealed</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
 
         <input type="text" id="applicant-search" class="filter-box"
-          placeholder="🔍 Filter by student name, university, degree, or AI match score...">
+          placeholder="🔍 Filter by student name, university, degree, skills, or match score...">
 
-        <table class="table">
-          <thead>
-            <tr>
-              <th>CANDIDATE</th>
-              <th>DEGREE &amp; FACULTY</th>
-              <th>MATCH SCORE</th>
-              <th>STAGE</th>
-              <th class="right">ACTIONS</th>
-            </tr>
-          </thead>
-          <tbody id="applicant-list"></tbody>
-        </table>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>CANDIDATE &amp; OFFER</th>
+                <th>DEGREE &amp; FACULTY</th>
+                <th>MATCH SCORE</th>
+                <th>STAGE</th>
+                <th class="right">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="applicant-list"></tbody>
+          </table>
+        </div>
       </section>
 
     </main>
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
   <script src="js/applicants.js"></script>
 </body>
 </html>

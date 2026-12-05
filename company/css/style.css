@@ -67,6 +67,12 @@ body {
   margin-bottom: 36px;
 }
 
+.logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
 .logo-text {
   font-size: 28px;
   font-weight: 800;
@@ -207,6 +213,11 @@ body {
   color: var(--white);
   font-family: inherit;
   font-size: 13px;
+}
+
+.search-box option {
+  background: #1B243B;
+  color: var(--white);
 }
 
 .search-box::placeholder {
@@ -437,7 +448,7 @@ body {
 
 /* ---------- 10. SMALL HELPERS ---------- */
 .text-coral { color: var(--coral); }
-.text-green { color: var(--green); }
+.text-green { color: var(--green-light); }
 .text-blue  { color: var(--periwinkle); }
 .text-amber { color: #F59E0B; }
 
@@ -466,7 +477,7 @@ body {
 }
 
 @media (max-width: 1100px) {
-  .search-box { display: none; }
+  .topbar .search-box { display: none; }
 }
 
 /* phones and small tablets: sidebar goes on top */

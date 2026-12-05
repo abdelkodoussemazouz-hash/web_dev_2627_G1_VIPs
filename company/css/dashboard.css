@@ -1,195 +1,274 @@
 
+/* =====================================
+   FinDZ - Company Dashboard Components
+===================================== */
+
+/* ===== STATISTICS ===== */
+
 .stats {
-  display: flex;
-  gap: 33px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
 }
 
 .stat-card {
-  flex: 1;
-  padding: 22px 28px;
+    flex: 1 1 200px;
+    min-width: 0;
+    padding: 22px 24px;
+    border-radius: 12px;
 }
 
 .stat-label {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--muted);
 }
 
 .dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 10px;
-  border-radius: 50%;
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 10px;
+    border-radius: 50%;
 }
 
 .dot-lavender {
-  background: #A9A6DD;
+    background: #A9A6DD;
 }
 
 .dot-coral {
-  background: #F5B69E;
+    background: #F5B69E;
 }
 
 .dot-yellow {
-  background: #FBBF24;
+    background: #FBBF24;
 }
 
 .dot-green {
-  background: #39866A;
+    background: #39866A;
 }
 
 .stat-number {
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  margin: 10px 0 4px 0;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 10px 0 4px;
+    overflow-wrap: anywhere;
 }
 
 .stat-sub {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--soft);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--soft);
+    line-height: 1.5;
 }
 
+/* ===== BANNER ===== */
+
 .banner {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 24px 40px;
-  margin-top: 25px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+    padding: 24px clamp(18px, 4vw, 40px);
+    margin-top: 25px;
 }
 
 .banner-icon {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  font-size: 22px;
-  background: rgba(255, 99, 62, 0.12);
-  border: 1.5px solid var(--coral);
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+    background: rgba(255, 99, 62, 0.12);
+    border: 1.5px solid var(--coral);
+}
+
+.banner-content {
+    flex: 1 1 200px;
+    min-width: 0;
 }
 
 .banner h3 {
-  font-size: 17px;
-  font-weight: 800;
+    font-size: 17px;
+    font-weight: 800;
 }
 
 .banner p {
-  font-size: 13.5px;
-  color: var(--muted);
-  margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.6;
 }
 
 .banner .btn {
-  margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-width: 145px;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 12px 22px;
+    margin-left: auto;
+    border-radius: 9px;
+    white-space: nowrap;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
 }
 
+/* ===== DASHBOARD GRID ===== */
+
 .dashboard-grid {
-  display: flex;
-  gap: 35px;
-  margin-top: 25px;
-  align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 25px;
+    width: 100%;
+    margin-top: 25px;
 }
 
 .panel-wide {
-  flex: 2;
+    flex: 2 1 450px;
+    min-width: 0;
 }
 
 .panel-narrow {
-  flex: 1;
+    flex: 1 1 260px;
+    min-width: 0;
 }
 
+/* ===== TABLE ===== */
+
 .dashboard-table-container {
-  width: 100%;
-  overflow-x: auto;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .panel-wide .table {
-  min-width: 560px;
+    width: 100%;
+    min-width: 560px;
 }
+
+/* ===== INSTITUTIONS ===== */
 
 .institution {
-  font-size: 14.5px;
-  font-weight: 600;
+    font-size: 14.5px;
+    font-weight: 600;
+    overflow-wrap: break-word;
 }
 
+/* ===== AGREEMENTS ===== */
+
 .agreement {
-  margin-top: 15px;
+    margin-top: 15px;
+    padding: 16px;
+    border-radius: 10px;
+    min-width: 0;
 }
 
 .agreement h4 {
-  font-size: 15px;
-  font-weight: 800;
+    font-size: 15px;
+    font-weight: 800;
 }
 
 .agreement .status {
-  font-size: 13.5px;
-  font-weight: 700;
-  margin: 8px 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin: 8px 0;
 }
 
 .agreement .intern {
-  font-size: 13px;
-  color: var(--muted);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
 }
 
 .agreement-ready {
-  border: 1.4px solid #059669;
+    border: 1.4px solid #059669;
 }
+
+/* ===== BUTTONS ===== */
 
 .panel-narrow .btn-block {
-  margin-top: 12px;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 12px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
+
+/* ===== EMPTY STATE ===== */
 
 .empty-message {
-  text-align: center;
-  padding: 25px !important;
-  color: var(--muted);
-  font-weight: 700;
+    text-align: center;
+    padding: 25px !important;
+    color: var(--muted);
+    font-weight: 700;
 }
 
-@media (max-width: 1300px) {
+/* ===== TABLET ===== */
 
-  .stats {
-    flex-wrap: wrap;
-    gap: 20px;
-  }
+@media (max-width: 900px) {
 
-  .stat-card {
-    flex: 1 1 40%;
-  }
+    .dashboard-grid {
+        flex-direction: column;
+        gap: 22px;
+    }
 
-  .dashboard-grid {
-    flex-direction: column;
-  }
+    .dashboard-grid > div {
+        width: 100%;
+        flex: 1 1 100%;
+    }
 
-  .dashboard-grid > div {
-    width: 100%;
-  }
-
+    .banner {
+        align-items: center;
+    }
 }
 
-@media (max-width: 800px) {
-
-  .banner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .banner .btn {
-    margin-left: 0;
-  }
-
-}
+/* ===== MOBILE ===== */
 
 @media (max-width: 600px) {
 
-  .stat-card {
-    flex: 1 1 100%;
-  }
+    .stats {
+        gap: 14px;
+    }
 
+    .stat-card {
+        flex: 1 1 100%;
+        padding: 20px;
+    }
+
+    .banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .banner-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+    }
+
+    .banner .btn {
+        width: 100%;
+        margin-left: 0;
+        white-space: normal;
+    }
+
+    .panel-wide .table {
+        min-width: 520px;
+    }
 }

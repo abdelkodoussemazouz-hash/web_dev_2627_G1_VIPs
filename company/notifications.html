@@ -14,7 +14,7 @@
   <!-- ========== SIDEBAR (same on every page) ========== -->
   <aside class="sidebar">
     <div class="logo">
-      <span class="logo-text">fin<span>DZ</span></span>
+      <img src="../Public/assets/logo.svg" alt="FinDZ" class="logo-img">
       <span class="logo-tag">ALGERIA</span>
     </div>
 
@@ -50,9 +50,8 @@
         <p>Rectorate certification notices and signed convention alerts</p>
       </div>
       <div class="topbar-right">
-        <input type="text" class="search-box" placeholder="Search internships, roles...">
         <div class="city">Algiers</div>
-        <a href="#" class="btn btn-coral">+ Apply</a>
+        <a href="create-offer.html" class="btn btn-coral">+ Post Offer</a>
       </div>
     </header>
 
@@ -60,30 +59,30 @@
     <main class="content">
 
       <section class="card">
-        <h2>Enterprise Alerts &amp; Agreements</h2>
-
-        <div class="box notice notice-green">
-          <div class="notice-icon bg-green">✓</div>
-          <div class="notice-text">
-            <h3>USTHB Rectorate: Tripartite Convention #2026-AL-0492 Sealed</h3>
-            <p>Dean's office has counter-signed convention for trainee Yacine Benali. Trainee badge issued.</p>
-            <span class="notice-time text-green">Today at 10:45 AM</span>
+        <div class="notifications-head">
+          <div>
+            <h2>Enterprise Alerts &amp; Agreements</h2>
+            <p id="notifications-summary" class="notifications-summary">Loading alerts...</p>
           </div>
-          <a href="#" class="btn btn-coral">Download PDF ↗</a>
+          <button type="button" id="mark-all-read-btn" class="btn btn-glass btn-small">Mark All as Read ✓</button>
         </div>
 
-        <div class="box notice">
-          <div class="notice-icon bg-blue">👤</div>
-          <div class="notice-text">
-            <h3>New High-Match Applicant: Sarah Kaci (ESI Oued Smar)</h3>
-            <p>Applied for "Deep Learning for 3D Seismic Fault Segmentation" · Match Score: 95%</p>
-            <span class="notice-time text-blue">Yesterday at 03:20 PM</span>
-          </div>
-          <a href="applicant-details.html" class="btn btn-coral">Review Profile ↗</a>
+        <div class="notif-filters">
+          <button type="button" class="btn btn-coral btn-small notif-filter-btn" data-filter="all">All</button>
+          <button type="button" class="btn btn-glass btn-small notif-filter-btn" data-filter="unread">Unread</button>
+          <button type="button" class="btn btn-glass btn-small notif-filter-btn" data-filter="convention">Conventions</button>
+          <button type="button" class="btn btn-glass btn-small notif-filter-btn" data-filter="application">Applications</button>
+          <button type="button" class="btn btn-glass btn-small notif-filter-btn" data-filter="offer">Offers</button>
         </div>
+
+        <div id="notifications-list"></div>
       </section>
     </main>
 
   </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/notifications.js"></script>
 </body>
 </html>
