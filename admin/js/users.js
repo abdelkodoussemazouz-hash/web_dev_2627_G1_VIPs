@@ -14,8 +14,7 @@ const userTabs = document.querySelectorAll(".tab");
 
 const roleNames = {
   student: "Students",
-  enterprise: "Companies",
-  dean: "University staff"
+  enterprise: "Companies"
 };
 
 let activeRole = "all";

@@ -10,7 +10,7 @@ The admin section is the part of the website used by an admin.
 
 From these pages, an admin can:
 - see the main numbers on the dashboard,
-- see users (students, companies, and university staff),
+- see users (students and companies),
 - approve companies,
 - approve internship offers,
 - follow complaints,
@@ -233,7 +233,6 @@ So the button always shows a useful message below the title.
   - `all`
   - `student`
   - `enterprise`
-  - `dean`
 
 ### Important variables
 - `activeRole` — which tab is selected now. Starts as `"all"`.

@@ -95,30 +95,6 @@ const siteData = {
       avatarTone: ""
     },
     {
-      id: 5,
-      name: "Dr. Amine Taleb",
-      role: "dean",
-      identifier: "ID: DEAN-16-0042",
-      affiliation: "USTHB Faculty of Computing — Dean",
-      wilaya: "16 - Algiers",
-      status: "Certified Active",
-      statusTone: "green",
-      initials: "AT",
-      avatarTone: "peach"
-    },
-    {
-      id: 6,
-      name: "Pr. Karim Meziane",
-      role: "dean",
-      identifier: "ID: DEAN-25-0011",
-      affiliation: "University of Constantine 1 — Dean",
-      wilaya: "25 - Constantine",
-      status: "Certified Active",
-      statusTone: "green",
-      initials: "KM",
-      avatarTone: ""
-    },
-    {
       id: 7,
       name: "Lila Haddad",
       role: "student",
