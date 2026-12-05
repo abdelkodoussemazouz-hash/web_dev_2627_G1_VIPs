@@ -42,12 +42,10 @@ function createReportItem(report) {
   const action = makeElement(
     "button",
     isResolved ? "btn ghost" : "btn",
-    isResolved ? "Solved" : "Mark as solved"
+    isResolved ? "Reopen case" : "Mark as solved"
   );
   action.type = "button";
-  if (!isResolved) {
-    action.dataset.action = "resolve";
-  }
+  action.dataset.action = isResolved ? "reopen" : "resolve";
 
   item.append(mark, body, badge, action);
   return item;
@@ -78,9 +76,9 @@ function renderReports() {
   reportList.replaceChildren(...visibleReports.map(createReportItem));
 }
 
-/* Event delegation: one listener for all Resolve buttons. */
+/* Event delegation: one listener for all Solve / Reopen buttons. */
 reportList.addEventListener("click", function (e) {
-  const button = e.target.closest("button[data-action='resolve']");
+  const button = e.target.closest("button[data-action]");
   if (!button) return;
 
   const item = button.closest(".item");
@@ -89,8 +87,14 @@ reportList.addEventListener("click", function (e) {
   );
   if (!report) return;
 
-  report.status = "resolved";
-  reportStatus.textContent = `Complaint ${report.reference} was marked as solved.`;
+  if (button.dataset.action === "reopen") {
+    report.status = "open";
+    reportStatus.textContent = `Complaint ${report.reference} was reopened.`;
+  } else {
+    report.status = "resolved";
+    reportStatus.textContent = `Complaint ${report.reference} was marked as solved.`;
+  }
+
   renderReports();
 });
 

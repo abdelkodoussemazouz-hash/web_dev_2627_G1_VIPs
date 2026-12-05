@@ -165,6 +165,7 @@ If there is no match, it returns `undefined`.
 - `id="stat-conventions"` — where the total agreements number is shown.
 - `id="stat-compliance"` — where the average rules-followed percent is shown.
 - `id="wilaya-body"` — the table body. It starts empty.
+- `id="dashboard-status"` — message shown after clicking a `View` button.
 - `id="search"` — the search input.
 
 ### How it works
@@ -197,12 +198,25 @@ The calculations:
 - total agreements = sum of `wilaya.conventions`
 - average compliance = sum of `wilaya.compliance` divided by number of wilayas
 
-#### #### Search
+#### Search
 The search input listens to the `input` event.
 
 For each row, the code checks the row text.
 If the text matches the search, the row is shown.
 If not, the row is hidden with `row.hidden = ...`.
+
+#### View action
+Each `View` button has `data-action="view"`.
+
+One click listener is added to the table body (`#wilaya-body`).
+When a `View` button is clicked:
+1. the code finds the table row of that button
+2. it reads `row.dataset.id`
+3. it finds the matching wilaya in `siteData.wilayas`
+4. it writes the wilaya details (agreements, rules followed, universities)
+   into `#dashboard-status`
+
+So the button always shows a useful message below the title.
 
 ## 8. Users page (`admin/users.html` + `admin/js/users.js`)
 
@@ -213,6 +227,7 @@ If not, the row is hidden with `row.hidden = ...`.
 
 ### Important HTML parts
 - `id="users-body"` — table body.
+- `id="users-status"` — message shown after clicking a `View` button.
 - `id="search"` — search input.
 - `.tab` buttons with `data-filter`:
   - `all`
@@ -240,6 +255,8 @@ It shows:
 - "View" button
 
 The status badge uses the color from `user.statusTone`.
+Each row also stores `row.dataset.id = user.id`, so the `View` button can
+find the user again.
 
 #### `updateTabCounts()`
 Counts how many users are in each group and writes the number on each tab.
@@ -264,6 +281,19 @@ When a tab is clicked:
 When the user types in the search box:
 - `searchQuery` is updated
 - `renderUsers()` runs again
+
+#### View action
+Each `View` button has `data-action="view"`.
+
+One click listener is added to the table body (`#users-body`).
+When a `View` button is clicked:
+1. the code finds the table row of that button
+2. it reads `row.dataset.id`
+3. it finds the matching user in `siteData.users`
+4. it writes the user details (identifier, place, wilaya, status)
+   into `#users-status`
+
+So the button always shows a useful message below the title.
 
 ## 9. Company checks (`admin/verifications.html` + `admin/js/verifications.js`)
 
@@ -367,8 +397,8 @@ It shows:
 - note
 - badge: `Open` or `Solved`
 - button:
-  - open complaint: `Mark as solved`
-  - solved complaint: `Solved` (disabled look, no action)
+  - open complaint: `Mark as solved` with `data-action="resolve"`
+  - solved complaint: `Reopen case` with `data-action="reopen"`
 
 #### `renderReports()`
 This function:
@@ -377,9 +407,16 @@ This function:
 3. filters by search
 4. shows the list
 
-#### Solve action
+#### Solve and Reopen actions
+One click listener is added to the list (`#report-list`).
+
 When `Mark as solved` is clicked:
 - report status becomes `"resolved"`
+- a message is shown
+- `renderReports()` runs again
+
+When `Reopen case` is clicked:
+- report status becomes `"open"`
 - a message is shown
 - `renderReports()` runs again
 
@@ -460,11 +497,11 @@ To do a quick browser test, open:
 
 Manual checks:
 - Login: wrong password shows error, correct password goes to dashboard.
-- Dashboard: table rows show and search filters rows.
-- Users: tab buttons filter users and search filters users.
+- Dashboard: table rows show, `View` shows wilaya details, and search filters rows.
+- Users: tab buttons filter users, `View` shows user details, and search filters users.
 - Company checks: `Approve company` removes the company from waiting list.
 - Offers: `Approve offer` removes the offer from waiting list.
-- Problems: `Mark as solved` changes the complaint to solved.
+- Problems: `Mark as solved` changes the complaint to solved, and `Reopen case` changes it back to open.
 - Ratings: `Mark as checked` disables the button and shows a message.
 
 ## 15. Important note

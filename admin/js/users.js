@@ -9,6 +9,7 @@
 
 const usersBody = document.querySelector("#users-body");
 const userSearch = document.querySelector("#search");
+const usersStatus = document.querySelector("#users-status");
 const userTabs = document.querySelectorAll(".tab");
 
 const roleNames = {
@@ -23,6 +24,7 @@ let searchQuery = "";
 /* Build one <tr> for one directory entry. */
 function createUserRow(user) {
   const row = document.createElement("tr");
+  row.dataset.id = user.id;
   row.dataset.role = user.role;
 
   const personCell = document.createElement("td");
@@ -49,9 +51,10 @@ function createUserRow(user) {
   );
 
   const actionsCell = document.createElement("td");
-  const manageLink = makeElement("a", "btn", "View ↗");
-  manageLink.href = "#";
-  actionsCell.append(manageLink);
+  const viewButton = makeElement("button", "btn", "View");
+  viewButton.type = "button";
+  viewButton.dataset.action = "view";
+  actionsCell.append(viewButton);
 
   row.append(personCell, roleCell, wilayaCell, statusCell, actionsCell);
   return row;
@@ -110,6 +113,23 @@ userTabs.forEach(function (tab) {
 userSearch.addEventListener("input", function () {
   searchQuery = userSearch.value;
   renderUsers();
+});
+
+/* View action: show the details of the clicked user. */
+usersBody.addEventListener("click", function (e) {
+  const button = e.target.closest("button[data-action='view']");
+  if (!button) return;
+
+  const row = button.closest("tr");
+  const user = siteData.users.find(
+    (candidate) => candidate.id === Number(row.dataset.id)
+  );
+  if (!user) return;
+
+  usersStatus.textContent =
+    `${user.name} — ${user.identifier}. ` +
+    `${user.affiliation}, ${user.wilaya}. ` +
+    `Status: ${user.status}.`;
 });
 
 updateTabCounts();

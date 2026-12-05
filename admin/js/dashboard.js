@@ -10,6 +10,7 @@
 
 const wilayaBody = document.querySelector("#wilaya-body");
 const dashboardSearch = document.querySelector("#search");
+const dashboardStatus = document.querySelector("#dashboard-status");
 const conventionsStat = document.querySelector("#stat-conventions");
 const complianceStat = document.querySelector("#stat-compliance");
 
@@ -37,9 +38,10 @@ function createWilayaRow(wilaya) {
   complianceCell.append(complianceBadge);
 
   const auditCell = document.createElement("td");
-  const inspectLink = makeElement("a", "btn", "View ↗");
-  inspectLink.href = "#";
-  auditCell.append(inspectLink);
+  const viewButton = makeElement("button", "btn", "View");
+  viewButton.type = "button";
+  viewButton.dataset.action = "view";
+  auditCell.append(viewButton);
 
   row.append(nameCell, universitiesCell, conventionsCell, complianceCell, auditCell);
   return row;
@@ -69,6 +71,24 @@ dashboardSearch.addEventListener("input", function () {
   document.querySelectorAll("#wilaya-body tr").forEach(function (row) {
     row.hidden = !matchesSearch(row.textContent, query);
   });
+});
+
+/* View action: show the details of the clicked wilaya. */
+wilayaBody.addEventListener("click", function (e) {
+  const button = e.target.closest("button[data-action='view']");
+  if (!button) return;
+
+  const row = button.closest("tr");
+  const wilaya = siteData.wilayas.find(
+    (candidate) => candidate.id === Number(row.dataset.id)
+  );
+  if (!wilaya) return;
+
+  dashboardStatus.textContent =
+    `${wilaya.code} - ${wilaya.name}: ` +
+    `${wilaya.conventions.toLocaleString("en-US")} agreements, ` +
+    `${wilaya.compliance}% of rules followed. ` +
+    `${wilaya.universities}.`;
 });
 
 renderDashboard();
