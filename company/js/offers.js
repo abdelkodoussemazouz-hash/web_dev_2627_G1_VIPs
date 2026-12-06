@@ -6,6 +6,7 @@
    ===================================================== */
 
 loadOffers();
+const applicants = loadApplicants();
 
 const offersList = document.querySelector("#offers-list");
 const offersHeading = document.querySelector("#offers-heading");
@@ -108,7 +109,9 @@ function changeStatus(offer, nextStatus) {
 function sortOffers(list) {
   const mode = sortSelect ? sortSelect.value : "deadline";
   return list.slice().sort(function (a, b) {
-    if (mode === "applicants") return (Number(b.applicants) || 0) - (Number(a.applicants) || 0);
+    if (mode === "applicants") {
+      return getOfferApplicantCounts(b.id, applicants).total - getOfferApplicantCounts(a.id, applicants).total;
+    }
     if (mode === "stipend") return (Number(b.stipend) || 0) - (Number(a.stipend) || 0);
     if (mode === "title") return (a.title || "").localeCompare(b.title || "");
     return (a.deadline || "9999-12-31").localeCompare(b.deadline || "9999-12-31");
@@ -149,11 +152,12 @@ function renderOffers() {
       titleCell.append(makeElement("p", "offer-meta-sub", [offer.degree, offer.specialty].filter(Boolean).join(" · ")));
     }
 
-    // Applicants cell
+    // Applicants cell (derived from real applicants)
+    const counts = getOfferApplicantCounts(offer.id, applicants);
     const appCell = makeElement(
       "td",
       "offer-count",
-      (Number(offer.applicants) || 0) + " Candidates (" + (Number(offer.shortlisted) || 0) + " Shortlisted)"
+      counts.total + " Candidates (" + counts.shortlisted + " Shortlisted)"
     );
 
     // Status cell

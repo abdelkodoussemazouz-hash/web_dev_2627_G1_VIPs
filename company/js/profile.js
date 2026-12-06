@@ -16,6 +16,10 @@ const contacts = siteData.universityContacts;
 
 // 1. Display company information
 function displayCompany() {
+  const topbarSub = document.querySelector("#profile-topbar-sub");
+  if (topbarSub) {
+    topbarSub.textContent = company.fullName + " · " + company.tagline;
+  }
   document.querySelector("#company-name").textContent = company.fullName;
   document.querySelector("#company-tagline").textContent = company.tagline;
   document.querySelector("#company-address").textContent =
@@ -51,11 +55,11 @@ editButton.addEventListener("click", function () {
   document.querySelector("#edit-city").value = company.city;
   document.querySelector("#edit-headquarters").value = company.headquarters;
   document.querySelector("#edit-area").value = company.operationalArea;
-  profileSection.style.display = "block";
+  profileSection.hidden = false;
 });
 
 cancelEditButton.addEventListener("click", function () {
-  profileSection.style.display = "none";
+  profileSection.hidden = true;
 });
 
 profileForm.addEventListener("submit", function (event) {
@@ -82,7 +86,7 @@ profileForm.addEventListener("submit", function (event) {
   displayCompany();
   initCompanyShell();
 
-  profileSection.style.display = "none";
+  profileSection.hidden = true;
   showStatus("#profile-status", "Company profile updated and saved.", "success");
 });
 
@@ -114,14 +118,14 @@ const leadForm = document.querySelector("#lead-form");
 const cancelLeadButton = document.querySelector("#cancel-lead-btn");
 
 addLeadButton.addEventListener("click", function () {
-  leadForm.style.display = "block";
-  addLeadButton.style.display = "none";
+  leadForm.hidden = false;
+  addLeadButton.hidden = true;
 });
 
 cancelLeadButton.addEventListener("click", function () {
   leadForm.reset();
-  leadForm.style.display = "none";
-  addLeadButton.style.display = "block";
+  leadForm.hidden = true;
+  addLeadButton.hidden = false;
 });
 
 leadForm.addEventListener("submit", function (event) {
@@ -145,8 +149,8 @@ leadForm.addEventListener("submit", function (event) {
 
   renderLeads();
   leadForm.reset();
-  leadForm.style.display = "none";
-  addLeadButton.style.display = "block";
+  leadForm.hidden = true;
+  addLeadButton.hidden = false;
   showStatus("#profile-status", "Department lead added successfully.", "success");
 });
 

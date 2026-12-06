@@ -8,6 +8,7 @@ const company = loadCompanyProfile() || siteData.companies[0];
 const account = siteData.accounts[0];
 const offers = loadOffers();
 const applicants = loadApplicants();
+const agreements = loadAgreements();
 
 // 1. Display company & user information
 document.querySelector("#company-title").textContent =
@@ -26,33 +27,26 @@ function renderStats() {
     return offer.status === "Active";
   }).length;
 
-  const totalOfferApplicants = offers.reduce(function (sum, offer) {
-    return sum + (Number(offer.applicants) || 0);
-  }, 0);
+  const totalApplicants = applicants.length;
 
   const interviewsCount = applicants.filter(function (app) {
     return app.stage === "Interview Scheduled" || app.stage === "Shortlisted";
   }).length;
 
-  const sealedCount = applicants.filter(function (app) {
-    return app.stage === "Convention Sealed";
+  const sealedCount = agreements.filter(function (ag) {
+    return ag.status === "Electronically Sealed" || ag.status === "Ready for Electronic Signature";
   }).length;
 
-  const agreementsCount = Math.max(
-    sealedCount,
-    Array.isArray(siteData.agreements) ? siteData.agreements.length : 0
-  );
-
-  const weeklyIncrease = siteData.dashboardStats[0]
-    ? siteData.dashboardStats[0].weeklyApplicationsIncrease
+  const weeklyIncrease = siteData.campaign[0]
+    ? siteData.campaign[0].weeklyApplicationsIncrease
     : 0;
 
   document.querySelector("#active-offers").textContent = activeOffersCount;
-  document.querySelector("#total-applications").textContent = totalOfferApplicants;
+  document.querySelector("#total-applications").textContent = totalApplicants;
   document.querySelector("#weekly-applications").textContent =
     "+" + weeklyIncrease + " this week (" + offers.length + " total offers)";
   document.querySelector("#total-interviews").textContent = interviewsCount;
-  document.querySelector("#signed-conventions").textContent = agreementsCount;
+  document.querySelector("#signed-conventions").textContent = sealedCount;
 }
 
 // 3. Display recent applications with search
@@ -63,10 +57,14 @@ function renderApplications() {
   applicationsList.innerHTML = "";
   const query = searchInput.value;
 
-  const filtered = applicants.filter(function (app) {
+  const sorted = applicants.slice().sort(function (a, b) {
+    return (b.appliedDate || "").localeCompare(a.appliedDate || "");
+  });
+
+  const filtered = sorted.filter(function (app) {
     const details = app.degree + " " + (app.offerTitle || "") + " " + app.institution;
     return matchesSearch(app.name + " " + details, query);
-  });
+  }).slice(0, 5);
 
   filtered.forEach(function (app, index) {
     const row = document.createElement("tr");
@@ -122,12 +120,12 @@ function renderAgreements() {
   const agreementsList = document.querySelector("#agreements-list");
   agreementsList.innerHTML = "";
 
-  siteData.agreements.forEach(function (agreement) {
+  agreements.forEach(function (agreement) {
     const box = makeElement("div", "box agreement");
     const title = makeElement("h4", "", "Agreement #" + agreement.agreementCode);
     const status = makeElement("p", "status");
 
-    if (agreement.status === "Ready for Electronic Signature") {
+    if (agreement.status === "Electronically Sealed" || agreement.status === "Ready for Electronic Signature") {
       box.classList.add("agreement-ready");
       status.classList.add("text-green");
       status.textContent = agreement.status + " ✓";
@@ -146,7 +144,7 @@ function renderAgreements() {
     agreementsList.append(box);
   });
 
-  if (siteData.agreements.length === 0) {
+  if (agreements.length === 0) {
     agreementsList.append(makeElement("p", "empty-message", "No conventions in progress."));
   }
 }
@@ -197,7 +195,7 @@ if (exportBtn && reportBox) {
       makeElement("h3", "", "Monthly Recruitment Snapshot"),
       makeElement("p", "", "Company: " + (company.fullName || company.name)),
       makeElement("p", "", "Active Offers: " + activeCount + " · Drafts: " + draftCount),
-      makeElement("p", "", "Tracked Applicants: " + applicants.length + " · Agreements: " + siteData.agreements.length)
+      makeElement("p", "", "Tracked Applicants: " + applicants.length + " · Agreements: " + agreements.length)
     );
 
     reportBox.hidden = false;

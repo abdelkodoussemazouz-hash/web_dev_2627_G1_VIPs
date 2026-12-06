@@ -99,6 +99,7 @@ if (sealBtn && applicant) {
       applicant.agreementCode = "DZ-SH-2026-" + String(applicant.id).padStart(4, "0");
     }
     saveApplicants();
+    sealAgreementForApplicant(applicant, applicant.agreementCode);
     addCompanyNotification(
       "convention",
       "Convention Sealed: " + applicant.name,

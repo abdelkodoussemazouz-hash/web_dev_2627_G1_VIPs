@@ -132,7 +132,7 @@ if (!offerForm || steps.length !== 4 || !reviewContent) {
     field.addEventListener("change", function () { clearFieldError(field); });
   });
 
-  function showStep(stepNumber) {
+  function showStep(stepNumber, skipScroll) {
     if (stepNumber < 0 || stepNumber >= steps.length) {
       return;
     }
@@ -152,7 +152,9 @@ if (!offerForm || steps.length !== 4 || !reviewContent) {
       renderReview();
     }
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!skipScroll) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   stepIndicators.forEach(function (indicator, index) {
@@ -353,5 +355,5 @@ if (!offerForm || steps.length !== 4 || !reviewContent) {
     event.preventDefault();
   });
 
-  showStep(0);
+  showStep(0, true);
 }

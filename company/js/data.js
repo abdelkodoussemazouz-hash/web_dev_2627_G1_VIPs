@@ -2,7 +2,7 @@
 
 const siteData = {
 
-    // 1. User accounts (demo records)
+    // 1. Company recruiter account
     accounts: [
         {
             id: 1,
@@ -11,26 +11,10 @@ const siteData = {
             email: "hr@sonatrach.dz",
             username: "sonatrach_hr",
             password: "DEMO_ONLY_Company123"
-        },
-        {
-            id: 2,
-            name: "Admin Demo",
-            address: "Algiers, Algeria",
-            email: "admin@example.com",
-            username: "admin_demo",
-            password: "DEMO_ONLY_Admin123"
-        },
-        {
-            id: 3,
-            name: "Student Demo",
-            address: "Algiers, Algeria",
-            email: "student@example.com",
-            username: "student_demo",
-            password: "DEMO_ONLY_Student123"
         }
     ],
 
-    // 2. Companies
+    // 2. Company profile
     companies: [
         {
             id: 1,
@@ -98,8 +82,8 @@ const siteData = {
             insurance: "Company-provided insurance",
             accommodation: "Provided",
             agreement: "Required",
-            applicants: 42,
-            shortlisted: 8,
+            applicants: 0,
+            shortlisted: 0,
             status: "Active",
             deadline: "2026-12-15"
         },
@@ -121,8 +105,8 @@ const siteData = {
             insurance: "Company-provided insurance",
             accommodation: "Provided",
             agreement: "Required",
-            applicants: 28,
-            shortlisted: 4,
+            applicants: 0,
+            shortlisted: 0,
             status: "Active",
             deadline: "2026-12-20"
         },
@@ -144,8 +128,8 @@ const siteData = {
             insurance: "Company-provided insurance",
             accommodation: "Subject to availability",
             agreement: "Required",
-            applicants: 19,
-            shortlisted: 3,
+            applicants: 0,
+            shortlisted: 0,
             status: "Active",
             deadline: "2027-01-05"
         }
@@ -165,39 +149,7 @@ const siteData = {
         }
     ],
 
-    // 6. Recent dashboard applications
-    recentApplications: [
-        {
-            id: 1,
-            studentName: "Yacine Benali",
-            specialty: "Master 2 AI · 3D Seismic Vision Capstone",
-            institution: "USTHB Algiers",
-            matchScore: 98
-        },
-        {
-            id: 2,
-            studentName: "Sarah Kaci",
-            specialty: "Embedded Systems Engineering",
-            institution: "ESI Oued Smar",
-            matchScore: 95
-        },
-        {
-            id: 3,
-            studentName: "Mehdi Boumediene",
-            specialty: "Chemical & Petroleum Engineering",
-            institution: "Univ. Oran 1",
-            matchScore: 89
-        },
-        {
-            id: 4,
-            studentName: "Amina Zerrouki",
-            specialty: "Industrial Automation & SCADA",
-            institution: "Univ. Constantine 2",
-            matchScore: 92
-        }
-    ],
-
-    // 7. Applicants (linked to offers)
+    // 6. Applicants (linked to offers)
     applicants: [
         {
             id: 1,
@@ -318,13 +270,134 @@ const siteData = {
                 { label: "Industrial SCADA Dashboard Prototype", score: "92/100" },
                 { label: "Safety Instrumentation Standards", score: "90/100" }
             ]
+        },
+        {
+            id: 5,
+            offerId: 1,
+            offerTitle: "3D Seismic Interpretation using Graph Neural Networks",
+            name: "Karim Mansouri",
+            initials: "KM",
+            email: "karim.mansouri@ensia.edu.dz",
+            degree: "2nd Year Engineering (AI)",
+            specialty: "Computer Vision & Deep Learning",
+            institution: "ENSIA (Sidi Abdellah)",
+            academicResult: "Top 5% · GPA 16.50/20",
+            skills: ["Python", "PyTorch", "3D CNN", "Docker"],
+            matchScore: 94,
+            appliedDate: "2026-12-03",
+            stage: "Shortlisted",
+            interviewDate: "Pending slot confirmation",
+            agreementCode: "Drafting Convention",
+            stipend: "45,000 DZD / Month",
+            duration: "6 Months (Feb - Jul 2027)",
+            cursus: [
+                "Engineering Cycle in Artificial Intelligence (ENSIA) — In Progress",
+                "Preparatory Cycle in Computer Science (ENSIA) — Top 5%",
+                "Baccalauréat Mathématiques — Mention Très Bien (17.40/20)"
+            ],
+            evaluation: [
+                { label: "3D Volumetric Segmentation Pipeline", score: "95/100" },
+                { label: "PyTorch Geometric Graph Representation", score: "93/100" },
+                { label: "Reproducible MLOps Packaging", score: "92/100" }
+            ]
+        },
+        {
+            id: 6,
+            offerId: 1,
+            offerTitle: "3D Seismic Interpretation using Graph Neural Networks",
+            name: "Lina Boudiaf",
+            initials: "LB",
+            email: "l_boudiaf@esi.dz",
+            degree: "5th Year Engineering (SIQ)",
+            specialty: "Intelligent Systems & Data",
+            institution: "ESI (Oued Smar)",
+            academicResult: "Mention Bien · GPA 15.35/20",
+            skills: ["Python", "PyTorch", "Linear Algebra", "SQL"],
+            matchScore: 88,
+            appliedDate: "2026-12-04",
+            stage: "Under Review",
+            interviewDate: "Not scheduled",
+            agreementCode: "Pending Shortlist",
+            stipend: "45,000 DZD / Month",
+            duration: "6 Months (Feb - Jul 2027)",
+            cursus: [
+                "5th Year Intelligent Systems & Data (ESI Oued Smar)",
+                "Preparatory Classes (ESI) — Mention Bien",
+                "Baccalauréat Sciences Expérimentales — Mention Très Bien"
+            ],
+            evaluation: [
+                { label: "Graph Neural Network Literature Benchmark", score: "89/100" },
+                { label: "Data Pipeline & Preprocessing Quality", score: "88/100" },
+                { label: "Technical Documentation", score: "87/100" }
+            ]
+        },
+        {
+            id: 7,
+            offerId: 2,
+            offerTitle: "Physics-Informed Machine Learning for Reservoir Simulation",
+            name: "Rania Meziane",
+            initials: "RM",
+            email: "r.meziane@univ-boumerdes.dz",
+            degree: "M2 Applied Mathematics & ML",
+            specialty: "Scientific Computing & PDEs",
+            institution: "UMBB (Boumerdès)",
+            academicResult: "Rank 1/60 · GPA 16.40/20",
+            skills: ["Python", "JAX", "PDE Solvers", "Reservoir Modeling"],
+            matchScore: 93,
+            appliedDate: "2026-12-03",
+            stage: "Shortlisted",
+            interviewDate: "Pending slot confirmation",
+            agreementCode: "Drafting Convention",
+            stipend: "45,000 DZD / Month",
+            duration: "6 Months (Feb - Jul 2027)",
+            cursus: [
+                "Master 2 Applied Mathematics & Machine Learning (UMBB)",
+                "Licence Mathematics — Mention Très Bien (16.10/20)",
+                "Baccalauréat Mathématiques — Mention Très Bien"
+            ],
+            evaluation: [
+                { label: "Physics-Informed Loss Formulation", score: "95/100" },
+                { label: "Numerical Stability & Convergence Analysis", score: "93/100" },
+                { label: "Scientific Python Implementation", score: "91/100" }
+            ]
+        },
+        {
+            id: 8,
+            offerId: 3,
+            offerTitle: "IoT-Based Pipeline Corrosion Monitoring",
+            name: "Nabil Haddad",
+            initials: "NH",
+            email: "n.haddad@g.enp.edu.dz",
+            degree: "5th Year Industrial Engineering",
+            specialty: "Industrial Maintenance & Instrumentation",
+            institution: "ENP (Algiers)",
+            academicResult: "Mention Bien · GPA 14.95/20",
+            skills: ["Industrial Sensors", "SCADA", "Python", "Reliability"],
+            matchScore: 86,
+            appliedDate: "2026-12-05",
+            stage: "Under Review",
+            interviewDate: "Not scheduled",
+            agreementCode: "Pending Shortlist",
+            stipend: "42,000 DZD / Month",
+            duration: "6 Months (Feb - Jul 2027)",
+            cursus: [
+                "5th Year Industrial Engineering (École Nationale Polytechnique)",
+                "Preparatory Classes (ENP) — Mention Bien",
+                "Baccalauréat Math-Techniques — Mention Très Bien"
+            ],
+            evaluation: [
+                { label: "Corrosion Risk & Sensor Placement Study", score: "88/100" },
+                { label: "Predictive Maintenance KPI Design", score: "86/100" },
+                { label: "Industrial Field Safety Awareness", score: "85/100" }
+            ]
         }
     ],
 
-    // 8. Agreements
+    // 7. Agreements
     agreements: [
         {
             id: 1,
+            applicantId: 1,
             agreementCode: "DZ-SH-2026-0812",
             status: "Ready for Electronic Signature",
             intern: "Yacine Benali",
@@ -332,6 +405,7 @@ const siteData = {
         },
         {
             id: 2,
+            applicantId: 2,
             agreementCode: "DZ-SH-2026-0941",
             status: "Awaiting Rectorate Signature",
             intern: "Sarah Kaci",
@@ -339,7 +413,7 @@ const siteData = {
         }
     ],
 
-    // 9. Verification documents
+    // 8. Verification documents
     verificationDocuments: [
         {
             id: 1,
@@ -367,38 +441,17 @@ const siteData = {
         }
     ],
 
-    // 10. Dashboard baseline statistics
-    dashboardStats: [
-        {
-            id: 1,
-            activeOffers: 3,
-            applications: 89,
-            weeklyApplicationsIncrease: 18,
-            interviews: 2,
-            signedConventions: 2
-        }
-    ],
-
-    // 11. Recruitment campaign
+    // 9. Recruitment campaign
     campaign: [
         {
             id: 1,
             title: "2026–2027 PFE Recruitment Campaign",
             deadline: "2026-12-15",
-            message: "High-match shortlisted candidates from USTHB, ESI, Univ. Oran 1, and Univ. Constantine 2 are awaiting your technical evaluation."
+            weeklyApplicationsIncrease: 5
         }
     ],
 
-    // 12. Applicants pipeline statistics
-    applicantsStats: [
-        {
-            id: 1,
-            total: 4,
-            shortlisted: 3
-        }
-    ],
-
-    // 13. Simulated conversations
+    // 10. Simulated conversations
     messages: [
         {
             id: 1,
@@ -471,7 +524,7 @@ const siteData = {
         }
     ],
 
-    // 14. Notifications feed
+    // 11. Notifications feed
     notifications: [
         {
             id: 1,
@@ -503,12 +556,12 @@ const siteData = {
         },
         {
             id: 3,
-            type: "deadline",
+            type: "offer",
             icon: "⏰",
             iconBg: "bg-amber",
             highlight: false,
             title: "Upcoming Application Deadline: 3D Seismic Interpretation (Dec 15, 2026)",
-            message: "42 candidates have applied and 8 are shortlisted. Review remaining dossiers before closing.",
+            message: "3 candidates have applied and 2 are shortlisted or sealed. Review remaining dossiers before closing.",
             time: "2 days ago",
             timeClass: "text-amber",
             actionLabel: "Manage Offers ↗",

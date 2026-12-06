@@ -31,7 +31,7 @@
     </nav>
 
     <div class="user-card">
-      <div class="avatar avatar-md bg-indigo">YB</div>
+      <div class="avatar avatar-md bg-indigo">SH</div>
       <div>
         <p class="user-name">Sonatrach HR</p>
         <p class="user-role">Verified Recruiter</p>
@@ -46,10 +46,10 @@
     <header class="topbar">
       <div>
         <h1>Enterprise Corporate Dossier<span>.</span></h1>
-        <p>Sonatrach Exploration &amp; Production · Central R&amp;D</p>
+        <p id="profile-topbar-sub">Loading company details...</p>
       </div>
       <div class="topbar-right">
-        <div class="city" id="company-city">Algiers</div>
+        <div class="city" id="company-city">Boumerdès</div>
         <a href="create-offer.html" class="btn btn-coral">+ Post Offer</a>
       </div>
     </header>
@@ -62,10 +62,10 @@
         <div class="avatar avatar-lg bg-blue">SH</div>
 
         <div class="profile-info">
-          <h2 id="company-name">Sonatrach (National Hydrocarbon Corporation)</h2>
-          <p class="tagline" id="company-tagline">Leading African Energy Group · Central Research &amp; Development Division</p>
-          <p class="address" id="company-address">Headquarters: Djenane El Malik, Hydra, Algiers · Operational across all 58 Wilayas</p>
-          <span class="badge badge-green" id="company-accreditation">MESRS Official Corporate Partner Accreditation Validated ✓</span>
+          <h2 id="company-name">Loading...</h2>
+          <p class="tagline" id="company-tagline"></p>
+          <p class="address" id="company-address"></p>
+          <span class="badge badge-green" id="company-accreditation">Loading...</span>
         </div>
 
         <button type="button" id="edit-profile-btn" class="btn btn-coral">
@@ -73,7 +73,7 @@
         </button>
       </section>
 
-      <section class="card form-section" id="profile-form-section" style="display: none;">
+      <section class="card form-section" id="profile-form-section" hidden>
         <h2>Edit Company Information</h2>
         <p>Update your company's information.</p>
 
@@ -106,7 +106,7 @@
 
           <div class="form-actions">
             <button type="submit" class="btn btn-coral">Save Changes</button>
-            <button type="button" id="cancel-edit-btn" class="btn">Cancel</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-glass">Cancel</button>
           </div>
 
         </form>
@@ -119,26 +119,22 @@
 
           <div class="box">
             <p class="info-label">COMMERCIAL REGISTRY (CNRC)</p>
-            <p class="info-value" id="company-registry">RC No. 00B0012345 · Algiers Central Registry</p>
+            <p class="info-value" id="company-registry">Loading...</p>
           </div>
 
           <div class="box">
             <p class="info-label">TAX IDENTIFICATION NUMBER (NIF)</p>
-            <p class="info-value" id="company-nif">000016001234567 · Verified Active Compliance</p>
+            <p class="info-value" id="company-nif">Loading...</p>
           </div>
 
           <div class="box">
             <p class="info-label">NATIONAL INTERNSHIP &amp; PFE POLICY</p>
-            <p class="info-text" id="company-policy">
-              Annual hosting of over 1,200 trainees from all 115 Algerian higher education institutions.
-              Full corporate catering, Saharan base accommodation, health insurance, and joint
-              academic mentorship strictly compliant with Executive Decree No. 13-306.
-            </p>
+            <p class="info-text" id="company-policy">Loading...</p>
           </div>
 
           <div class="box">
             <p class="info-label">MESRS TRI-PARTY CONVENTIONS ISSUED</p>
-            <p class="info-big" id="company-conventions">428 Tripartite Conventions Validated in 2026 across Algeria</p>
+            <p class="info-big" id="company-conventions">Loading...</p>
           </div>
         </div>
 
@@ -151,7 +147,7 @@
             + Add Department Lead
           </button>
 
-          <form id="lead-form" class="form-section" style="display: none;">
+          <form id="lead-form" class="form-section" hidden>
 
             <h3>Add Department Lead</h3>
 
@@ -177,7 +173,7 @@
 
             <div class="form-actions">
               <button type="submit" class="btn btn-coral">Add Lead</button>
-              <button type="button" id="cancel-lead-btn" class="btn">Cancel</button>
+              <button type="button" id="cancel-lead-btn" class="btn btn-glass">Cancel</button>
             </div>
 
           </form>

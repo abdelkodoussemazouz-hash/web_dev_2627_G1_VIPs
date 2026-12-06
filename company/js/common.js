@@ -10,6 +10,7 @@ const COMPANY_STORAGE_KEYS = {
   leads: "departmentLeads",
   offers: "offers",
   applicants: "companyApplicants",
+  agreements: "companyAgreements",
   messages: "companyMessages",
   notifications: "companyNotifications",
   verification: "companyVerification"
@@ -120,6 +121,61 @@ function loadApplicants() {
     siteData.applicants = saved;
   }
   return siteData.applicants;
+}
+
+/** Hydrate shared agreements list from localStorage. */
+function loadAgreements() {
+  if (typeof siteData === "undefined") {
+    return [];
+  }
+  const saved = readStorage(COMPANY_STORAGE_KEYS.agreements, null);
+  if (Array.isArray(saved)) {
+    siteData.agreements = saved;
+  }
+  return siteData.agreements;
+}
+
+/** Check whether a candidate stage counts as shortlisted or beyond. */
+function isShortlistedStage(stage) {
+  return stage === "Shortlisted" ||
+    stage === "Interview Scheduled" ||
+    stage === "Convention Sealed" ||
+    stage === "Accepted";
+}
+
+/** Count total and shortlisted/advanced applicants for a given offer ID. */
+function getOfferApplicantCounts(offerId, applicantsList) {
+  const list = Array.isArray(applicantsList) ? applicantsList : loadApplicants();
+  const matching = list.filter(function (app) {
+    return String(app.offerId) === String(offerId);
+  });
+  const shortlisted = matching.filter(function (app) {
+    return isShortlistedStage(app.stage);
+  }).length;
+  return { total: matching.length, shortlisted: shortlisted };
+}
+
+/** Update or create an agreement record when sealing an applicant's convention. */
+function sealAgreementForApplicant(applicant, agreementCode) {
+  const agreements = loadAgreements();
+  const existing = agreements.find(function (ag) {
+    return String(ag.applicantId) === String(applicant.id) || ag.intern === applicant.name;
+  });
+
+  if (existing) {
+    existing.agreementCode = agreementCode;
+    existing.status = "Electronically Sealed";
+  } else {
+    agreements.unshift({
+      id: Date.now(),
+      applicantId: applicant.id,
+      agreementCode: agreementCode,
+      status: "Electronically Sealed",
+      intern: applicant.name,
+      institution: applicant.institution
+    });
+  }
+  writeStorage(COMPANY_STORAGE_KEYS.agreements, agreements);
 }
 
 /** Add a notification entry to localStorage. */
