@@ -24,6 +24,23 @@ function qsAll(selector, root) {
   return Array.from((root || document).querySelectorAll(selector));
 }
 
+/** Compute days remaining from a YYYY-MM-DD deadline string */
+function getDaysLeft(deadlineStr) {
+  if (!deadlineStr) return null;
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  var target = new Date(deadlineStr + "T00:00:00");
+  if (isNaN(target.getTime())) return null;
+  return Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+}
+
+/** Check if an internship offer is expired */
+function isOfferExpired(offer) {
+  if (!offer || !offer.deadline) return false;
+  var days = getDaysLeft(offer.deadline);
+  return days !== null && days < 0;
+}
+
 /** Show a brief toast at the bottom-right of the screen */
 function toast(message, type) {
   type = type || "success";
@@ -53,9 +70,9 @@ function toast(message, type) {
 /* ============================================================
    STATE PERSISTENCE (localStorage)
    Keeps saved internships, applications, notifications,
-   messages, and profile edits in sync across all student pages.
+   and profile edits in sync across all student pages.
    ============================================================ */
-var STORAGE_KEY = "findz_student_state_v1";
+var STORAGE_KEY = "findz_student_state_v7";
 
 function saveState() {
   try {
@@ -64,7 +81,6 @@ function saveState() {
       appliedIds: siteData.internships.filter(function (i) { return i.applied; }).map(function (i) { return i.id; }),
       applications: siteData.applications,
       notifications: siteData.notifications,
-      conversations: siteData.conversations,
       profile: {
         name:        siteData.profile.name,
         headline:    siteData.profile.headline,
@@ -102,9 +118,6 @@ function loadState() {
     if (Array.isArray(state.notifications)) {
       siteData.notifications = state.notifications;
     }
-    if (Array.isArray(state.conversations)) {
-      siteData.conversations = state.conversations;
-    }
     if (state.profile) {
       Object.assign(siteData.profile, state.profile);
     }
@@ -131,7 +144,6 @@ function initMobileMenu() {
     sidebar.classList.toggle("open");
   });
 
-  /* Close sidebar when clicking outside on mobile */
   document.addEventListener("click", function (e) {
     if (sidebar.classList.contains("open") &&
         !sidebar.contains(e.target) &&
@@ -201,7 +213,9 @@ function fillSaved() {
   if (el) el.textContent = saved.length;
 
   qsAll(".saved-row").forEach(function (row, idx) {
-    if (saved[idx] && saved[idx].daysLeft <= 5) {
+    if (!saved[idx]) return;
+    var days = getDaysLeft(saved[idx].deadline);
+    if (days !== null && days <= 5) {
       row.classList.add("urgent");
     }
   });
@@ -217,12 +231,10 @@ function fillNotifications() {
     if (el) el.textContent = val;
   };
 
-  setTxt("#notif-count",            all.length);
-  setTxt("#notif-count-unread",     unread);
-  setTxt("#notif-count-convention", all.filter(function (n) { return n.type === "convention"; }).length);
-  setTxt("#notif-count-interview",  all.filter(function (n) { return n.type === "interview";  }).length);
-  setTxt("#notif-count-offer",      all.filter(function (n) { return n.type === "offer";      }).length);
-  setTxt("#notif-count-academic",   all.filter(function (n) { return n.type === "academic";   }).length);
+  setTxt("#notif-count",             all.length);
+  setTxt("#notif-count-unread",      unread);
+  setTxt("#notif-count-application", all.filter(function (n) { return n.type === "application"; }).length);
+  setTxt("#notif-count-offer",       all.filter(function (n) { return n.type === "offer";       }).length);
 
   var label = qs("#notif-unread-label");
   if (label) {
@@ -241,59 +253,48 @@ function fillNotifications() {
   }
 }
 
-/* ---- 3e. Fill applications.html — column counts ----------- */
-function fillApplicationsCounts() {
-  var cols = { submitted: 0, interviewing: 0, offer: 0, signed: 0 };
-  siteData.applications.forEach(function (a) {
-    if (cols[a.status] !== undefined) cols[a.status]++;
-  });
-  var setCount = function (id, val) {
-    var el = qs(id);
-    if (el) el.textContent = val;
-  };
-  setCount("#count-submitted",    cols.submitted);
-  setCount("#count-interviewing", cols.interviewing);
-  setCount("#count-offer",        cols.offer);
-  setCount("#count-signed",       cols.signed);
-}
-
-/* ---- 3f. Fill dashboard.html — KPI stats, tracker & saved -- */
+/* ---- 3e. Fill dashboard.html — KPI stats, tracker & saved -- */
 function fillDashboard() {
-  var apps         = siteData.applications;
-  var submitted    = apps.filter(function (a) { return a.status === "submitted";    }).length;
-  var interviewing = apps.filter(function (a) { return a.status === "interviewing"; }).length;
-  var offers       = apps.filter(function (a) { return a.status === "offer";        }).length;
-  var signed       = apps.filter(function (a) { return a.status === "signed";       }).length;
+  var apps       = siteData.applications;
+  var submitted  = apps.filter(function (a) { return a.status === "submitted"; }).length;
+  var offers     = apps.filter(function (a) { return a.status === "offer"; }).length;
+  var confirmed  = apps.filter(function (a) { return a.status === "confirmed"; }).length;
 
   var setTxt = function (sel, val) {
     qsAll(sel).forEach(function (el) { el.textContent = val; });
   };
 
   setTxt(".profile-name",       siteData.profile.name);
-  setTxt("#dash-offers-total",  siteData.internships.length);
+  setTxt("#dash-offers-total",  siteData.internships.filter(function (i) { return !isOfferExpired(i); }).length);
   setTxt("#dash-applications",  apps.length);
-  setTxt("#dash-interviews",    interviewing);
+  setTxt("#dash-in-progress",   submitted);
   setTxt("#dash-offers",        offers);
-  setTxt("#dash-signed",        signed);
-  setTxt("#dash-pipeline-label", submitted + " Submitted · " + interviewing + " Interviewing");
+  setTxt("#dash-signed",        confirmed);
+  setTxt("#dash-pipeline-label", submitted + " Submitted · " + confirmed + " Confirmed");
 
-  /* Render top 3 recent applications in Active Applications Tracker */
+  /* Render top 3 active applications in Active Applications Tracker */
   var appsList = qs("#dash-apps-list");
   if (appsList) {
     appsList.innerHTML = "";
-    var priorityOrder = { signed: 0, offer: 1, interviewing: 2, submitted: 3 };
-    var sorted = apps.slice().sort(function (a, b) {
+    var activeApps = apps.filter(function (a) {
+      return a.status !== "rejected" && a.status !== "withdrawn" && a.status !== "expired";
+    });
+    var priorityOrder = { confirmed: 0, offer: 1, submitted: 2 };
+    var sorted = activeApps.slice().sort(function (a, b) {
       return (priorityOrder[a.status] || 9) - (priorityOrder[b.status] || 9);
     }).slice(0, 3);
 
     sorted.forEach(function (app) {
       var offerObj = siteData.internships.find(function (i) { return i.id === app.internshipId; });
-      var borderColors = { signed: "#059669", interviewing: "#2563EB", offer: "#F59E0B", submitted: "#4B51B5" };
+      var borderColors = {
+        confirmed: "#059669",
+        offer: "#F59E0B",
+        submitted: "#4B51B5"
+      };
       var badgeMap = {
-        signed:       { cls: "badge-green",  dot: "green",  text: "Convention Signed ✓" },
-        interviewing: { cls: "badge-indigo", dot: "indigo", text: "Interview " + (app.interviewDate || "") },
-        offer:        { cls: "badge-amber",  dot: "amber",  text: "Offer Ready" },
-        submitted:    { cls: "badge-blue",   dot: "blue",   text: app.statusLabel || "Submitted" }
+        confirmed: { cls: "badge-green", dot: "green", text: "Confirmed ✓" },
+        offer:     { cls: "badge-amber", dot: "amber", text: "Offer Ready" },
+        submitted: { cls: "badge-blue",  dot: "blue",  text: app.substatus || "Submitted" }
       };
       var b = badgeMap[app.status] || badgeMap.submitted;
 
@@ -306,8 +307,8 @@ function fillDashboard() {
 
       var av = document.createElement("div");
       av.className = "company-avatar";
-      av.style.cssText = "background:" + (offerObj ? offerObj.color : "#2563EB") + "; width:42px; height:42px; font-size:14px;";
-      av.textContent = offerObj ? offerObj.avatar : app.company.slice(0, 2).toUpperCase();
+      av.style.cssText = "background:" + (app.color || (offerObj ? offerObj.color : "#2563EB")) + "; width:42px; height:42px; font-size:14px;";
+      av.textContent = app.avatar || (offerObj ? offerObj.avatar : app.company.slice(0, 2).toUpperCase());
 
       var textWrap = document.createElement("div");
       var comp = document.createElement("div");
@@ -342,7 +343,7 @@ function fillDashboard() {
     });
   }
 
-  /* Render Saved Opportunities quick-access box from siteData.internships */
+  /* Render Saved Opportunities quick-access box */
   var savedItems = siteData.internships.filter(function (i) { return i.saved; });
   setTxt("#dash-saved-count", savedItems.length);
 
@@ -375,7 +376,7 @@ function fillDashboard() {
         btn.href = "internship-details.html?id=" + offer.id;
         btn.className = "btn-primary";
         btn.style.cssText = "padding: 7px 14px; font-size: 12px;";
-        btn.textContent = offer.applied ? "View ↗" : "Apply ↗";
+        btn.textContent = offer.applied ? "View ↗" : (isOfferExpired(offer) ? "Closed" : "Apply ↗");
 
         card.append(info, btn);
         savedList.appendChild(card);
@@ -392,12 +393,12 @@ function fillDashboard() {
 var currentInternships = [];
 
 function createInternshipCard(offer) {
+  var expired = isOfferExpired(offer);
   var article = document.createElement("article");
   article.className = "internship-card";
   article.dataset.id = offer.id;
   if (offer.applied) article.classList.add("applied");
 
-  /* Header: avatar + company + title + applied pill */
   var header = document.createElement("div");
   header.className = "internship-card-header";
 
@@ -425,22 +426,24 @@ function createInternshipCard(offer) {
     appliedPill.className = "applied-pill";
     appliedPill.textContent = "Applied ✓";
     header.appendChild(appliedPill);
+  } else if (expired) {
+    var expPill = document.createElement("span");
+    expPill.className = "badge badge-amber";
+    expPill.textContent = "Closed";
+    header.appendChild(expPill);
   }
 
-  /* Meta line */
   var meta = document.createElement("p");
   meta.className = "card-meta";
   meta.textContent =
     "📍 " + offer.location + "  ·  ⏱️ " + offer.duration +
     " Months  ·  🎓 " + offer.level;
 
-  /* Stipend line */
   var stipend = document.createElement("p");
   stipend.className = "card-stipend";
   stipend.textContent =
     "Monthly Stipend: " + offer.stipend.toLocaleString() + " DZD  ·  " + offer.convention;
 
-  /* Tags + actions row */
   var tagsDiv = document.createElement("div");
   tagsDiv.className = "card-tags";
 
@@ -468,7 +471,6 @@ function createInternshipCard(offer) {
   saveBtn.style.cssText = "padding:9px 16px;font-size:13px;";
   saveBtn.textContent = offer.saved ? "♥ Saved" : "♡ Save";
 
-  /* Save / Unsave toggle + persist to localStorage */
   saveBtn.addEventListener("click", function () {
     offer.saved = !offer.saved;
     saveState();
@@ -486,13 +488,11 @@ function createInternshipCard(offer) {
   return article;
 }
 
-/** Render all items in currentInternships into #internship-list */
 function renderInternships() {
   var container = qs("#internship-list");
   if (!container) return;
   container.innerHTML = "";
 
-  /* Always update counter & average stipend, even when 0 results */
   fillInternshipsStatic(currentInternships);
 
   if (currentInternships.length === 0) {
@@ -545,7 +545,6 @@ function createNotifRow(notif) {
 
   info.append(title, body, timeEl);
 
-  /* Click row to mark single notification as read */
   row.addEventListener("click", function (e) {
     if (e.target.closest("button")) return;
     if (!notif.read) {
@@ -609,7 +608,10 @@ function createSavedRow(offer) {
   var row = document.createElement("div");
   row.className = "saved-row";
   row.dataset.id = offer.id;
-  if (offer.daysLeft <= 5) row.classList.add("urgent");
+
+  var days = getDaysLeft(offer.deadline);
+  var expired = isOfferExpired(offer);
+  if (days !== null && days <= 5) row.classList.add("urgent");
 
   var avatarEl = document.createElement("div");
   avatarEl.className = "company-avatar";
@@ -625,14 +627,18 @@ function createSavedRow(offer) {
 
   var offerEl = document.createElement("div");
   offerEl.className = "saved-offer text-accent";
-  offerEl.textContent = "PFE · " + offer.stipend.toLocaleString() + " DZD/month";
+  offerEl.textContent = "Internship · " + offer.stipend.toLocaleString() + " DZD/month";
 
   var deadlineEl = document.createElement("div");
   deadlineEl.className = "saved-deadline";
-  var urgentStyle = offer.daysLeft <= 5 ? "style='color:#F5B69E;'" : "";
-  deadlineEl.innerHTML =
-    "📍 " + offer.wilaya + " &nbsp;·&nbsp; ⏰ Deadline: " +
-    "<strong " + urgentStyle + ">" + offer.daysLeft + " Days Left</strong>";
+  if (expired) {
+    deadlineEl.innerHTML = "📍 " + offer.wilaya + " &nbsp;·&nbsp; <strong style='color:#FBBF24;'>Expired (" + offer.deadline + ")</strong>";
+  } else {
+    var urgentStyle = (days !== null && days <= 5) ? "style='color:#F5B69E;'" : "";
+    deadlineEl.innerHTML =
+      "📍 " + offer.wilaya + " &nbsp;·&nbsp; ⏰ Deadline: " +
+      "<strong " + urgentStyle + ">" + (days !== null ? days + " Days Left" : offer.deadline) + "</strong>";
+  }
 
   info.append(companyEl, offerEl, deadlineEl);
 
@@ -643,7 +649,7 @@ function createSavedRow(offer) {
   applyBtn.href = "internship-details.html?id=" + offer.id;
   applyBtn.className = "btn-primary";
   applyBtn.style.cssText = "padding:11px 20px;font-size:13px;";
-  applyBtn.textContent = offer.applied ? "View Details ↗" : "Apply Now ↗";
+  applyBtn.textContent = offer.applied ? "View Details ↗" : (expired ? "Closed" : "Apply Now ↗");
 
   var removeBtn = document.createElement("button");
   removeBtn.type = "button";
@@ -653,7 +659,6 @@ function createSavedRow(offer) {
   removeBtn.setAttribute("aria-label", "Remove from saved");
   removeBtn.textContent = "✕";
 
-  /* Remove from saved list + persist to localStorage */
   removeBtn.addEventListener("click", function () {
     offer.saved = false;
     saveState();
@@ -698,217 +703,424 @@ function updateSavedCount() {
   if (el) el.textContent = count;
 }
 
-/* ---- 4d. applications.html — render Kanban cards ----------- */
+/* ============================================================
+   4d. applications.html — 4-Column Kanban + Closed + Details Modal
+   Columns:
+     1. submitted (Received, Under HR Review, Technical Screening, Shortlisted)
+     2. offer (Offer Received)
+     3. convention_in_progress (Accepted, awaiting convention validation)
+     4. confirmed (Offer accepted AND convention validated)
+   Closed statuses: rejected, withdrawn, expired
+   ============================================================ */
+var appFilterStatus = "all";
+var appSearchQuery  = "";
+var appSortBy       = "newest";
+
+function isClosedStatus(status) {
+  return status === "rejected" || status === "withdrawn" || status === "expired";
+}
+
+function openApplicationDetailModal(app) {
+  if (qs("#app-detail-modal")) qs("#app-detail-modal").remove();
+
+  var overlay = document.createElement("div");
+  overlay.id = "app-detail-modal";
+  Object.assign(overlay.style, {
+    position:"fixed", inset:"0", background:"rgba(10,12,20,.78)",
+    backdropFilter:"blur(6px)", display:"flex", alignItems:"center",
+    justifyContent:"center", zIndex:"8888", opacity:"0", transition:"opacity .25s ease",
+    padding:"16px"
+  });
+
+  var modal = document.createElement("div");
+  Object.assign(modal.style, {
+    background:"rgba(22,27,45,.98)", border:"1.5px solid rgba(255,255,255,.14)",
+    borderRadius:"22px", padding:"32px", width:"560px", maxWidth:"100%",
+    maxHeight:"88vh", overflowY:"auto", color:"#fff", fontFamily:"inherit",
+    boxShadow:"0 24px 64px rgba(0,0,0,.55)"
+  });
+
+  var timelineHtml = "";
+  if (Array.isArray(app.timeline) && app.timeline.length > 0) {
+    timelineHtml = app.timeline.map(function (step) {
+      return "<div style='display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;'>" +
+        "<span style='width:10px;height:10px;border-radius:50%;background:#F5B69E;margin-top:5px;flex-shrink:0;'></span>" +
+        "<div><div style='font-size:13px;font-weight:700;color:#fff;'>" + step.label + "</div>" +
+        "<div style='font-size:11.5px;color:#94A3B8;'>" + step.date + "</div></div></div>";
+    }).join("");
+  }
+
+  var cvHtml = app.cvVersion
+    ? "<p style='font-size:13px;color:#CBD5E1;'><strong>Submitted CV:</strong> " + app.cvVersion + " (<a href='cv.html' style='color:#F5B69E;text-decoration:underline;'>View CV Builder</a>)</p>"
+    : "";
+
+  var convHtml = "";
+  if (app.status === "confirmed") {
+    convHtml = "<div style='margin-top:12px;padding:12px 14px;background:rgba(5,150,105,.12);border:1px solid rgba(5,150,105,.4);border-radius:12px;font-size:13px;'>" +
+      "<strong style='color:#48A886;'>Convention Status:</strong> #" + (app.conventionRef || "N/A") +
+      (app.conventionStatus ? "<br><span style='color:#CBD5E1;'>" + app.conventionStatus + "</span>" : "") + "</div>";
+  }
+
+  var offerModalBtns = app.status === "offer"
+    ? "<button type='button' id='modal-accept-offer' class='btn-primary' style='padding:10px 18px;font-size:13px;'>Accept Offer ✓</button>" +
+      "<button type='button' id='modal-decline-offer' class='btn-ghost' style='padding:10px 18px;font-size:13px;color:#FB7185;'>Decline Offer</button>"
+    : "";
+
+  modal.innerHTML =
+    "<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;'>" +
+      "<div>" +
+        "<div style='font-size:12px;font-weight:800;color:#F5B69E;text-transform:uppercase;letter-spacing:.8px;'>" + app.company + "</div>" +
+        "<h2 style='font-size:20px;font-weight:800;margin-top:4px;'>" + app.offer + "</h2>" +
+      "</div>" +
+      "<button type='button' id='close-app-modal' class='btn-ghost' style='padding:6px 12px;font-size:14px;'>✕</button>" +
+    "</div>" +
+    "<div style='background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:13px;line-height:1.7;'>" +
+      "<div><strong>Status:</strong> " + (app.substatus || app.status) + "</div>" +
+      "<div><strong>Location:</strong> " + app.location + " · <strong>Compensation:</strong> " + app.stipend.toLocaleString() + " DZD/month</div>" +
+      "<div><strong>Submitted on:</strong> " + (app.submittedDate || "—") + (app.deadline ? " · <strong>Deadline:</strong> " + app.deadline : "") + "</div>" +
+      cvHtml +
+    "</div>" +
+    convHtml +
+    "<div style='margin-top:18px;margin-bottom:18px;'>" +
+      "<div style='font-size:12px;font-weight:800;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;'>Next Steps</div>" +
+      "<p style='font-size:13.5px;color:#CBD5E1;line-height:1.6;background:rgba(245,182,158,.08);border:1px solid rgba(245,182,158,.25);border-radius:12px;padding:12px 14px;'>" +
+        (app.nextStep || "Monitor your notifications for updates from the host company.") +
+      "</p>" +
+    "</div>" +
+    "<div>" +
+      "<div style='font-size:12px;font-weight:800;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;'>Chronological Timeline</div>" +
+      timelineHtml +
+    "</div>" +
+    "<div style='display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;'>" +
+      offerModalBtns +
+      "<a href='internship-details.html?id=" + app.internshipId + "' class='btn-ghost' style='padding:10px 18px;font-size:13px;'>View Internship Offer ↗</a>" +
+      "<button type='button' id='close-app-modal-2' class='btn-ghost' style='padding:10px 18px;font-size:13px;'>Close</button>" +
+    "</div>";
+
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+  requestAnimationFrame(function () { overlay.style.opacity = "1"; });
+
+  function closeAppModal() {
+    overlay.style.opacity = "0";
+    setTimeout(function () { overlay.remove(); }, 250);
+  }
+  qs("#close-app-modal").addEventListener("click", closeAppModal);
+  qs("#close-app-modal-2").addEventListener("click", closeAppModal);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeAppModal(); });
+
+  var modalAccept = qs("#modal-accept-offer");
+  if (modalAccept) {
+    modalAccept.addEventListener("click", function () {
+      var todayStr = new Date().toISOString().slice(0, 10);
+      app.status = "confirmed";
+      app.substatus = "Offer Accepted";
+      app.badgeClass = "badge-green";
+      app.dotClass = "green";
+      app.conventionRef = "Pending Validation";
+      app.conventionStatus = "Awaiting Convention PDF Upload";
+      app.nextStep = "You accepted this offer! Your convention PDF will appear for download once uploaded.";
+      app.timeline = app.timeline || [];
+      app.timeline.push({ date: todayStr, label: "Offer Accepted & Confirmed by Student" });
+      saveState();
+      closeAppModal();
+      renderApplications();
+      toast("Offer accepted & confirmed!", "success");
+    });
+  }
+
+  var modalDecline = qs("#modal-decline-offer");
+  if (modalDecline) {
+    modalDecline.addEventListener("click", function () {
+      if (window.confirm("Decline this offer from " + app.company + "? This cannot be undone.")) {
+        var todayStr = new Date().toISOString().slice(0, 10);
+        app.status = "withdrawn";
+        app.substatus = "Withdrawn (Declined)";
+        app.badgeClass = "badge-peach";
+        app.dotClass = "peach";
+        app.nextStep = "You declined this offer. You can browse other open internships.";
+        app.timeline = app.timeline || [];
+        app.timeline.push({ date: todayStr, label: "Offer Declined by Student" });
+        saveState();
+        closeAppModal();
+        renderApplications();
+        toast("Offer declined and moved to Closed.", "info");
+      }
+    });
+  }
+}
+
 function createAppCard(app) {
   var card = document.createElement("div");
   card.className = "app-card";
   card.dataset.id = app.id;
-  if (app.status === "signed") card.classList.add("accepted");
+  if (app.status === "confirmed") card.classList.add("accepted");
 
-  if (app.status === "signed") {
-    var row = document.createElement("div");
-    row.className = "flex items-center gap-12 mb-8";
+  /* ZONE 1 (Left): Avatar + Company + Internship Title + Status Badge */
+  var main = document.createElement("div");
+  main.className = "app-card-main";
 
-    var check = document.createElement("div");
-    check.style.cssText =
-      "width:36px;height:36px;border-radius:50%;background:#059669;" +
-      "display:flex;align-items:center;justify-content:center;" +
-      "font-size:16px;font-weight:900;color:#fff;flex-shrink:0;";
-    check.textContent = "✓";
+  var av = document.createElement("div");
+  av.className = "company-avatar";
+  av.style.cssText = "background:" + (app.color || "#2563EB") + "; width:46px; height:46px; font-size:14px;";
+  av.textContent = app.avatar || app.company.slice(0, 2).toUpperCase();
 
-    var nameBlock = document.createElement("div");
-    var cn = document.createElement("div"); cn.className = "app-company"; cn.textContent = app.company;
-    var on = document.createElement("div"); on.className = "app-offer text-accent"; on.textContent = app.offer;
-    nameBlock.append(cn, on);
+  var titles = document.createElement("div");
+  titles.className = "app-card-titles";
 
-    row.append(check, nameBlock);
-    card.appendChild(row);
-  } else {
-    var companyEl = document.createElement("div");
-    companyEl.className = "app-company";
-    companyEl.textContent = app.company;
+  var companyEl = document.createElement("div");
+  companyEl.className = "app-company";
+  companyEl.textContent = app.company;
 
-    var offerEl = document.createElement("div");
-    offerEl.className = "app-offer text-accent";
-    offerEl.textContent = app.offer;
+  var offerEl = document.createElement("div");
+  offerEl.className = "app-offer text-accent";
+  offerEl.textContent = app.offer;
 
-    card.append(companyEl, offerEl);
-  }
+  var badge = document.createElement("span");
+  badge.className = "badge " + (app.badgeClass || "badge-blue") + " mt-4";
+  badge.style.alignSelf = "flex-start";
+  var dot = document.createElement("span");
+  dot.className = "badge-dot " + (app.dotClass || "blue");
+  badge.append(dot, document.createTextNode(app.substatus || app.status));
+
+  titles.append(companyEl, offerEl, badge);
+  main.append(av, titles);
+
+  /* ZONE 2 (Middle): Location, Stipend, Submission Date, Deadline / Convention Info */
+  var metaGroup = document.createElement("div");
+  metaGroup.className = "app-card-meta-group";
 
   var metaEl = document.createElement("div");
   metaEl.className = "app-meta";
-  metaEl.textContent = app.location + " · " + app.stipend.toLocaleString() + " DZD";
-  card.appendChild(metaEl);
+  metaEl.textContent = "📍 " + app.location + " · " + app.stipend.toLocaleString() + " DZD/month";
+  metaGroup.appendChild(metaEl);
 
-  if (app.status === "submitted") {
-    var dateEl = document.createElement("div");
-    dateEl.className = "app-date";
-    dateEl.textContent = app.submittedDaysAgo === 0 ? "Submitted today" : "Submitted " + app.submittedDaysAgo + " days ago";
-    card.appendChild(dateEl);
+  var dateEl = document.createElement("div");
+  dateEl.className = "app-date";
+  dateEl.textContent = "Submitted: " + (app.submittedDate || "—");
+  metaGroup.appendChild(dateEl);
 
-    var badge = document.createElement("span");
-    badge.className = "badge " + (app.badgeClass || "badge-blue") + " mt-8";
-    var dot = document.createElement("span");
-    dot.className = "badge-dot " + (app.dotClass || "blue");
-    badge.append(dot, document.createTextNode(app.statusLabel || "Under Review"));
-    card.appendChild(badge);
+  if (app.deadline && app.status !== "confirmed") {
+    var dlEl = document.createElement("div");
+    dlEl.className = "app-meta";
+    dlEl.style.color = "#F5B69E";
+    dlEl.textContent = "Deadline: " + app.deadline;
+    metaGroup.appendChild(dlEl);
+  }
 
-    var viewBtn = document.createElement("a");
-    viewBtn.href = "internship-details.html?id=" + app.internshipId;
-    viewBtn.className = "btn-ghost mt-8 w-full";
-    viewBtn.style.cssText = "padding:9px;font-size:12px;text-align:center;display:block;";
-    viewBtn.textContent = "View Details";
-    card.appendChild(viewBtn);
+  if (app.status === "confirmed") {
+    var convMeta = document.createElement("div");
+    convMeta.className = "app-date text-green-l font-700";
+    convMeta.textContent = "Convention #" + (app.conventionRef || "Validated") +
+      (app.conventionStatus ? " · " + app.conventionStatus : "");
+    metaGroup.appendChild(convMeta);
+  }
 
-  } else if (app.status === "interviewing") {
-    var interviewEl = document.createElement("div");
-    interviewEl.className = "app-interview-time";
-    interviewEl.textContent = "📅 " + app.interviewDate;
-    card.appendChild(interviewEl);
+  /* ZONE 3 (Right): Inline Action Buttons */
+  var actions = document.createElement("div");
+  actions.className = "app-card-actions";
 
-    var joinBtn = document.createElement("a");
-    joinBtn.href = "#";
-    joinBtn.className = "btn-primary mt-8 w-full";
-    joinBtn.style.cssText = "padding:11px;font-size:13px;border-radius:21px;text-align:center;display:block;";
-    joinBtn.textContent = "Join Video Room ↗";
-    joinBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      toast("Connecting to video interview room…", "info");
+  if (app.status === "offer") {
+    var reviewBtn = document.createElement("button");
+    reviewBtn.type = "button";
+    reviewBtn.className = "btn-ghost";
+    reviewBtn.style.cssText = "padding:9px 16px;font-size:12.5px;";
+    reviewBtn.textContent = "Review Offer";
+    reviewBtn.addEventListener("click", function () { openApplicationDetailModal(app); });
+
+    var acceptBtn = document.createElement("button");
+    acceptBtn.type = "button";
+    acceptBtn.className = "btn-primary";
+    acceptBtn.style.cssText = "padding:9px 18px;font-size:12.5px;";
+    acceptBtn.textContent = "Accept Offer ✓";
+    acceptBtn.addEventListener("click", function () {
+      var todayStr = new Date().toISOString().slice(0, 10);
+      app.status = "confirmed";
+      app.substatus = "Offer Accepted";
+      app.badgeClass = "badge-green";
+      app.dotClass = "green";
+      app.conventionRef = "Pending Validation";
+      app.conventionStatus = "Awaiting Convention PDF Upload";
+      app.nextStep = "You accepted this offer! Your convention PDF will appear for download once uploaded.";
+      app.timeline = app.timeline || [];
+      app.timeline.push({ date: todayStr, label: "Offer Accepted & Confirmed by Student" });
+      saveState();
+      renderApplications();
+      toast("Offer accepted & confirmed!", "success");
     });
-    card.appendChild(joinBtn);
-
-  } else if (app.status === "offer") {
-    var readyEl = document.createElement("div");
-    readyEl.className = "app-date font-700";
-    readyEl.style.color = "#48A886";
-    readyEl.textContent = "Official Letter Ready";
-    card.appendChild(readyEl);
-
-    var expiresEl = document.createElement("div");
-    expiresEl.className = "app-date";
-    expiresEl.textContent = "Expires in " + app.expiresInDays + " days";
-    card.appendChild(expiresEl);
-
-    var reviewBtn = document.createElement("a");
-    reviewBtn.href = "#";
-    reviewBtn.className = "btn-primary mt-8 w-full";
-    reviewBtn.style.cssText = "padding:11px;font-size:13px;border-radius:21px;text-align:center;display:block;";
-    reviewBtn.textContent = "Review Offer Letter ↗";
-    reviewBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      toast("Opening official offer letter…", "info");
-    });
-    card.appendChild(reviewBtn);
 
     var declineBtn = document.createElement("button");
     declineBtn.type = "button";
-    declineBtn.className = "btn-ghost mt-8 w-full";
-    declineBtn.style.cssText = "padding:10px;font-size:12px;";
-    declineBtn.textContent = "Decline Politely";
+    declineBtn.className = "btn-ghost";
+    declineBtn.style.cssText = "padding:9px 14px;font-size:12.5px;color:#FB7185;";
+    declineBtn.textContent = "Decline";
     declineBtn.addEventListener("click", function () {
-      if (window.confirm("Decline this offer? This cannot be undone.")) {
-        siteData.applications = siteData.applications.filter(function (a) { return a.id !== app.id; });
+      if (window.confirm("Decline this offer from " + app.company + "? This cannot be undone.")) {
+        var todayStr = new Date().toISOString().slice(0, 10);
+        app.status = "withdrawn";
+        app.substatus = "Withdrawn (Declined)";
+        app.badgeClass = "badge-peach";
+        app.dotClass = "peach";
+        app.nextStep = "You declined this offer. You can browse other open internships.";
+        app.timeline = app.timeline || [];
+        app.timeline.push({ date: todayStr, label: "Offer Declined by Student" });
         saveState();
         renderApplications();
-        toast("Offer declined. The company has been notified.", "info");
+        toast("Offer declined and moved to Closed.", "info");
       }
     });
-    card.appendChild(declineBtn);
 
-  } else if (app.status === "signed") {
-    var refEl = document.createElement("div");
-    refEl.className = "app-date text-green-l font-700";
-    refEl.textContent = "Convention #" + app.conventionRef;
-    card.appendChild(refEl);
+    actions.append(reviewBtn, acceptBtn, declineBtn);
 
-    var certEl = document.createElement("div");
-    certEl.className = "data-value";
-    certEl.style.fontSize = "12px";
-    certEl.textContent = "Rectorate Certified ✓";
-    card.appendChild(certEl);
-
-    var dlBtn = document.createElement("a");
-    dlBtn.href = "#";
-    dlBtn.className = "btn-primary mt-12 w-full";
-    dlBtn.style.cssText = "padding:12px;font-size:13px;border-radius:22px;text-align:center;display:block;";
-    dlBtn.textContent = "Download Certified PDF ↗";
-    dlBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      toast("Downloading Convention #" + app.conventionRef + ".pdf…", "success");
-    });
-    card.appendChild(dlBtn);
-
-    var contractBtn = document.createElement("button");
-    contractBtn.type = "button";
-    contractBtn.className = "btn-ghost mt-8 w-full";
-    contractBtn.style.cssText = "padding:10px;font-size:12px;";
-    contractBtn.textContent = "View Contract Details";
-    contractBtn.addEventListener("click", function () {
-      var details = card.querySelector(".contract-details");
-      if (details) {
-        details.style.display = details.style.display === "none" ? "block" : "none";
-        contractBtn.textContent =
-          details.style.display === "none" ? "View Contract Details" : "Hide Contract Details";
-        return;
-      }
-      var d = document.createElement("div");
-      d.className = "contract-details";
-      Object.assign(d.style, {
-        marginTop: "12px", padding: "14px 16px",
-        background: "rgba(5,150,105,.1)", borderRadius: "10px",
-        fontSize: "13px", lineHeight: "1.7", color: "#D1D5DB"
+  } else if (app.status === "confirmed") {
+    if (app.conventionDoc) {
+      var dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "btn-primary";
+      dlBtn.style.cssText = "padding:9px 18px;font-size:12.5px;";
+      dlBtn.textContent = "Download Convention PDF ↗";
+      dlBtn.addEventListener("click", function () {
+        toast("Downloading " + app.conventionDoc + "…", "success");
       });
-      d.innerHTML =
-        "<strong style='color:#fff;'>Convention #" + app.conventionRef + "</strong><br>" +
-        "Duration: 6 months (Feb – Jul 2026)<br>" +
-        "Stipend: " + app.stipend.toLocaleString() + " DZD/month<br>" +
-        "Supervisor: Dr. Amine Taleb<br>" +
-        "Location: " + app.location + "<br>" +
-        "Status: <span style='color:#48A886;font-weight:700;'>Signed & Rectorate Certified ✓</span>";
-      card.appendChild(d);
-      contractBtn.textContent = "Hide Contract Details";
-    });
-    card.appendChild(contractBtn);
+      actions.appendChild(dlBtn);
+    }
+
+    var detailsBtn2 = document.createElement("button");
+    detailsBtn2.type = "button";
+    detailsBtn2.className = "btn-ghost";
+    detailsBtn2.style.cssText = "padding:9px 16px;font-size:12.5px;";
+    detailsBtn2.textContent = "Details & Timeline";
+    detailsBtn2.addEventListener("click", function () { openApplicationDetailModal(app); });
+    actions.appendChild(detailsBtn2);
+
+  } else {
+    var viewBtn = document.createElement("button");
+    viewBtn.type = "button";
+    viewBtn.className = "btn-ghost";
+    viewBtn.style.cssText = "padding:9px 16px;font-size:12.5px;";
+    viewBtn.textContent = "Details & Timeline";
+    viewBtn.addEventListener("click", function () { openApplicationDetailModal(app); });
+    actions.appendChild(viewBtn);
   }
 
+  card.append(main, metaGroup, actions);
   return card;
 }
 
 function renderApplications() {
   var cols = {
-    submitted:   qs("#col-submitted"),
-    interviewing:qs("#col-interviewing"),
-    offer:       qs("#col-offer"),
-    signed:      qs("#col-signed")
+    submitted: qs("#col-submitted"),
+    offer:     qs("#col-offer"),
+    confirmed: qs("#col-confirmed"),
+    closed:    qs("#col-closed")
   };
+  var board = qs("#kanban-board");
+  if (!board) return;
 
-  Object.values(cols).forEach(function (col) {
+  /* 1. Compute global stats from siteData.applications */
+  var allApps   = siteData.applications;
+  var total     = allApps.length;
+  var inProg    = allApps.filter(function (a) { return a.status === "submitted"; }).length;
+  var offersCnt = allApps.filter(function (a) { return a.status === "offer"; }).length;
+  var confCnt   = allApps.filter(function (a) { return a.status === "confirmed"; }).length;
+  var closedCnt = allApps.filter(function (a) { return isClosedStatus(a.status); }).length;
+
+  var setTxt = function (id, val) { var el = qs(id); if (el) el.textContent = val; };
+  setTxt("#stat-total",        total);
+  setTxt("#stat-progress",     inProg);
+  setTxt("#stat-offers",       offersCnt);
+  setTxt("#stat-confirmed",    confCnt);
+  setTxt("#count-closed-pill", closedCnt);
+
+  /* 2. Filter & Sort */
+  var q = appSearchQuery.trim().toLowerCase();
+  var filtered = allApps.filter(function (app) {
+    var matchSearch = !q || (app.company + " " + app.offer + " " + (app.substatus || "")).toLowerCase().includes(q);
+    if (!matchSearch) return false;
+    if (appFilterStatus === "all")    return true;
+    if (appFilterStatus === "closed") return isClosedStatus(app.status);
+    return app.status === appFilterStatus;
+  });
+
+  filtered.sort(function (a, b) {
+    if (appSortBy === "company") return a.company.localeCompare(b.company);
+    var da = a.submittedDate || "";
+    var db = b.submittedDate || "";
+    if (appSortBy === "oldest") return da.localeCompare(db);
+    return db.localeCompare(da);
+  });
+
+  /* 3. Populate horizontal stage bands (show all on "all", or only the selected one) */
+  var isSingle = appFilterStatus !== "all";
+
+  Object.keys(cols).forEach(function (key) {
+    var col = cols[key];
     if (!col) return;
+    col.style.display = (!isSingle || key === appFilterStatus) ? "" : "none";
     var area = col.querySelector(".kanban-cards");
     if (area) area.innerHTML = "";
   });
 
-  siteData.applications.forEach(function (app) {
-    var col = cols[app.status];
+  var colCounts = { submitted: 0, offer: 0, confirmed: 0, closed: 0 };
+
+  filtered.forEach(function (app) {
+    var bucket = isClosedStatus(app.status) ? "closed" : app.status;
+    var col = cols[bucket];
     if (!col) return;
     var area = col.querySelector(".kanban-cards");
-    if (area) area.appendChild(createAppCard(app));
+    if (area) {
+      area.appendChild(createAppCard(app));
+      colCounts[bucket]++;
+    }
   });
 
-  /* Show clean empty-state in any column with 0 cards */
-  Object.values(cols).forEach(function (col) {
-    if (!col) return;
+  Object.keys(cols).forEach(function (key) {
+    var col = cols[key];
+    if (!col || col.style.display === "none") return;
     var area = col.querySelector(".kanban-cards");
     if (area && area.children.length === 0) {
       var empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.style.padding = "20px 14px";
+      empty.style.padding = "18px 16px";
       empty.textContent = "No applications in this stage.";
       area.appendChild(empty);
     }
   });
 
-  fillApplicationsCounts();
+  setTxt("#count-submitted", colCounts.submitted);
+  setTxt("#count-offer",     colCounts.offer);
+  setTxt("#count-confirmed", colCounts.confirmed);
+  setTxt("#count-closed",    colCounts.closed);
+}
+
+function initApplicationsControls() {
+  var searchInp = qs("#app-search");
+  var sortSel   = qs("#app-sort");
+  var pills     = qsAll(".app-filter-pill");
+
+  if (searchInp) {
+    searchInp.addEventListener("input", function () {
+      appSearchQuery = searchInp.value;
+      renderApplications();
+    });
+  }
+
+  if (sortSel) {
+    sortSel.addEventListener("change", function () {
+      appSortBy = sortSel.value;
+      renderApplications();
+    });
+  }
+
+  pills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      pills.forEach(function (p) { p.classList.remove("btn-primary"); p.classList.add("btn-ghost"); });
+      pill.classList.remove("btn-ghost");
+      pill.classList.add("btn-primary");
+      appFilterStatus = pill.dataset.status || "all";
+      renderApplications();
+    });
+  });
 }
 
 /* ============================================================
@@ -978,19 +1190,17 @@ function initInternshipFilters() {
     });
   }
 
-  /* Expose so headerSearch can trigger combined filter */
   window._applyInternshipFilters = applyFilters;
 }
 
-/* ---- Header search (all pages) ----------------------------- */
+/* ---- Header search (other pages) --------------------------- */
 function initHeaderSearch() {
   var searchInput = qs(".header-search");
-  if (!searchInput) return;
+  if (!searchInput || searchInput.id === "app-search") return;
 
   searchInput.addEventListener("input", function () {
     var query = searchInput.value.trim().toLowerCase();
 
-    /* On internships page — sync with filterSearch and apply all filters */
     if (qs("#internship-list")) {
       var filterSearch = qs(".filter-search");
       if (filterSearch) filterSearch.value = searchInput.value;
@@ -1000,16 +1210,7 @@ function initHeaderSearch() {
       return;
     }
 
-    /* On messages page — sync with contact search */
-    var contactSearch = qs("#contact-search");
-    if (contactSearch) {
-      contactSearch.value = searchInput.value;
-      contactSearch.dispatchEvent(new Event("input"));
-      return;
-    }
-
-    /* On other pages — filter visible rows/cards */
-    qsAll(".saved-row, .app-card").forEach(function (el) {
+    qsAll(".saved-row").forEach(function (el) {
       el.style.display = !query || el.textContent.toLowerCase().includes(query) ? "" : "none";
     });
   });
@@ -1047,7 +1248,9 @@ function initNotifFilters() {
   }
 }
 
-/* ---- Internship Details page (dynamic ?id=X + apply/save) -- */
+/* ============================================================
+   INTERNSHIP DETAILS PAGE (internship-details.html)
+   ============================================================ */
 function initInternshipDetails() {
   var params = new URLSearchParams(window.location.search);
   var idParam = parseInt(params.get("id"), 10);
@@ -1058,35 +1261,42 @@ function initInternshipDetails() {
     var el = qs(id);
     if (el) el.textContent = val;
   };
+  var hideIfEmpty = function (boxId, hasValue) {
+    var box = qs(boxId);
+    if (box) box.style.display = hasValue ? "" : "none";
+  };
 
-  setTxt("#detail-header-sub",     offer.company + " · " + offer.sector);
-  setTxt("#detail-header-loc",     offer.wilaya);
-  setTxt("#detail-company",        offer.company);
-  setTxt("#detail-lab",            offer.lab || offer.location);
-  setTxt("#detail-title",          offer.title);
-  setTxt("#detail-location",       "📍 Location: " + offer.location);
-  setTxt("#detail-stipend",        "Monthly Compensation: " + offer.stipend.toLocaleString() + " DZD · " + offer.convention);
-  setTxt("#detail-description",    offer.description);
-  setTxt("#detail-level",          offer.level);
-  setTxt("#detail-duration",       offer.duration + " Months");
-  setTxt("#detail-wilaya",         offer.wilaya);
-  setTxt("#detail-deadline",       offer.deadline + " (" + offer.daysLeft + " days left)");
-  setTxt("#detail-match",          (offer.matchScore || 92) + "% Algorithmic Match");
-  setTxt("#detail-mentor-name",    offer.mentorName || "Dr. Amine Taleb");
-  setTxt("#detail-mentor-role",    offer.mentorRole || "Research Supervisor");
-  setTxt("#detail-mentor-response",offer.mentorResponse || "Usually responds within 1 day");
+  setTxt("#detail-header-sub", offer.company + (offer.sector ? " · " + offer.sector : ""));
+  setTxt("#detail-header-loc", offer.wilaya || offer.location || "Algeria");
+  setTxt("#detail-company",    offer.company);
+  setTxt("#detail-department", offer.department || "");
+  hideIfEmpty("#detail-department", !!offer.department);
+
+  setTxt("#detail-title",    offer.title);
+  setTxt("#detail-location", offer.location ? "📍 Location: " + offer.location : "");
+  hideIfEmpty("#detail-location", !!offer.location);
+
+  var stipParts = [];
+  if (offer.stipend) stipParts.push("Monthly Compensation: " + offer.stipend.toLocaleString() + " DZD");
+  if (offer.convention) stipParts.push(offer.convention);
+  setTxt("#detail-stipend", stipParts.join(" · "));
+  hideIfEmpty("#detail-stipend", stipParts.length > 0);
 
   var av = qs("#detail-avatar");
   if (av) {
     av.textContent = offer.avatar;
     av.style.background = offer.color;
   }
-  var mav = qs("#detail-mentor-avatar");
-  if (mav) mav.textContent = offer.mentorAvatar || "AT";
 
-  /* Deliverables list */
+  /* About the Mission */
+  setTxt("#detail-description", offer.description || "");
+  hideIfEmpty("#section-about", !!offer.description);
+
+  /* Responsibilities & Tasks */
   var delivList = qs("#detail-deliverables");
-  if (delivList && Array.isArray(offer.deliverables)) {
+  var hasDeliverables = Array.isArray(offer.deliverables) && offer.deliverables.length > 0;
+  hideIfEmpty("#section-responsibilities", hasDeliverables);
+  if (delivList && hasDeliverables) {
     delivList.innerHTML = "";
     offer.deliverables.forEach(function (item) {
       var li = document.createElement("li");
@@ -1097,21 +1307,122 @@ function initInternshipDetails() {
     });
   }
 
-  /* Skills badges */
+  /* What You Will Learn */
+  var learnList = qs("#detail-learn");
+  var hasLearn = Array.isArray(offer.whatYouWillLearn) && offer.whatYouWillLearn.length > 0;
+  hideIfEmpty("#section-learn", hasLearn);
+  if (learnList && hasLearn) {
+    learnList.innerHTML = "";
+    offer.whatYouWillLearn.forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "cv-bullet";
+      li.style.cssText = "font-size:14px; color:#CBD5E1;";
+      li.textContent = item;
+      learnList.appendChild(li);
+    });
+  }
+
+  /* Required Skills */
   var skillsBox = qs("#detail-skills");
-  if (skillsBox) {
+  var hasSkills = Array.isArray(offer.skills) && offer.skills.length > 0;
+  hideIfEmpty("#section-skills", hasSkills);
+  if (skillsBox && hasSkills) {
     skillsBox.innerHTML = "";
     offer.skills.forEach(function (skill, idx) {
       var badge = document.createElement("span");
-      badge.className = "badge " + (offer.badgeClasses[idx] || "badge-indigo");
+      badge.className = "badge " + ((offer.badgeClasses && offer.badgeClasses[idx]) || "badge-indigo");
       var dot = document.createElement("span");
-      dot.className = "badge-dot " + (offer.dotClasses[idx] || "indigo");
+      dot.className = "badge-dot " + ((offer.dotClasses && offer.dotClasses[idx]) || "indigo");
       badge.append(dot, document.createTextNode(skill));
       skillsBox.appendChild(badge);
     });
   }
 
-  /* Save button */
+  /* Metadata grid (hide missing fields) */
+  setTxt("#detail-level",    offer.level || "");
+  hideIfEmpty("#meta-level-box", !!offer.level);
+
+  setTxt("#detail-duration", offer.duration ? offer.duration + " Months" : "");
+  hideIfEmpty("#meta-duration-box", !!offer.duration);
+
+  setTxt("#detail-wilaya",   offer.wilaya || "");
+  hideIfEmpty("#meta-wilaya-box", !!offer.wilaya);
+
+  var daysLeft = getDaysLeft(offer.deadline);
+  var expired  = isOfferExpired(offer);
+  hideIfEmpty("#meta-deadline-box", !!offer.deadline);
+  var dlEl = qs("#detail-deadline");
+  if (dlEl && offer.deadline) {
+    if (expired) {
+      dlEl.textContent = offer.deadline + " (Expired)";
+      dlEl.style.color = "#FBBF24";
+    } else if (daysLeft === 0) {
+      dlEl.textContent = offer.deadline + " (Closes today)";
+      dlEl.style.color = "#F5B69E";
+    } else {
+      dlEl.textContent = offer.deadline + " (" + daysLeft + " days left)";
+      dlEl.style.color = daysLeft <= 5 ? "#F5B69E" : "#FFFFFF";
+    }
+  }
+  var expiredBadge = qs("#detail-expired-badge");
+  if (expiredBadge) expiredBadge.style.display = expired ? "inline-flex" : "none";
+
+  /* Compact Internship Benefits */
+  var benefitsList = qs("#detail-benefits");
+  var benefitsArr = Array.isArray(offer.benefits) && offer.benefits.length > 0
+    ? offer.benefits
+    : (offer.convention ? [offer.convention] : []);
+  hideIfEmpty("#section-benefits", benefitsArr.length > 0);
+  if (benefitsList && benefitsArr.length > 0) {
+    benefitsList.innerHTML = "";
+    benefitsArr.forEach(function (b) {
+      var li = document.createElement("li");
+      li.className = "legal-text";
+      li.textContent = "• " + b;
+      benefitsList.appendChild(li);
+    });
+  }
+
+  /* Meaningful Algorithmic Match (profile skills vs required offer skills) */
+  var profileSkills = (siteData.profile && Array.isArray(siteData.profile.skills))
+    ? siteData.profile.skills.map(function (s) { return s.name.toLowerCase(); })
+    : [];
+  if (hasSkills && profileSkills.length > 0) {
+    var matchedCount = offer.skills.filter(function (req) {
+      var r = req.toLowerCase();
+      return profileSkills.some(function (ps) {
+        return ps === r || ps.includes(r) || r.includes(ps);
+      });
+    }).length;
+    var pct = Math.round((matchedCount / offer.skills.length) * 100);
+    setTxt("#detail-match", pct + "% Skill Match");
+    setTxt("#detail-match-sub", matchedCount + " of " + offer.skills.length + " required skills match your ENSIA profile");
+    hideIfEmpty("#detail-match-box", true);
+  } else {
+    hideIfEmpty("#detail-match-box", false);
+  }
+
+  /* Mentor card (no fake response time; hide if mentorName not provided) */
+  hideIfEmpty("#detail-mentor-card", !!offer.mentorName);
+  if (offer.mentorName) {
+    setTxt("#detail-mentor-name", offer.mentorName);
+    setTxt("#detail-mentor-role", offer.mentorRole || "");
+    hideIfEmpty("#detail-mentor-role", !!offer.mentorRole);
+    var mav = qs("#detail-mentor-avatar");
+    if (mav) mav.textContent = offer.mentorAvatar || offer.mentorName.slice(0, 2).toUpperCase();
+
+    var contactBtn = qs("#detail-contact-mentor");
+    if (contactBtn) {
+      if (offer.mentorEmail) {
+        contactBtn.href = "mailto:" + offer.mentorEmail + "?subject=" + encodeURIComponent("Internship Inquiry: " + offer.title);
+        contactBtn.style.display = "";
+      } else {
+        contactBtn.style.display = "none";
+      }
+    }
+  }
+
+  /* Bookmark button */
   var saveBtn = qs("#detail-save-btn");
   function syncSaveBtn() {
     if (!saveBtn) return;
@@ -1129,7 +1440,7 @@ function initInternshipDetails() {
     });
   }
 
-  /* Apply button */
+  /* Dynamic Application Status Button: Apply Now / Application Submitted / Application Closed */
   var applyBtn = qs("#detail-apply-btn");
   function syncApplyBtn() {
     if (!applyBtn) return;
@@ -1137,10 +1448,17 @@ function initInternshipDetails() {
       applyBtn.textContent = "Application Submitted ✓";
       applyBtn.disabled = true;
       applyBtn.style.opacity = "0.75";
+      applyBtn.style.cursor = "not-allowed";
+    } else if (expired) {
+      applyBtn.textContent = "Application Closed";
+      applyBtn.disabled = true;
+      applyBtn.style.opacity = "0.55";
+      applyBtn.style.cursor = "not-allowed";
     } else {
-      applyBtn.textContent = "Submit 1-Click Application ↗";
+      applyBtn.textContent = "Apply Now ↗";
       applyBtn.disabled = false;
       applyBtn.style.opacity = "1";
+      applyBtn.style.cursor = "pointer";
     }
   }
   syncApplyBtn();
@@ -1148,7 +1466,7 @@ function initInternshipDetails() {
   if (applyBtn) {
     applyBtn.addEventListener("click", function (e) {
       e.preventDefault();
-      if (!offer.applied) openApplyModal(offer, syncApplyBtn);
+      if (!offer.applied && !expired) openApplyModal(offer, syncApplyBtn);
     });
   }
 }
@@ -1206,19 +1524,26 @@ function openApplyModal(offer, onSuccess) {
 
     if (offer && !offer.applied) {
       offer.applied = true;
+      var todayStr = new Date().toISOString().slice(0, 10);
       var maxId = siteData.applications.reduce(function (m, a) { return a.id > m ? a.id : m; }, 0);
       siteData.applications.push({
-        id: maxId + 1,
-        internshipId: offer.id,
-        company: offer.company,
-        offer: offer.title,
-        location: offer.wilaya,
-        stipend: offer.stipend,
-        status: "submitted",
-        statusLabel: "Under HR Review",
-        badgeClass: "badge-indigo",
-        dotClass: "indigo",
-        submittedDaysAgo: 0
+        id:            maxId + 1,
+        internshipId:  offer.id,
+        company:       offer.company,
+        avatar:        offer.avatar,
+        color:         offer.color,
+        offer:         offer.title,
+        location:      offer.wilaya,
+        stipend:       offer.stipend,
+        status:        "submitted",
+        substatus:     "Received",
+        badgeClass:    "badge-blue",
+        dotClass:      "blue",
+        submittedDate: todayStr,
+        deadline:      offer.deadline,
+        cvVersion:     "ATS_CV_Mazouz_Abdelkodousse_2026.pdf",
+        nextStep:      "Your application was received. HR will review your dossier shortly.",
+        timeline:      [{ date: todayStr, label: "Application Submitted (Received)" }]
       });
       saveState();
       if (typeof onSuccess === "function") onSuccess();
@@ -1242,200 +1567,7 @@ function closeModal(overlay) {
   setTimeout(function () { overlay.remove(); }, 300);
 }
 
-/* ---- Messages page: interactive conversations + send ------- */
-function initMessages() {
-  var contactsList = qs("#contacts-list");
-  var chatArea     = qs("#chat-messages");
-  var msgInput     = qs(".message-input");
-  var sendBtn      = qs(".send-btn");
-  var contactSearch= qs("#contact-search");
-  var attachBtn    = qs("#attach-btn");
-
-  if (!contactsList || !chatArea || !msgInput) return;
-
-  var activeConvId = siteData.conversations[0] ? siteData.conversations[0].id : 1;
-
-  function renderContacts(filterText) {
-    contactsList.innerHTML = "";
-    var q = (filterText || "").trim().toLowerCase();
-    var list = siteData.conversations.filter(function (c) {
-      return !q || (c.name + " " + c.shortOrg).toLowerCase().includes(q);
-    });
-
-    if (list.length === 0) {
-      var empty = document.createElement("div");
-      empty.className = "empty-state";
-      empty.textContent = "No contacts match your search.";
-      contactsList.appendChild(empty);
-      return;
-    }
-
-    list.forEach(function (conv) {
-      var item = document.createElement("div");
-      item.className = "inner-card flex items-center gap-12 conversation-item" + (conv.id === activeConvId ? " active" : "");
-
-      var av = document.createElement("div");
-      av.className = "company-avatar";
-      av.style.cssText = "background:" + conv.color + "; width:44px; height:44px; font-size:15px;";
-      av.textContent = conv.avatar;
-
-      var body = document.createElement("div");
-      body.style.cssText = "flex:1; min-width:0;";
-
-      var top = document.createElement("div");
-      top.className = "flex items-center justify-between";
-      var nm = document.createElement("div");
-      nm.style.cssText = "font-size:14px; font-weight:800; color:#fff;";
-      nm.textContent = conv.name;
-      var tm = document.createElement("span");
-      tm.style.cssText = "font-size:11px; color:var(--text-muted);";
-      tm.textContent = conv.time;
-      top.append(nm, tm);
-
-      var org = document.createElement("div");
-      org.className = "text-accent";
-      org.style.cssText = "font-size:12px; font-weight:700;";
-      org.textContent = conv.shortOrg;
-
-      var lastMsg = conv.messages[conv.messages.length - 1];
-      var preview = document.createElement("p");
-      preview.className = "text-muted";
-      preview.style.cssText = "font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;";
-      preview.textContent = lastMsg ? lastMsg.text : "";
-
-      body.append(top, org, preview);
-      item.append(av, body);
-
-      item.addEventListener("click", function () {
-        activeConvId = conv.id;
-        renderContacts(contactSearch ? contactSearch.value : "");
-        renderChat(conv);
-      });
-
-      contactsList.appendChild(item);
-    });
-  }
-
-  function renderChat(conv) {
-    if (!conv) return;
-    var av = qs("#chat-header-avatar");
-    if (av) { av.textContent = conv.avatar; av.style.background = conv.color; }
-    var nm = qs("#chat-header-name");
-    if (nm) nm.textContent = conv.name;
-    var rl = qs("#chat-header-role");
-    if (rl) rl.textContent = conv.fullRole;
-    var bg = qs("#chat-header-badge");
-    if (bg) bg.textContent = conv.badge;
-    var lk = qs("#chat-header-link");
-    if (lk) lk.href = "internship-details.html?id=" + (conv.offerId || 1);
-
-    msgInput.placeholder = "Type a message to " + conv.name + "...";
-
-    chatArea.innerHTML = "";
-    var lastDay = "";
-
-    conv.messages.forEach(function (m) {
-      if (m.day && m.day !== lastDay) {
-        lastDay = m.day;
-        var divider = document.createElement("div");
-        divider.style.cssText = "text-align:center; margin:4px 0;";
-        var pill = document.createElement("span");
-        pill.style.cssText = "background:rgba(255,255,255,0.06); padding:4px 14px; border-radius:12px; font-size:11px; font-weight:700; color:var(--text-muted); letter-spacing:0.5px;";
-        pill.textContent = m.day;
-        divider.appendChild(pill);
-        chatArea.appendChild(divider);
-      }
-
-      var row = document.createElement("div");
-      row.className = "flex items-start gap-12";
-      if (m.sender === "student") {
-        row.style.cssText = "max-width:75%; margin-left:auto; flex-direction:row-reverse;";
-      } else {
-        row.style.cssText = "max-width:75%;";
-      }
-
-      var msgAv = document.createElement("div");
-      if (m.sender === "student") {
-        msgAv.className = "user-avatar";
-        msgAv.textContent = siteData.profile.avatar;
-      } else {
-        msgAv.className = "company-avatar";
-        msgAv.style.background = conv.color;
-        msgAv.textContent = conv.avatar;
-      }
-      msgAv.style.cssText += "width:34px; height:34px; font-size:12px; margin-top:4px;";
-
-      var content = document.createElement("div");
-      if (m.sender === "student") content.style.textAlign = "right";
-
-      var bubble = document.createElement("div");
-      if (m.sender === "student") {
-        bubble.className = "chat-bubble-student";
-      } else {
-        bubble.className = "inner-card";
-        bubble.style.cssText = "padding:14px 18px; border-radius:4px 18px 18px 18px;";
-      }
-      var p = document.createElement("p");
-      p.style.cssText = "font-size:13.5px; color:#fff; line-height:1.6;";
-      p.textContent = m.text;
-      bubble.appendChild(p);
-
-      var timeEl = document.createElement("span");
-      timeEl.style.cssText = "font-size:11px; color:var(--text-muted); margin-top:4px; display:inline-block;" +
-        (m.sender === "student" ? "margin-right:6px;" : "margin-left:6px;");
-      timeEl.textContent = m.time;
-
-      content.append(bubble, timeEl);
-      row.append(msgAv, content);
-      chatArea.appendChild(row);
-    });
-
-    chatArea.scrollTop = chatArea.scrollHeight;
-  }
-
-  function sendMessage() {
-    var text = msgInput.value.trim();
-    if (!text) {
-      msgInput.style.borderColor = "#E11D48";
-      toast("Please type a message first.", "error");
-      return;
-    }
-    msgInput.style.borderColor = "";
-
-    var conv = siteData.conversations.find(function (c) { return c.id === activeConvId; });
-    if (!conv) return;
-
-    var now = new Date();
-    var timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    conv.messages.push({ sender: "student", day: "TODAY", text: text, time: timeStr + " · Delivered ✓" });
-    conv.time = timeStr;
-    saveState();
-
-    msgInput.value = "";
-    renderChat(conv);
-    renderContacts(contactSearch ? contactSearch.value : "");
-    toast("Message sent ✓", "success");
-  }
-
-  msgInput.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
-  });
-  if (sendBtn) sendBtn.addEventListener("click", function (e) { e.preventDefault(); sendMessage(); });
-  if (contactSearch) {
-    contactSearch.addEventListener("input", function () { renderContacts(contactSearch.value); });
-  }
-  if (attachBtn) {
-    attachBtn.addEventListener("click", function () {
-      toast("Convention #DZ-SH-2026.pdf ready to attach.", "info");
-    });
-  }
-
-  var initialConv = siteData.conversations.find(function (c) { return c.id === activeConvId; }) || siteData.conversations[0];
-  renderContacts("");
-  renderChat(initialConv);
-}
-
-/* ---- Profile: skill badge click + thesis button ------------ */
+/* ---- Profile: skill badge click ---------------------------- */
 function initProfile() {
   qsAll("#profile-skills .badge").forEach(function (badge) {
     badge.style.cursor = "pointer";
@@ -1445,20 +1577,12 @@ function initProfile() {
     badge.addEventListener("mouseover", function () { badge.style.transform = "scale(1.06)"; badge.style.transition = "transform .15s ease"; });
     badge.addEventListener("mouseout",  function () { badge.style.transform = ""; });
   });
-
-  var thesisBtn = qs("#download-thesis-btn");
-  if (thesisBtn) {
-    thesisBtn.addEventListener("click", function () {
-      toast("Downloading PFE Thesis Brief PDF…", "success");
-    });
-  }
 }
 
 /* ---- CV page: tabs + live preview + char counter + print --- */
 function initCV() {
   var p = siteData.profile;
 
-  /* Pre-fill inputs from siteData.profile */
   var bindVal = function (id, val) {
     var el = qs(id);
     if (el && val !== undefined) el.value = val;
@@ -1472,7 +1596,6 @@ function initCV() {
     bindVal("#cv-phone",       p.phone);
   }
 
-  /* Tab switching */
   var tabs   = qsAll(".tab-btn");
   var panels = qsAll(".cv-tab-panel");
   tabs.forEach(function (tab) {
@@ -1486,7 +1609,6 @@ function initCV() {
     });
   });
 
-  /* Live preview sync */
   function syncPreview() {
     var getV = function (id, fallback) {
       var el = qs(id);
@@ -1521,7 +1643,6 @@ function initCV() {
     inp.addEventListener("input", syncPreview);
   });
 
-  /* Character counter on textareas */
   qsAll("textarea").forEach(function (ta) {
     var counter = document.createElement("p");
     counter.style.cssText = "font-size:12px;color:#9CA3AF;margin-top:4px;text-align:right;";
@@ -1534,14 +1655,12 @@ function initCV() {
     });
   });
 
-  /* Validation border on blur */
   qsAll("input[type=text], input[type=email], input[type=tel]").forEach(function (inp) {
     inp.addEventListener("blur", function () {
       inp.style.borderColor = inp.required && !inp.value.trim() ? "#E11D48" : "";
     });
   });
 
-  /* Save & Update Live Preview button */
   var saveBtn = qs("#cv-save-btn");
   if (saveBtn) {
     saveBtn.addEventListener("click", function () {
@@ -1566,7 +1685,6 @@ function initCV() {
     });
   }
 
-  /* Export PDF button */
   var exportBtn = qs("#cv-export-btn");
   if (exportBtn) {
     exportBtn.addEventListener("click", function () {
@@ -1581,16 +1699,13 @@ function initCV() {
    DOMContentLoaded — ENTRY POINT
    ============================================================ */
 document.addEventListener("DOMContentLoaded", function () {
-  /* 1. Restore saved state from localStorage */
   loadState();
   currentInternships = siteData.internships.slice();
 
-  /* 2. Global UI setup (every student page) */
   syncSidebarUser();
   initMobileMenu();
   initHeaderSearch();
 
-  /* 3. Page-specific logic */
   var page = window.location.pathname.split("/").pop() || "dashboard.html";
 
   if (page === "dashboard.html") {
@@ -1614,6 +1729,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (page === "applications.html") {
+    initApplicationsControls();
     renderApplications();
   }
 
@@ -1624,10 +1740,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (page === "cv.html") {
     initCV();
-  }
-
-  if (page === "messages.html") {
-    initMessages();
   }
 
   if (page === "internship-details.html") {

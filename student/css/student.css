@@ -214,18 +214,18 @@ body::after {
 
 /* Logo */
 .sidebar-logo {
-    padding: 0 4px 20px 4px;
+    padding: 0 0 20px 0;
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    width: 100%;
 }
 
 .sidebar-logo-img {
-    height: 54px;
+    height: 38px;
     width: auto;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    display: block;
+    margin: 0 auto;
 }
 
 .sidebar-logo .logo-text {
@@ -267,6 +267,7 @@ body::after {
     letter-spacing: 1px;
     color: var(--text-primary);
     margin-bottom: 24px;
+    text-align: center;
 }
 
 /* Navigation */
@@ -887,20 +888,19 @@ body::after {
 
 
 /* ─────────────────────────────────────────────
-   18. KANBAN PIPELINE (Applications page)
+   18. APPLICATIONS PIPELINE (Horizontal Stage Bands)
    ───────────────────────────────────────────── */
 .kanban-board {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 20px;
-    align-items: start;
 }
 
 .kanban-column {
     background: var(--card-bg);
     border: 1.6px solid var(--card-border);
     border-radius: 22px;
-    padding: 24px 20px;
+    padding: 22px 24px;
     box-shadow: var(--card-shadow);
 }
 
@@ -908,7 +908,7 @@ body::after {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .kanban-dot {
@@ -924,42 +924,78 @@ body::after {
     color: var(--text-white);
 }
 
-/* Application mini-card inside a kanban column */
+.kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Horizontal application card inside each stage */
 .app-card {
     background: var(--inner-bg);
     border: 1.2px solid var(--card-border);
     border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: border-color var(--transition);
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: minmax(250px, 1.35fr) minmax(220px, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    transition: border-color var(--transition), transform var(--transition);
 }
 
 .app-card:hover {
     border-color: rgba(255,255,255,0.28);
+    transform: translateX(2px);
 }
 
-/* Special border for the signed/accepted card */
+/* Special border for the confirmed/accepted card */
 .app-card.accepted {
     border-color: var(--green);
     border-width: 1.6px;
 }
 
+.app-card-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.app-card-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.app-card-meta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.app-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .app-company {
-    font-size: 15px;
+    font-size: 15.5px;
     font-weight: 800;
     color: var(--text-white);
 }
 
 .app-offer {
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
 }
 
 .app-meta {
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--text-muted);
 }
 
@@ -1777,5 +1813,81 @@ body::after {
     .cv-preview {
         box-shadow: none !important;
         padding: 20px !important;
+    }
+}
+
+
+/* ─────────────────────────────────────────────
+   32. SIDEBAR SIGN-OUT & SINGLE-COLUMN KANBAN
+   ───────────────────────────────────────────── */
+.sign-out-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FB7185;
+    background: rgba(225, 29, 72, 0.08);
+    border: 1.2px solid rgba(225, 29, 72, 0.28);
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.sign-out-btn:hover {
+    background: rgba(225, 29, 72, 0.18);
+    border-color: rgba(225, 29, 72, 0.55);
+    transform: translateY(-1px);
+}
+
+/* Applications KPI summary strip (4 equal aligned cards) */
+.apps-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.apps-stat-card {
+    background: var(--card-bg);
+    border: 1.4px solid var(--card-border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.apps-stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+    .apps-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .apps-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+    .app-card {
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .app-card-actions {
+        justify-content: flex-start;
     }
 }

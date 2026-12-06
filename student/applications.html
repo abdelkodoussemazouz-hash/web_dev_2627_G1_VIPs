@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Track your internship applications on finDZ.">
+  <meta name="description" content="Track your internship applications, offers, and conventions on finDZ.">
   <title>My Applications | finDZ</title>
   <link rel="stylesheet" href="css/student.css">
 </head>
@@ -14,8 +14,7 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <a href="dashboard.html" class="sidebar-logo" aria-label="finDZ Home">
-        <img src="../logo/official.svg" alt="finDZ Logo" class="sidebar-logo-img">
-        <span class="logo-badge" style="transform:none; margin-left:0;">ALGERIA</span>
+        <img src="../Public/assets/official.png" alt="finDZ Logo" class="sidebar-logo-img">
       </a>
 
       <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
@@ -26,7 +25,6 @@
         <a href="internships.html"   class="nav-item">Internship Offers</a>
         <a href="applications.html"  class="nav-item active">My Applications</a>
         <a href="saved.html"         class="nav-item">Saved Internships</a>
-        <a href="messages.html"      class="nav-item">Direct Messages</a>
         <a href="notifications.html" class="nav-item">Notifications</a>
       </nav>
 
@@ -37,31 +35,82 @@
           <div class="user-sub">ENSIA — 2nd Year AI</div>
         </div>
       </div>
+
+      <a href="../Public/sign-in.html" class="sign-out-btn">Sign Out ↪</a>
     </aside><!-- /sidebar -->
 
     <!-- MAIN WRAPPER -->
     <div class="main-wrapper">
 
-      <!-- TOP HEADER -->
+      <!-- TOP HEADER (replaced "58 Wilayas" with sorting control) -->
       <header class="top-header">
         <div class="flex items-center gap-12">
           <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
           <div class="header-title">
             <h1 class="page-title">My Applications Pipeline<span>.</span></h1>
-            <p class="page-subtitle">Real-time tracking of active PFE submissions and tripartite conventions</p>
+            <p class="page-subtitle">Track submissions, respond to offers, and monitor convention validation</p>
           </div>
         </div>
 
         <div class="header-controls">
-          <input type="search" class="header-search" placeholder="Search applications..." aria-label="Search applications">
-          <span class="header-location">58 Wilayas</span>
+          <input type="search" class="header-search" id="app-search" placeholder="Search company or internship..." aria-label="Search applications">
+          <select class="filter-select" id="app-sort" aria-label="Sort applications">
+            <option value="newest">Sort: Newest</option>
+            <option value="oldest">Sort: Oldest</option>
+            <option value="company">Sort: Company (A–Z)</option>
+          </select>
           <a href="internships.html" class="btn-primary">+ Apply</a>
         </div>
       </header><!-- /top-header -->
 
-      <!-- MAIN CONTENT — Kanban Pipeline -->
+      <!-- MAIN CONTENT -->
       <main class="content">
-        <div class="kanban-board">
+
+        <!-- 4 Compact Aligned Statistics -->
+        <div class="apps-stats-grid">
+          <div class="apps-stat-card" style="border-top: 3px solid #60A5FA;">
+            <div>
+              <div class="data-label">Total Applications</div>
+              <div class="apps-stat-num" id="stat-total" style="color: #fff;">0</div>
+            </div>
+            <span class="badge badge-blue"><span class="badge-dot blue"></span>All</span>
+          </div>
+          <div class="apps-stat-card" style="border-top: 3px solid #A9A6DD;">
+            <div>
+              <div class="data-label">In Progress</div>
+              <div class="apps-stat-num" id="stat-progress" style="color: #A9A6DD;">0</div>
+            </div>
+            <span class="badge badge-indigo"><span class="badge-dot indigo"></span>Active</span>
+          </div>
+          <div class="apps-stat-card" style="border-top: 3px solid #FBBF24;">
+            <div>
+              <div class="data-label">Offers Received</div>
+              <div class="apps-stat-num" id="stat-offers" style="color: #FBBF24;">0</div>
+            </div>
+            <span class="badge badge-amber"><span class="badge-dot amber"></span>Action</span>
+          </div>
+          <div class="apps-stat-card" style="border-top: 3px solid #48A886;">
+            <div>
+              <div class="data-label">Confirmed</div>
+              <div class="apps-stat-num" id="stat-confirmed" style="color: #48A886;">0</div>
+            </div>
+            <span class="badge badge-green"><span class="badge-dot green"></span>Sealed</span>
+          </div>
+        </div>
+
+        <!-- Status Filter Bar -->
+        <div class="filter-bar" style="justify-content: space-between;">
+          <div class="flex gap-8" style="flex-wrap: wrap;">
+            <button type="button" class="btn-primary app-filter-pill" data-status="all" style="padding: 8px 16px; font-size: 12.5px;">All Active</button>
+            <button type="button" class="btn-ghost app-filter-pill" data-status="submitted" style="padding: 8px 16px; font-size: 12.5px;">Submitted</button>
+            <button type="button" class="btn-ghost app-filter-pill" data-status="offer" style="padding: 8px 16px; font-size: 12.5px;">Offer Received</button>
+            <button type="button" class="btn-ghost app-filter-pill" data-status="confirmed" style="padding: 8px 16px; font-size: 12.5px;">Confirmed</button>
+            <button type="button" class="btn-ghost app-filter-pill" data-status="closed" style="padding: 8px 16px; font-size: 12.5px;">Closed (<span id="count-closed-pill">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- 4-COLUMN KANBAN BOARD (No Interview column) -->
+        <div class="kanban-board" id="kanban-board">
 
           <!-- COLUMN 1 — SUBMITTED -->
           <div class="kanban-column" id="col-submitted">
@@ -72,34 +121,35 @@
             <div class="kanban-cards"></div>
           </div>
 
-          <!-- COLUMN 2 — INTERVIEWING -->
-          <div class="kanban-column" id="col-interviewing">
-            <div class="kanban-column-header">
-              <div class="kanban-dot" style="background:#F59E0B;"></div>
-              <div class="kanban-col-title">Interviewing (<span id="count-interviewing">0</span>)</div>
-            </div>
-            <div class="kanban-cards"></div>
-          </div>
-
-          <!-- COLUMN 3 — OFFER RECEIVED -->
+          <!-- COLUMN 2 — OFFER RECEIVED -->
           <div class="kanban-column" id="col-offer">
             <div class="kanban-column-header">
-              <div class="kanban-dot" style="background:#FF633E;"></div>
+              <div class="kanban-dot" style="background:#F59E0B;"></div>
               <div class="kanban-col-title">Offer Received (<span id="count-offer">0</span>)</div>
             </div>
             <div class="kanban-cards"></div>
           </div>
 
-          <!-- COLUMN 4 — SIGNED & SEALED -->
-          <div class="kanban-column" id="col-signed">
+          <!-- COLUMN 3 — CONFIRMED -->
+          <div class="kanban-column" id="col-confirmed">
             <div class="kanban-column-header">
               <div class="kanban-dot" style="background:#059669;"></div>
-              <div class="kanban-col-title">Signed &amp; Sealed (<span id="count-signed">0</span>)</div>
+              <div class="kanban-col-title">Confirmed (<span id="count-confirmed">0</span>)</div>
+            </div>
+            <div class="kanban-cards"></div>
+          </div>
+
+          <!-- CLOSED APPLICATIONS (Rejected, Withdrawn, Expired) -->
+          <div class="kanban-column" id="col-closed">
+            <div class="kanban-column-header">
+              <div class="kanban-dot" style="background:#94A3B8;"></div>
+              <div class="kanban-col-title">Closed (<span id="count-closed">0</span>)</div>
             </div>
             <div class="kanban-cards"></div>
           </div>
 
         </div><!-- /kanban-board -->
+
       </main><!-- /content -->
 
     </div><!-- /main-wrapper -->
