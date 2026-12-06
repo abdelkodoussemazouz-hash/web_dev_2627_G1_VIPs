@@ -14,8 +14,7 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <a href="dashboard.html" class="sidebar-logo" aria-label="finDZ Home">
-        <img src="../logo/official.svg" alt="finDZ Logo" class="sidebar-logo-img">
-        <span class="logo-badge" style="transform:none; margin-left:0;">ALGERIA</span>
+        <img src="../Public/assets/official.png" alt="finDZ Logo" class="sidebar-logo-img">
       </a>
 
       <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
@@ -26,7 +25,6 @@
         <a href="internships.html"   class="nav-item active">Internship Offers</a>
         <a href="applications.html"  class="nav-item">My Applications</a>
         <a href="saved.html"         class="nav-item">Saved Internships</a>
-        <a href="messages.html"      class="nav-item">Direct Messages</a>
         <a href="notifications.html" class="nav-item">Notifications</a>
       </nav>
 
@@ -37,6 +35,8 @@
           <div class="user-sub">ENSIA — 2nd Year AI</div>
         </div>
       </div>
+
+      <a href="../Public/sign-in.html" class="sign-out-btn">Sign Out ↪</a>
     </aside><!-- /sidebar -->
 
     <!-- MAIN WRAPPER -->
@@ -47,126 +47,141 @@
         <div class="flex items-center gap-12">
           <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
           <div class="header-title">
-            <h1 class="page-title">PFE Mission Details<span>.</span></h1>
-            <p class="page-subtitle" id="detail-header-sub">Sonatrach Exploration &amp; Production · Central Geophysics Laboratory</p>
+            <h1 class="page-title">Internship Details<span>.</span></h1>
+            <p class="page-subtitle" id="detail-header-sub">Explore mission requirements, benefits, and mentor details</p>
           </div>
         </div>
 
         <div class="header-controls">
           <input type="search" class="header-search" placeholder="Search internships, roles..." aria-label="Search">
-          <span class="header-location" id="detail-header-loc">Boumerdès</span>
-          <a href="applications.html" class="btn-primary">+ Applications</a>
+          <span class="header-location" id="detail-header-loc">Algeria</span>
+          <a href="applications.html" class="btn-primary">My Applications</a>
         </div>
       </header><!-- /top-header -->
 
       <!-- MAIN CONTENT -->
       <main class="content">
 
-        <a href="internships.html" class="btn-ghost mb-16" style="display:inline-flex; align-items:center; gap:6px;">
-          ← Back to Offers
-        </a>
+        <div class="flex items-center justify-between mb-16" style="flex-wrap: wrap; gap: 10px;">
+          <a href="internships.html" class="btn-ghost" style="display:inline-flex; align-items:center; gap:6px;">
+            ← Back to Offers
+          </a>
+          <span id="detail-expired-badge" class="badge badge-amber" style="display:none; font-size:12px; padding:6px 14px;">
+            <span class="badge-dot amber"></span>Offer Expired — Applications Closed
+          </span>
+        </div>
 
         <div class="details-layout">
 
-          <!-- LEFT COLUMN: Full mission brief -->
+          <!-- LEFT COLUMN: Mission Brief -->
           <div class="card p-32">
 
+            <!-- Company + Department + Location Header -->
             <div class="flex items-center gap-16 mb-24">
-              <div class="company-avatar" id="detail-avatar" style="background:#2563EB; width:64px; height:64px; font-size:18px;">SH</div>
+              <div class="company-avatar" id="detail-avatar" style="background:#2563EB; width:64px; height:64px; font-size:18px;"></div>
               <div>
-                <h2 id="detail-company" style="font-size:22px; font-weight:800; color:#fff; margin-bottom:4px;">
-                  Sonatrach Exploration &amp; Production Division
-                </h2>
-                <p class="text-accent font-700" id="detail-lab" style="font-size:15px;">
-                  Central Geophysics &amp; Reservoir AI Laboratory · Boumerdès
-                </p>
+                <h2 id="detail-company" style="font-size:22px; font-weight:800; color:#fff; margin-bottom:4px;"></h2>
+                <p class="text-accent font-700" id="detail-department" style="font-size:15px;"></p>
               </div>
             </div>
 
+            <!-- Title + Compensation + Location Summary -->
             <div class="inner-card mb-24">
-              <h3 id="detail-title" style="font-size:19px; font-weight:800; color:#fff; margin-bottom:8px;">
-                Deep Learning for 3D Seismic Fault Segmentation
-              </h3>
-              <p class="card-meta mb-4" id="detail-location">📍 Location: Boumerdès (Central Lab)</p>
-              <p class="card-stipend" id="detail-stipend">Monthly Compensation: 45,000 DZD · Tripartite Convention Guaranteed</p>
+              <h3 id="detail-title" style="font-size:19px; font-weight:800; color:#fff; margin-bottom:8px;"></h3>
+              <p class="card-meta mb-4" id="detail-location"></p>
+              <p class="card-stipend" id="detail-stipend"></p>
             </div>
 
-            <h3 class="section-title mb-12">Detailed Mission Objectives</h3>
-            <p class="text-primary mb-16" id="detail-description" style="line-height:1.7;">
-              The selected PFE engineering candidate will collaborate with senior geophysicists and data scientists.
-            </p>
+            <!-- Section 1: About the Mission -->
+            <div id="section-about" class="mb-24">
+              <h3 class="section-title mb-12">About the Mission</h3>
+              <p class="text-primary" id="detail-description" style="line-height:1.7;"></p>
+            </div>
 
-            <ul id="detail-deliverables" style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;"></ul>
+            <!-- Section 2: Responsibilities & Tasks -->
+            <div id="section-responsibilities" class="mb-24">
+              <h3 class="section-title mb-12">Responsibilities &amp; Tasks</h3>
+              <ul id="detail-deliverables" style="display:flex; flex-direction:column; gap:10px;"></ul>
+            </div>
 
-            <h3 class="section-title mb-12">Required Skills &amp; Qualifications</h3>
-            <div class="card-tags mb-24" id="detail-skills"></div>
+            <!-- Section 3: What You Will Learn -->
+            <div id="section-learn" class="mb-24">
+              <h3 class="section-title mb-12">What You Will Learn</h3>
+              <ul id="detail-learn" style="display:flex; flex-direction:column; gap:10px;"></ul>
+            </div>
 
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px; margin-bottom:24px;">
-              <div class="inner-card">
+            <!-- Section 4: Required Skills & Qualifications -->
+            <div id="section-skills" class="mb-24">
+              <h3 class="section-title mb-12">Required Skills &amp; Qualifications</h3>
+              <div class="card-tags" id="detail-skills"></div>
+            </div>
+
+            <!-- Section 5: Key Metadata Grid -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px; margin-bottom:24px;">
+              <div class="inner-card" id="meta-level-box">
                 <div class="data-label">Academic Level</div>
-                <div class="data-value" id="detail-level">Master 2 / Engineering</div>
+                <div class="data-value" id="detail-level"></div>
               </div>
-              <div class="inner-card">
+              <div class="inner-card" id="meta-duration-box">
                 <div class="data-label">Duration</div>
-                <div class="data-value" id="detail-duration">6 Months</div>
+                <div class="data-value" id="detail-duration"></div>
               </div>
-              <div class="inner-card">
+              <div class="inner-card" id="meta-wilaya-box">
                 <div class="data-label">Location</div>
-                <div class="data-value" id="detail-wilaya">Boumerdès</div>
+                <div class="data-value" id="detail-wilaya"></div>
               </div>
-              <div class="inner-card">
+              <div class="inner-card" id="meta-deadline-box">
                 <div class="data-label">Application Deadline</div>
-                <div class="data-value" id="detail-deadline" style="color:#F5B69E;">2026-11-11 (3 days)</div>
+                <div class="data-value" id="detail-deadline"></div>
               </div>
             </div>
 
-            <div class="legal-box">
+            <!-- Section 6: Compact Internship Benefits -->
+            <div class="legal-box" id="section-benefits" style="margin-top: 0;">
               <div class="legal-icon"></div>
-              <div>
-                <div class="legal-title">Executive Decree No. 13-306 Tripartite Protection</div>
-                <p class="legal-text">
-                  Full health, industrial accident, and workplace civil liability insurance covered by MESRS.
-                </p>
-                <p class="legal-text" style="color:#A9A6DD;">
-                  Electronic convention signed directly through finDZ with rectorate validation.
-                </p>
+              <div style="flex:1;">
+                <div class="legal-title mb-8">Internship Benefits</div>
+                <ul id="detail-benefits" style="display:flex; flex-direction:column; gap:6px;"></ul>
               </div>
             </div>
 
           </div><!-- /left column -->
 
-          <!-- RIGHT COLUMN: Sticky application + mentor panel -->
+          <!-- RIGHT COLUMN: Sticky Application + Mentor Panel -->
           <div class="apply-panel">
             <div class="card p-28">
 
-              <div class="match-score mb-14">
+              <!-- Skill-Based Match Score (calculated from profile skills vs offer skills) -->
+              <div class="match-score mb-14" id="detail-match-box">
                 <div class="match-check">✓</div>
                 <div>
-                  <div class="match-pct" id="detail-match">98% Algorithmic Match</div>
-                  <div class="match-sub">High affinity with your ENSIA (National Higher School of AI) profile</div>
+                  <div class="match-pct" id="detail-match"></div>
+                  <div class="match-sub" id="detail-match-sub"></div>
                 </div>
               </div>
 
+              <!-- Dynamic Application Status Button -->
               <button type="button" id="detail-apply-btn" class="btn-primary w-full mb-12" style="padding:16px; font-size:14px; border-radius:28px;">
-                Submit 1-Click Application ↗
+                Apply Now ↗
               </button>
 
+              <!-- Bookmark Button -->
               <button type="button" id="detail-save-btn" class="btn-ghost w-full mb-16" style="padding:14px; border-radius:26px;">
                 Save Opportunity ♡
               </button>
 
-              <div class="mentor-card">
+              <!-- Mentor Card (hidden if company did not provide mentor info) -->
+              <div class="mentor-card" id="detail-mentor-card">
                 <div class="mentor-label">Research Mentor</div>
                 <div class="mentor-header">
-                  <div class="mentor-avatar" id="detail-mentor-avatar">AT</div>
+                  <div class="mentor-avatar" id="detail-mentor-avatar"></div>
                   <div>
-                    <div class="mentor-name" id="detail-mentor-name">Dr. Amine Taleb</div>
-                    <div class="mentor-role" id="detail-mentor-role">Lead Geophysics AI Researcher</div>
+                    <div class="mentor-name" id="detail-mentor-name"></div>
+                    <div class="mentor-role" id="detail-mentor-role"></div>
                   </div>
                 </div>
-                <p class="mentor-response" id="detail-mentor-response">Usually responds within 4 hours</p>
-                <a href="messages.html" class="btn-ghost w-full" style="padding:10px; font-size:12.5px; text-align:center;">
-                  Message Mentor 💬
+                <a href="#" id="detail-contact-mentor" class="btn-ghost w-full mt-12" style="padding:10px; font-size:12.5px; text-align:center;">
+                  Contact Mentor ✉
                 </a>
               </div>
 
