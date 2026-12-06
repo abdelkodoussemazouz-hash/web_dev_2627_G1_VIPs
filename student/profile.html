@@ -14,8 +14,7 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <a href="dashboard.html" class="sidebar-logo" aria-label="finDZ Home">
-        <img src="../logo/official.svg" alt="finDZ Logo" class="sidebar-logo-img">
-        <span class="logo-badge" style="transform:none; margin-left:0;">ALGERIA</span>
+        <img src="../Public/assets/official.png" alt="finDZ Logo" class="sidebar-logo-img">
       </a>
 
       <div class="sidebar-role-badge">STUDENT PORTAL — MESRS VERIFIED</div>
@@ -26,7 +25,6 @@
         <a href="internships.html"    class="nav-item">Internship Offers</a>
         <a href="applications.html"   class="nav-item">My Applications</a>
         <a href="saved.html"          class="nav-item">Saved Internships</a>
-        <a href="messages.html"       class="nav-item">Direct Messages</a>
         <a href="notifications.html"  class="nav-item">Notifications</a>
       </nav>
 
@@ -37,6 +35,8 @@
           <div class="user-sub">ENSIA — 2nd Year AI</div>
         </div>
       </div>
+
+      <a href="../Public/sign-in.html" class="sign-out-btn">Sign Out ↪</a>
     </aside><!-- /sidebar -->
 
     <!-- MAIN WRAPPER -->
@@ -155,46 +155,50 @@
               </div>
             </div><!-- /card (academic cursus) -->
 
-            <!-- CARD 4: Thesis Abstract -->
+            <!-- CARD 4: Featured Academic & Technical Projects (fills right column cleanly) -->
             <div class="card p-28">
-              <h2 class="section-title">Registered PFE Thesis Subject (MESRS Approved)</h2>
-
-              <p class="text-accent font-700 mt-8">
-                "Automated Fault Detection in Subsurface Seismic Cubes Using 3D Graph Convolutional Networks"
-              </p>
-
-              <div class="inner-card mt-16">
-                <p class="data-label">PROJECT ABSTRACT:</p>
-                <p class="text-primary mt-8" style="line-height: 1.65;">
-                  This research proposes an end-to-end deep learning pipeline for automated fault detection
-                  in 3D seismic volumes, targeting the operational challenges of subsurface interpretation
-                  at Sonatrach's exploration division. By representing seismic data as irregular 3D graphs
-                  and applying Graph Convolutional Networks, the system significantly reduces reliance on
-                  manual expert labeling — achieving a measured <strong>75% reduction in labeling time</strong>
-                  during prototype validation on real Algerian basin datasets.
-                </p>
-
-                <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.18); margin: 16px 0;">
-
-                <p class="data-value mb-8">
-                  Academic Thesis Mentor :
-                  <span class="text-lavender">Prof. Karim Mansouri, Dept. of Computer Science, ENSIA (The National Higher School of AI)</span>
-                </p>
-                <p class="data-value mb-8">
-                  Industrial Research Lead :
-                  <span class="text-accent">Dr. Amine Taleb, Head of Geophysics AI, Sonatrach R&amp;D</span>
-                </p>
-                <p class="data-value">
-                  Legal Agreement :
-                  <span class="text-green-l">Tripartite Convention No. MESRS-SH-2026-0812 (Signed &amp; Sealed)</span>
-                </p>
+              <div class="flex items-center justify-between mb-16" style="flex-wrap: wrap; gap: 10px;">
+                <div>
+                  <h2 class="section-title" style="margin-bottom: 2px;">Featured Technical Projects</h2>
+                  <p class="section-subtitle" style="margin-bottom: 0;">Selected engineering &amp; AI coursework at ENSIA.</p>
+                </div>
+                <a href="https://github.com/mazouz-abdelkodousse" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="padding: 8px 14px; font-size: 12px;">
+                  GitHub Profile ↗
+                </a>
               </div>
 
-              <div class="flex gap-12 mt-20" style="flex-wrap: wrap;">
-                <button type="button" class="btn-primary" id="download-thesis-btn">Download Thesis Brief PDF ↗</button>
-                <a href="internship-details.html?id=1" class="btn-ghost">View Lab Facilities ↗</a>
+              <div class="flex flex-col gap-12">
+                <div class="inner-card" style="padding: 16px 20px;">
+                  <div class="flex items-center justify-between gap-10" style="flex-wrap: wrap;">
+                    <div style="font-size: 15px; font-weight: 800; color: #fff;">3D Point-Cloud &amp; Mesh Classifier</div>
+                    <span class="badge badge-indigo"><span class="badge-dot indigo"></span>PyTorch · GNN</span>
+                  </div>
+                  <p class="text-muted mt-8" style="font-size: 13px; line-height: 1.6;">
+                    Built a Graph Neural Network pipeline in PyTorch Geometric for classifying 3D spatial structures with CUDA-accelerated preprocessing.
+                  </p>
+                </div>
+
+                <div class="inner-card" style="padding: 16px 20px;">
+                  <div class="flex items-center justify-between gap-10" style="flex-wrap: wrap;">
+                    <div style="font-size: 15px; font-weight: 800; color: #fff;">Containerized ML Inference Service</div>
+                    <span class="badge badge-peach"><span class="badge-dot peach"></span>Docker · PostgreSQL</span>
+                  </div>
+                  <p class="text-muted mt-8" style="font-size: 13px; line-height: 1.6;">
+                    Packaged trained deep learning models in Docker containers with automated PostgreSQL experiment logging and REST endpoints.
+                  </p>
+                </div>
+
+                <div class="inner-card" style="padding: 16px 20px;">
+                  <div class="flex items-center justify-between gap-10" style="flex-wrap: wrap;">
+                    <div style="font-size: 15px; font-weight: 800; color: #fff;">Internship Readiness &amp; Verification</div>
+                    <span class="badge badge-green"><span class="badge-dot green"></span>MESRS Ready ✓</span>
+                  </div>
+                  <p class="text-muted mt-8" style="font-size: 13px; line-height: 1.6;">
+                    PROGRES student dossier verified for 2026 tripartite internship conventions across all 58 Wilayas.
+                  </p>
+                </div>
               </div>
-            </div><!-- /card (thesis) -->
+            </div><!-- /card (featured projects) -->
 
           </div><!-- /right column -->
 
