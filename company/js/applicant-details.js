@@ -78,11 +78,6 @@ function renderDossier() {
     agreementDetails.append(p);
   });
 
-  const messageLink = document.querySelector("#message-candidate-link");
-  if (messageLink) {
-    messageLink.href = "messages.html?applicantId=" + applicant.id;
-  }
-
   const sealBtn = document.querySelector("#seal-signature-btn");
   if (sealBtn) {
     sealBtn.textContent = applicant.stage === "Convention Sealed"

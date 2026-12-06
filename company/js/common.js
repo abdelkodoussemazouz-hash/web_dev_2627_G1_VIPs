@@ -11,7 +11,6 @@ const COMPANY_STORAGE_KEYS = {
   offers: "offers",
   applicants: "companyApplicants",
   agreements: "companyAgreements",
-  messages: "companyMessages",
   notifications: "companyNotifications",
   verification: "companyVerification"
 };
