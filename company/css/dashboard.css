@@ -64,6 +64,8 @@
   width: 100%;
   padding: 24px clamp(18px, 3vw, 34px);
   margin-top: 24px;
+  background: linear-gradient(135deg, rgba(75, 81, 181, 0.25), rgba(245, 182, 158, 0.12));
+  border-color: rgba(245, 182, 158, 0.35);
 }
 
 .banner-icon {

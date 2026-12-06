@@ -41,20 +41,48 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
-  background: linear-gradient(135deg, #141B2D, #1B243B 50%, #24304F) fixed;
+  background: linear-gradient(135deg, #141B2D, #1B243B, #24304F);
 }
 
-/* Soft floating ambient glows (inspired by student.css) */
-body::before {
+/* Exact ambient blooms from student.css */
+body::before,
+body::after,
+.main::before {
   content: "";
   position: fixed;
-  inset: 0;
-  z-index: 0;
+  border-radius: 50%;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 82% 18%, rgba(245, 182, 158, 0.24), transparent 36%),
-    radial-gradient(circle at 16% 45%, rgba(59, 63, 148, 0.42), transparent 40%),
-    radial-gradient(circle at 55% 90%, rgba(69, 97, 181, 0.30), transparent 38%);
+  z-index: 0;
+  filter: blur(110px);
+}
+
+body::before {
+  width: 840px;
+  height: 840px;
+  top: -200px;
+  right: -200px;
+  background: #F5B69E;
+  opacity: 0.22;
+}
+
+body::after {
+  width: 840px;
+  height: 840px;
+  bottom: -300px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4561B5;
+  opacity: 0.28;
+}
+
+.main::before {
+  width: 880px;
+  height: 880px;
+  top: 50%;
+  left: 60px;
+  transform: translateY(-50%);
+  background: #3B3F94;
+  opacity: 0.40;
 }
 
 /* ---------- 3. SIDEBAR (left menu) ---------- */
@@ -128,7 +156,7 @@ body::before {
   font-weight: 600;
   color: var(--muted);
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .nav-link:hover {
@@ -189,7 +217,7 @@ body::before {
   border: 1px solid var(--glass-border-soft);
   border-radius: 14px;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .signout:hover {
@@ -262,11 +290,12 @@ body::before {
   height: 44px;
   padding: 0 18px;
   border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-row);
   color: var(--white);
   font-family: inherit;
   font-size: 13px;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .search-box option {
@@ -281,6 +310,8 @@ body::before {
 .search-box:focus {
   outline: none;
   border-color: var(--coral);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(245, 182, 158, 0.14);
 }
 
 .city {
@@ -301,22 +332,25 @@ body::before {
   padding: clamp(18px, 2.5vw, 28px) clamp(18px, 3vw, 40px) 40px;
   width: 100%;
   min-width: 0;
+  animation: fadeIn 0.14s ease;
 }
 
-/* ---------- 5. CARDS (floating glass boxes) ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- 5. CARDS (matching student.css Spatial Dark Glass) ---------- */
 .card {
   background: var(--glass);
   border: 1px solid var(--glass-border);
   border-radius: 24px;
   padding: clamp(20px, 3vw, 34px);
-  box-shadow:
-    0 18px 46px rgba(10, 15, 29, 0.42),
-    0 4px 12px rgba(10, 15, 29, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 16px 48px rgba(10, 15, 29, 0.40), 0 2px 8px rgba(10, 15, 29, 0.20);
   min-width: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .card h2 {
@@ -332,8 +366,7 @@ body::before {
   padding: 20px 22px;
   margin-bottom: 16px;
   min-width: 0;
-  box-shadow: 0 6px 18px rgba(10, 15, 29, 0.20);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 /* ---------- 6. INLINE STATUS BANNER ---------- */
@@ -351,6 +384,7 @@ body::before {
 
 .status-banner.visible {
   display: block;
+  animation: fadeIn 0.14s ease;
 }
 
 .status-banner.is-success {
@@ -389,11 +423,15 @@ body::before {
   text-decoration: none;
   white-space: normal;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn:focus-visible {
@@ -564,6 +602,12 @@ body::before {
   border-top: 1px solid var(--glass-border);
   border-bottom: 1px solid var(--glass-border);
   vertical-align: middle;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .table td:first-child {
@@ -670,4 +714,11 @@ body::before {
   .topbar-right .search-box { max-width: none; flex: 1 1 100%; }
   .topbar-right .btn { flex: 1 1 auto; }
   .city { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

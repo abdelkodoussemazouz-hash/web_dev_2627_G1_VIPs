@@ -27,12 +27,19 @@
   padding: 8px 14px;
   border-radius: 22px;
   border: 1px solid var(--glass-border);
-  background: var(--glass);
+  background: var(--glass-row);
   color: var(--white);
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(245, 182, 158, 0.14);
 }
 
 .filter-select option {
