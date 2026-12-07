@@ -46,10 +46,10 @@ h1, h2, p { margin: 0; }
 /* ---------- 3. PAGE WRAPPER (full-screen photo) ---------- */
 .hero {
   position: relative;
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 0 var(--gutter) 22px;
+  padding: 0 var(--gutter) 14px;
   overflow: hidden;
   isolation: isolate;
   /* put your photo at assets/hero.jpg (gradient is the fallback) */
@@ -79,7 +79,7 @@ h1, h2, p { margin: 0; }
 .btn:active { transform: translateY(0); }
 
 .btn--sm    { height: 42px; padding: 0 22px; font-size: 13px; }
-.btn--block { display: flex; width: 100%; height: 54px; font-size: 15px; }
+.btn--block { display: flex; width: 100%; height: 46px; font-size: 15px; }
 
 .btn--primary { background: var(--peach); color: var(--navy-900); }
 .btn--primary:hover { background: var(--peach-600); box-shadow: 0 8px 28px rgba(232, 180, 160, .35); }
@@ -105,7 +105,7 @@ h1, h2, p { margin: 0; }
   justify-content: space-between;
   gap: 24px;
   min-height: 70px;
-  margin-top: 22px;
+  margin-top: 18px;
   padding: 10px 34px;
   background: var(--glass);
   border: 1px solid var(--stroke);
@@ -113,9 +113,9 @@ h1, h2, p { margin: 0; }
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
 }
-.nav__logo { display: inline-flex; align-items: center; }
-.nav__logo img { height: 46px; width: auto; }
-.nav__actions { display: flex; align-items: center; gap: 12px; }
+.nav__logo { flex: 0 0 auto; display: inline-flex; align-items: center; }
+.nav__logo img { height: 38px; width: auto; }
+.nav__actions { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
 .peach { color: var(--peach); font-weight: 700; }
 
 /* ---------- 6. LAYOUT: INTRO + CARD ---------- */
@@ -123,11 +123,12 @@ h1, h2, p { margin: 0; }
   position: relative;
   z-index: 2;
   flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
   align-items: center;
   gap: clamp(32px, 6vw, 110px);
-  padding: 36px 0 30px;
+  padding: 10px 0;
 }
 
 /* ---------- 7. LEFT: INTRO ---------- */
@@ -170,8 +171,8 @@ h1, h2, p { margin: 0; }
 }
 
 .auth__intro h1 {
-  margin-top: 14px;
-  font-size: clamp(44px, 6vw, 78px);
+  margin-top: 12px;
+  font-size: clamp(38px, 5vw, 68px);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -189,9 +190,9 @@ h1, h2, p { margin: 0; }
 }
 
 .hero__lead {
-  margin-top: 22px;
+  margin-top: 16px;
   max-width: 720px;
-  font-size: clamp(14px, 1.2vw, 17px);
+  font-size: clamp(14px, 1.15vw, 16px);
   color: var(--text-dim);
   text-shadow: 0 2px 14px rgba(0, 0, 0, .45);
 }
@@ -201,8 +202,8 @@ h1, h2, p { margin: 0; }
   align-items: center;
   gap: 16px;
   max-width: 520px;
-  margin-top: 34px;
-  padding: 16px 24px;
+  margin-top: 24px;
+  padding: 14px 22px;
   background: var(--glass);
   border: 1px solid var(--stroke);
   border-radius: 24px;
@@ -222,36 +223,36 @@ h1, h2, p { margin: 0; }
 
 /* ---------- 8. RIGHT: SIGN-IN CARD ---------- */
 .card {
-  padding: 36px 44px 40px;
+  padding: 22px 36px 24px;
   background: linear-gradient(160deg, rgba(38, 50, 95, .72), rgba(19, 26, 51, .82));
   border: 1px solid var(--stroke);
-  border-radius: 40px;
+  border-radius: 34px;
   box-shadow: var(--shadow);
   backdrop-filter: blur(18px) saturate(120%);
   -webkit-backdrop-filter: blur(18px) saturate(120%);
 }
 .card__title {
-  font-size: clamp(28px, 2.6vw, 38px);
+  font-size: clamp(24px, 2.2vw, 34px);
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--white);
 }
 .card__title b { color: var(--peach); font-weight: 800; }
-.card__sub { margin-top: 14px; font-size: 14px; color: var(--text-dim); }
+.card__sub { margin-top: 6px; font-size: 13px; color: var(--text-dim); }
 
 /* tabs */
 .tabs {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 4px;
-  margin-top: 26px;
+  margin-top: 16px;
   padding: 4px;
   background: rgba(255, 255, 255, .05);
   border: 1px solid var(--stroke-soft);
   border-radius: 18px;
 }
 .tab {
-  height: 38px;
+  height: 34px;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -270,12 +271,12 @@ h1, h2, p { margin: 0; }
 }
 
 /* fields */
-.field { display: block; margin-top: 22px; }
-.tabs + form .field:first-child { margin-top: 28px; }
+.field { display: block; margin-top: 14px; }
+.tabs + form .field:first-child { margin-top: 16px; }
 
 .field__label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .04em;
@@ -286,7 +287,7 @@ h1, h2, p { margin: 0; }
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 52px;
+  height: 44px;
   padding: 0 18px;
   background: rgba(255, 255, 255, .06);
   border: 1px solid var(--stroke-soft);
@@ -332,7 +333,7 @@ h1, h2, p { margin: 0; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 18px 0 20px;
+  margin: 12px 0 14px;
 }
 .check {
   display: inline-flex;
@@ -428,14 +429,14 @@ h1, h2, p { margin: 0; }
 
 /* create-account box */
 .note {
-  margin-top: 16px;
-  padding: 14px 18px;
+  margin-top: 12px;
+  padding: 10px 16px;
   text-align: center;
   font-size: 13px;
   color: var(--text-dim);
   background: rgba(255, 255, 255, .04);
   border: 1px solid var(--stroke-soft);
-  border-radius: 16px;
+  border-radius: 14px;
 }
 .note .link { font-size: 13px; }
 
@@ -447,8 +448,8 @@ h1, h2, p { margin: 0; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 46px;
-  padding: 10px 30px;
+  min-height: 40px;
+  padding: 8px 30px;
   font-size: 13px;
   background: var(--glass-strong);
   border: 1px solid var(--stroke-soft);
@@ -469,15 +470,19 @@ h1, h2, p { margin: 0; }
 
 /* ---------- 10. RESPONSIVE ---------- */
 @media (max-width: 1000px) {
+  .hero { height: auto; min-height: 100vh; overflow-y: auto; }
   .auth { grid-template-columns: 1fr; justify-items: center; gap: 36px; }
   .auth__intro { max-width: 640px; }
   .card--signin { width: 100%; max-width: 600px; }
 }
 
+@media (max-width: 860px) {
+  .topbar { padding: 10px 18px; border-radius: 28px; flex-wrap: wrap; }
+  .nav__logo img { height: 32px; }
+}
+
 @media (max-width: 600px) {
   .hero { padding: 0 14px 16px; }
-  .topbar { padding: 10px 18px; border-radius: 28px; flex-wrap: wrap; }
-  .nav__logo img { height: 38px; }
   .auth { padding-top: 24px; }
   .stat { padding: 14px 18px; border-radius: 20px; }
   .card { padding: 28px 22px 30px; border-radius: 30px; }
