@@ -93,7 +93,7 @@ h1, p { margin: 0; }
 }
 
 .nav__logo { flex: 0 0 auto; display: inline-flex; align-items: center; }
-.nav__logo img { height: 46px; width: auto; }
+.nav__logo img { height: 38px; width: auto; }
 
 .nav__links {
   display: flex;
@@ -627,7 +627,7 @@ h1, p { margin: 0; }
   .nav { padding: 10px 18px; border-radius: 28px; flex-wrap: wrap; }
   .nav__links { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px 18px; padding-top: 6px; }
   .nav__links a.is-active::after { display: none; }
-  .nav__logo img { height: 38px; }
+  .nav__logo img { height: 32px; }
 }
 
 @media (max-width: 600px) {
