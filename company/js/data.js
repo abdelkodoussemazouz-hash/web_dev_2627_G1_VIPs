@@ -27,7 +27,7 @@ const siteData = {
             phone: "+213 (0) 21 54 70 00",
             headquarters: "Djenane El Malik, Hydra, Algiers",
             operationalArea: "All 58 Wilayas",
-            city: "Boumerdès",
+            city: "Tizi Ouzou",
             companySize: "50,000+ Employees",
             foundedYear: 1963,
             accreditation: "MESRS Official Corporate Partner Accreditation Validated",
