@@ -62,8 +62,9 @@ function renderWilayas() {
 
   if (!siteData || !Array.isArray(siteData.wilayas)) return;
 
-  // Create and append each wilaya chip
-  siteData.wilayas.forEach((wilaya) => {
+  // Display only the first 4 wilayas in the hero so the row fits cleanly on one line
+  const topWilayas = siteData.wilayas.slice(0, 4);
+  topWilayas.forEach((wilaya) => {
     const chip = createWilayaElement(wilaya);
     container.append(chip);
   });
@@ -74,7 +75,7 @@ function renderWilayas() {
 
   const moreLink = document.createElement("a");
   moreLink.href = "#internships";
-  moreLink.textContent = "+ Explore All Missions →";
+  moreLink.textContent = "Explore Some Internships";
   moreLink.addEventListener("click", (e) => {
     e.preventDefault();
     const target = document.querySelector("#internships");
