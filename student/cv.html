@@ -6,6 +6,9 @@
   <meta name="description" content="Build and export your professional CV on finDZ.">
   <title>CV Builder | finDZ</title>
   <link rel="stylesheet" href="css/student.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/cv-creative.css">
 </head>
 <body>
 
@@ -48,7 +51,7 @@
           <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu">☰</button>
           <div class="header-title">
             <h1 class="page-title">ATS Resume Builder<span>.</span></h1>
-            <p class="page-subtitle">Export verified ATS-compliant CV with official MESRS authenticity QR stamp</p>
+            <p class="page-subtitle">Export verified ATS-compliant CV</p>
           </div>
         </div>
         <div class="header-controls">
@@ -170,55 +173,85 @@
 
           <!-- RIGHT COLUMN: Live A4 CV Preview -->
           <div>
-            <div class="cv-preview">
+            <div class="cv-toolbar">
+              <span class="cv-toolbar-label">Live preview · Creative template</span>
+              <button type="button" id="cv-export-btn" class="btn-cv-export">Export PDF ↗</button>
+            </div>
+            <div class="cv-preview cv-creative">
 
-              <h2 id="cv-preview-name" style="font-size:28px; font-weight:900; letter-spacing:-0.5px; color:#0A0F1D; margin-bottom:4px;">MAZOUZ ABDELKODOUSSE</h2>
-              <p class="cv-headline" id="cv-preview-headline">M2 Artificial Intelligence &amp; Data Science Candidate · ENSIA</p>
-              <p class="cv-contact" id="cv-preview-contact">abdelkodousse.mazouz@ensia.edu.dz · +213 (0) 550 12 34 56 · Algiers, Algeria</p>
+              <!-- LEFT SIDEBAR -->
+              <aside class="cvc-side">
+                <div class="cvc-monogram" id="cv-preview-initials">MA</div>
 
-              <hr class="cv-divider">
-
-              <!-- EDUCATION -->
-              <h3 class="cv-section-title">Education</h3>
-              <hr class="cv-section-line">
-
-              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
-                <p class="cv-entry-title" id="cv-preview-edu1-title">Master in Artificial Intelligence &amp; Data Science</p>
-                <span style="font-size:12px; color:#64748B;">2024 – 2026</span>
-              </div>
-              <p class="cv-entry-school" id="cv-preview-institution">ENSIA (The National Higher School of AI, Algiers)</p>
-              <p class="cv-entry-detail" id="cv-preview-edu1-detail" style="margin-bottom:16px;">GPA: 16.85/20 · Rank: 2nd / 120 Students · Major: Deep Learning</p>
-
-              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
-                <p class="cv-entry-title" id="cv-preview-edu2-title">Licence (Bachelor) in Computer Science</p>
-                <span style="font-size:12px; color:#64748B;">2021 – 2024</span>
-              </div>
-              <p class="cv-entry-school" id="cv-preview-edu2-detail" style="margin-bottom:16px;">ENSIA (The National Higher School of AI) · Mention Très Bien (16.40/20)</p>
-
-              <!-- PROJECTS -->
-              <h3 class="cv-section-title" style="margin-top:16px;">Key Engineering &amp; Research Projects</h3>
-              <hr class="cv-section-line">
-
-              <p class="cv-entry-title" id="cv-preview-proj-title">3D Seismic Fault Segmentation with Graph Neural Networks (Sonatrach PFE)</p>
-              <p class="cv-bullet" id="cv-preview-proj-b1">Designed end-to-end PyTorch GNN pipeline processing 200GB+ 3D seismic cubes.</p>
-              <p class="cv-bullet" id="cv-preview-proj-b2" style="margin-bottom:16px;">Outperformed U-Net baselines by +4.2% IoU score on Saharan field surveys.</p>
-
-              <!-- TECHNICAL SKILLS -->
-              <h3 class="cv-section-title" style="margin-top:16px;">Technical Skills</h3>
-              <hr class="cv-section-line">
-
-              <p style="font-size:12px; color:#334155; margin-bottom:4px;"><strong>Languages:</strong> <span id="cv-preview-langs">Python, C++, SQL</span></p>
-              <p style="font-size:12px; color:#334155; margin-bottom:4px;"><strong>Frameworks:</strong> <span id="cv-preview-fw">PyTorch, PyTorch Geometric, OpenCV</span></p>
-              <p style="font-size:12px; color:#334155; margin-bottom:16px;"><strong>Tools:</strong> <span id="cv-preview-tools">Docker, Git, MLflow, PostgreSQL</span></p>
-
-              <!-- QR / EXPORT STRIP -->
-              <div class="cv-qr-strip">
-                <div class="cv-qr-box"></div>
-                <div>
-                  <p class="cv-qr-title">MESRS OFFICIAL VERIFIED RESUME · 2026</p>
-                  <p class="cv-qr-sub">Scan to verify authentic academic cursus via central PROGRES ledger.</p>
+                <div class="cvc-block">
+                  <h4 class="cvc-side-title">Contact</h4>
+                  <ul class="cvc-contact">
+                    <li><span class="cvc-ico">✉</span><span id="cv-preview-email">abdelkodousse.mazouz@ensia.edu.dz</span></li>
+                    <li><span class="cvc-ico">☎</span><span id="cv-preview-phone">+213 (0) 550 12 34 56</span></li>
+                    <li><span class="cvc-ico">⌖</span><span>Algiers, Algeria</span></li>
+                  </ul>
                 </div>
-                <button type="button" id="cv-export-btn" class="btn-cv-export">Export PDF ↗</button>
+
+                <div class="cvc-block">
+                  <h4 class="cvc-side-title">Languages</h4>
+                  <div class="cvc-chips" id="cv-preview-langs">Python, C++, SQL</div>
+                </div>
+                <div class="cvc-block">
+                  <h4 class="cvc-side-title">Frameworks</h4>
+                  <div class="cvc-chips" id="cv-preview-fw">PyTorch, PyTorch Geometric, OpenCV</div>
+                </div>
+                <div class="cvc-block">
+                  <h4 class="cvc-side-title">Tools</h4>
+                  <div class="cvc-chips" id="cv-preview-tools">Docker, Git, MLflow, PostgreSQL</div>
+                </div>
+
+</aside>
+
+              <!-- MAIN -->
+              <div class="cvc-main">
+                <div class="cvc-watermark" aria-hidden="true">FINDZ</div>
+                <header class="cvc-head">
+                  <h2 class="cvc-name" id="cv-preview-name">MAZOUZ ABDELKODOUSSE</h2>
+                  <p class="cvc-headline" id="cv-preview-headline">M2 Artificial Intelligence &amp; Data Science Candidate · ENSIA</p>
+                  <span class="cvc-accent-bar"></span>
+                </header>
+
+                <section class="cvc-section">
+                  <h3 class="cvc-title"><span>01</span>Profile</h3>
+                  <p class="cvc-summary" id="cv-preview-summary">Master candidate in AI at ENSIA specializing in 3D computer vision and graph neural networks.</p>
+                </section>
+
+                <section class="cvc-section">
+                  <h3 class="cvc-title"><span>02</span>Education</h3>
+                  <div class="cvc-timeline">
+                    <div class="cvc-item">
+                      <div class="cvc-item-head">
+                        <p class="cvc-item-title" id="cv-preview-edu1-title">Master in Artificial Intelligence &amp; Data Science</p>
+                        <span class="cvc-date">2024 – 2026</span>
+                      </div>
+                      <p class="cvc-item-org" id="cv-preview-institution">ENSIA (The National Higher School of AI, Algiers)</p>
+                      <p class="cvc-item-detail" id="cv-preview-edu1-detail">GPA: 16.85/20 · Rank: 2nd / 120 Students · Major: Deep Learning</p>
+                    </div>
+                    <div class="cvc-item">
+                      <div class="cvc-item-head">
+                        <p class="cvc-item-title" id="cv-preview-edu2-title">Licence (Bachelor) in Computer Science</p>
+                        <span class="cvc-date">2021 – 2024</span>
+                      </div>
+                      <p class="cvc-item-detail" id="cv-preview-edu2-detail">ENSIA · Mention Très Bien (16.40/20)</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="cvc-section">
+                  <h3 class="cvc-title"><span>03</span>Key Projects</h3>
+                  <div class="cvc-project">
+                    <p class="cvc-item-title" id="cv-preview-proj-title">3D Seismic Fault Segmentation with Graph Neural Networks (Sonatrach PFE)</p>
+                    <ul class="cvc-bullets">
+                      <li id="cv-preview-proj-b1">Designed end-to-end PyTorch GNN pipeline processing 200GB+ 3D seismic cubes.</li>
+                      <li id="cv-preview-proj-b2">Outperformed U-Net baselines by +4.2% IoU score on Saharan field surveys.</li>
+                    </ul>
+                  </div>
+                </section>
               </div>
 
             </div><!-- /cv-preview -->
