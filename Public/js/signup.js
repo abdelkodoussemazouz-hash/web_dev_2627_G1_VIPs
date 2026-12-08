@@ -42,13 +42,23 @@ function populateWilayaSelects() {
   });
 }
 
-// Checks if an email is already registered in siteData.accounts
-function isEmailAlreadyRegistered(email) {
+// Checks if an email is already used by an existing account
+function isEmailAlreadyUsed(email) {
   if (typeof siteData === "undefined" || !Array.isArray(siteData.accounts)) {
     return false;
   }
   return siteData.accounts.some(function (account) {
     return account.email.toLowerCase() === email.toLowerCase();
+  });
+}
+
+// Checks if a username is already used by an existing account
+function isUsernameAlreadyUsed(username) {
+  if (typeof siteData === "undefined" || !Array.isArray(siteData.accounts)) {
+    return false;
+  }
+  return siteData.accounts.some(function (account) {
+    return account.username.toLowerCase() === username.toLowerCase();
   });
 }
 
@@ -60,117 +70,100 @@ function showError(element, message) {
   }
 }
 
+// Validates and registers a new account, then redirects to the dashboard
+function registerUser(options) {
+  const name = options.nameInput.value.trim();
+  const username = options.usernameInput.value.trim();
+  const email = options.emailInput.value.trim();
+  const password = options.passwordInput.value;
+  const confirmPassword = options.confirmPasswordInput.value;
+
+  // Rule 1: Username minimum length (at least 3 characters)
+  if (username.length < 3) {
+    showError(options.errorElement, "Username must be at least 3 characters long.");
+    options.usernameInput.focus();
+    return;
+  }
+
+  // Rule 2: Username must not already exist in siteData.accounts
+  if (isUsernameAlreadyUsed(username)) {
+    showError(options.errorElement, "This username is already taken. Please choose another.");
+    options.usernameInput.focus();
+    return;
+  }
+
+  // Rule 3: Email must not already exist in siteData.accounts
+  if (isEmailAlreadyUsed(email)) {
+    showError(options.errorElement, "An account with this email already exists.");
+    options.emailInput.focus();
+    return;
+  }
+
+  // Rule 4: Password minimum length (at least 6 characters)
+  if (password.length < 6) {
+    showError(options.errorElement, "Password must be at least 6 characters long.");
+    options.passwordInput.focus();
+    return;
+  }
+
+  // Rule 5: Passwords must match
+  if (password !== confirmPassword) {
+    showError(options.errorElement, "Passwords do not match. Please re-enter.");
+    options.confirmPasswordInput.focus();
+    return;
+  }
+
+  // Create new account and push to siteData.accounts
+  const newAccount = {
+    id: siteData.accounts.length + 1,
+    name: name,
+    username: username,
+    email: email,
+    password: password,
+    role: options.role
+  };
+
+  siteData.accounts.push(newAccount);
+  window.location.href = options.redirectUrl;
+}
+
 // Handles Student Registration form submission
 function setupStudentSignup() {
   const form = document.getElementById("student-signup-form");
-  const nameInput = document.getElementById("student-name");
-  const emailInput = document.getElementById("student-email");
-  const passwordInput = document.getElementById("student-password");
-  const confirmPasswordInput = document.getElementById("student-confirm-password");
-  const errorElement = document.getElementById("student-signup-error");
-
   if (!form) return;
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-
-    const name = nameInput.value.trim();
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    const confirmPassword = confirmPasswordInput.value;
-
-    // Rule 1: Password minimum length (at least 6 characters)
-    if (password.length < 6) {
-      showError(errorElement, "Password must be at least 6 characters long.");
-      passwordInput.focus();
-      return;
-    }
-
-    // Rule 2: Passwords must match
-    if (password !== confirmPassword) {
-      showError(errorElement, "Passwords do not match. Please re-enter.");
-      confirmPasswordInput.focus();
-      return;
-    }
-
-    // Rule 3: Email must not already exist in siteData.accounts
-    if (isEmailAlreadyRegistered(email)) {
-      showError(errorElement, "An account with this email already exists.");
-      emailInput.focus();
-      return;
-    }
-
-    // Create new student account and push to siteData.accounts
-    const newAccount = {
-      id: siteData.accounts.length + 1,
-      name: name,
-      email: email,
-      username: email.split("@")[0],
-      password: password,
-      role: "student"
-    };
-
-    siteData.accounts.push(newAccount);
-
-    // Redirect straight to student dashboard
-    window.location.href = "../student/dashboard.html";
+    registerUser({
+      nameInput: document.getElementById("student-name"),
+      usernameInput: document.getElementById("student-username"),
+      emailInput: document.getElementById("student-email"),
+      passwordInput: document.getElementById("student-password"),
+      confirmPasswordInput: document.getElementById("student-confirm-password"),
+      errorElement: document.getElementById("student-signup-error"),
+      role: "student",
+      redirectUrl: "../student/dashboard.html"
+    });
   });
 }
 
 // Handles Company Registration form submission
 function setupEnterpriseSignup() {
   const form = document.getElementById("enterprise-signup-form");
-  const companyInput = document.getElementById("enterprise-company-name");
-  const emailInput = document.getElementById("enterprise-email");
-  const passwordInput = document.getElementById("enterprise-password");
-  const confirmPasswordInput = document.getElementById("enterprise-confirm-password");
-  const errorElement = document.getElementById("enterprise-signup-error");
-
   if (!form) return;
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-
-    const companyName = companyInput.value.trim();
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    const confirmPassword = confirmPasswordInput.value;
-
-    // Rule 1: Password minimum length (at least 6 characters)
-    if (password.length < 6) {
-      showError(errorElement, "Password must be at least 6 characters long.");
-      passwordInput.focus();
-      return;
-    }
-
-    // Rule 2: Passwords must match
-    if (password !== confirmPassword) {
-      showError(errorElement, "Passwords do not match. Please re-enter.");
-      confirmPasswordInput.focus();
-      return;
-    }
-
-    // Rule 3: Email must not already exist in siteData.accounts
-    if (isEmailAlreadyRegistered(email)) {
-      showError(errorElement, "A company account with this email already exists.");
-      emailInput.focus();
-      return;
-    }
-
-    // Create new company account and push to siteData.accounts
-    const newAccount = {
-      id: siteData.accounts.length + 1,
-      name: companyName,
-      email: email,
-      username: email.split("@")[0],
-      password: password,
-      role: "company"
-    };
-
-    siteData.accounts.push(newAccount);
-
-    // Redirect straight to company dashboard
-    window.location.href = "../company/dashboard.html";
+    registerUser({
+      nameInput: document.getElementById("enterprise-company-name"),
+      usernameInput: document.getElementById("enterprise-username"),
+      emailInput: document.getElementById("enterprise-email"),
+      passwordInput: document.getElementById("enterprise-password"),
+      confirmPasswordInput: document.getElementById("enterprise-confirm-password"),
+      errorElement: document.getElementById("enterprise-signup-error"),
+      role: "company",
+      redirectUrl: "../company/dashboard.html"
+    });
   });
 }
 

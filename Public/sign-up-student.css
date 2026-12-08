@@ -72,16 +72,24 @@
   line-height: 1.4;
 }
 
-/* Grid layout for form fields */
+/* 6-column grid so rows of 3 (span 2) and rows of 2 (span 3) align cleanly */
 .signup-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: clamp(10px, 1.8vh, 20px) clamp(16px, 2vw, 26px);
 }
 
 .field {
   display: flex;
   flex-direction: column;
+}
+
+.field--2 {
+  grid-column: span 2;
+}
+
+.field--3 {
+  grid-column: span 3;
 }
 
 .field--full {
@@ -254,6 +262,10 @@
 @media (max-width: 760px) {
   .signup-grid {
     grid-template-columns: 1fr;
+  }
+  .field--2,
+  .field--3 {
+    grid-column: 1 / -1;
   }
   .card--signup {
     padding: 24px 20px;
