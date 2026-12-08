@@ -62,6 +62,17 @@ function isUsernameAlreadyUsed(username) {
   });
 }
 
+// Checks that a phone number contains only digits, optionally starting with +213
+function isValidPhoneNumber(phone) {
+  const cleaned = phone.replace(/\s+/g, "");
+  const digitsOnly = cleaned.startsWith("+213") ? cleaned.slice(4) : cleaned;
+
+  if (!/^[0-9]+$/.test(digitsOnly)) {
+    return false;
+  }
+  return digitsOnly.length >= 8 && digitsOnly.length <= 10;
+}
+
 // Helper function to display inline error message
 function showError(element, message) {
   if (element) {
@@ -99,7 +110,17 @@ function registerUser(options) {
     return;
   }
 
-  // Rule 4: Password minimum length (at least 6 characters)
+  // Rule 4: Validate phone number if present on the form
+  if (options.phoneInput) {
+    const phone = options.phoneInput.value.trim();
+    if (!isValidPhoneNumber(phone)) {
+      showError(options.errorElement, "Phone number must contain only numbers or start with +213.");
+      options.phoneInput.focus();
+      return;
+    }
+  }
+
+  // Rule 5: Password minimum length (at least 6 characters)
   if (password.length < 6) {
     showError(options.errorElement, "Password must be at least 6 characters long.");
     options.passwordInput.focus();
@@ -158,6 +179,7 @@ function setupEnterpriseSignup() {
       nameInput: document.getElementById("enterprise-company-name"),
       usernameInput: document.getElementById("enterprise-username"),
       emailInput: document.getElementById("enterprise-email"),
+      phoneInput: document.getElementById("enterprise-phone"),
       passwordInput: document.getElementById("enterprise-password"),
       confirmPasswordInput: document.getElementById("enterprise-confirm-password"),
       errorElement: document.getElementById("enterprise-signup-error"),
