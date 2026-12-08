@@ -18,7 +18,7 @@
     <header class="topbar">
       <a href="home.html" class="nav__logo" aria-label="FinDZ home"><img src="assets/logo.svg" alt="FinDZ"></a>
       <div class="nav__actions">
-        <a href="home.html" class="btn btn--ghost btn--sm">← Back to Home</a>
+        <a href="home.html" class="btn btn--ghost btn--sm">Back to Home</a>
         <a href="sign-up.html" class="btn btn--ghost btn--sm">Don't have an account? <span class="peach">Register</span></a>
       </div>
     </header>
@@ -48,8 +48,8 @@
         <p class="card__sub">Select your profile and access your national portal</p>
 
         <div class="tabs" role="tablist">
-          <button type="button" class="tab is-active" role="tab" data-label="Student / Institutional email">Student</button>
-          <button type="button" class="tab" role="tab" data-label="Business email">Enterprise</button>
+          <button type="button" class="tab is-active" role="tab" data-role="student" data-label="Student / Institutional email" data-placeholder="name@univ.edu.dz or username">Student</button>
+          <button type="button" class="tab" role="tab" data-role="company" data-label="Business email" data-placeholder="contact@company.dz or username">Company</button>
         </div>
 
         <form id="login-form">
@@ -71,9 +71,9 @@
             <a href="#" class="link">Forgot password?</a>
           </div>
 
-          <button type="submit" class="btn btn--primary btn--block">Sign In to FinDZ →</button>
+          <button type="submit" class="btn btn--primary btn--block">Sign In to FinDZ</button>
 
-          <p class="note">New student or industrial partner? <a href="sign-up.html" class="link">Create Account →</a></p>
+          <p class="note">New student or industrial partner? <a href="sign-up.html" class="link">Create Account</a></p>
         </form>
       </section>
     </div>
