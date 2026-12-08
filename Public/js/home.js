@@ -258,11 +258,36 @@ function updateSummaryStatistics() {
 // --- NAVIGATION & SCROLL INTERACTIONS ---
 
 /**
+ * Updates the active indicator dot in the navigation bar for a given section.
+ */
+function setActiveNavLink(sectionId) {
+  const navLinks = document.querySelectorAll(".nav__links a");
+  navLinks.forEach((link) => {
+    if (link.getAttribute("href") === `#${sectionId}`) {
+      link.classList.add("is-active");
+    } else {
+      link.classList.remove("is-active");
+    }
+  });
+}
+
+/**
  * Enables smooth auto-scrolling when clicking navigation bar links.
  */
 function setupAutoScroll() {
   const scrollAnchors = document.querySelectorAll('a[href^="#"]');
-  const navLinks = document.querySelectorAll(".nav__links a");
+  const sections = document.querySelectorAll("section[id]");
+
+  // Temporarily pauses scroll spy during click-triggered smooth scrolling
+  let isAutoScrolling = false;
+  let scrollEndTimer = null;
+
+  function resumeScrollSpyWhenIdle() {
+    clearTimeout(scrollEndTimer);
+    scrollEndTimer = setTimeout(() => {
+      isAutoScrolling = false;
+    }, 150);
+  }
 
   // Smooth scroll click handler
   scrollAnchors.forEach((anchor) => {
@@ -273,38 +298,41 @@ function setupAutoScroll() {
       const targetSection = document.querySelector(targetId);
       if (targetSection) {
         e.preventDefault();
-        targetSection.scrollIntoView({ behavior: "smooth" });
 
-        // Highlight clicked link
-        navLinks.forEach((link) => link.classList.remove("is-active"));
-        if (this.classList.contains("nav-link")) {
-          this.classList.add("is-active");
-        }
+        // Keep the clicked link active without flickering over intermediate sections
+        isAutoScrolling = true;
+        setActiveNavLink(targetSection.getAttribute("id"));
+        resumeScrollSpyWhenIdle();
+
+        targetSection.scrollIntoView({ behavior: "smooth" });
       }
     });
   });
 
-  // Scroll spy: highlights the active section link as the user scrolls
-  const sections = document.querySelectorAll("section[id]");
+  // Scroll spy: highlights the active section link as the user scrolls manually
   window.addEventListener("scroll", () => {
-    let currentId = "";
-    const scrollPosition = window.scrollY + 160;
+    if (isAutoScrolling) {
+      resumeScrollSpyWhenIdle();
+      return;
+    }
 
-    sections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      if (scrollPosition >= top && scrollPosition < top + height) {
-        currentId = section.getAttribute("id");
-      }
-    });
+    let currentId = sections[0] ? sections[0].getAttribute("id") : "";
+    const scrollPosition = window.scrollY + 180;
 
-    if (currentId) {
-      navLinks.forEach((link) => {
-        link.classList.remove("is-active");
-        if (link.getAttribute("href") === `#${currentId}`) {
-          link.classList.add("is-active");
+    // Activate the last section when reaching the bottom of the page
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
+    if (atBottom && sections.length > 0) {
+      currentId = sections[sections.length - 1].getAttribute("id");
+    } else {
+      sections.forEach((section) => {
+        if (scrollPosition >= section.offsetTop) {
+          currentId = section.getAttribute("id");
         }
       });
+    }
+
+    if (currentId) {
+      setActiveNavLink(currentId);
     }
   });
 }
