@@ -1,6 +1,6 @@
-# DZ Talent Bridge (FinDZ) — Public Pages & Lab 6 (Week 7)
+# DZ Talent Bridge (FinDZ) — Public Pages & Lab 6
 
-This directory contains the public-facing pages for FinDZ (Home, Sign-In, Sign-Up) and the JavaScript files implemented for Lab 6 (Week 7).
+This directory contains the public-facing pages for FinDZ (Home, Sign-In, Sign-Up) and the JavaScript files implemented for Lab 6.
 
 ---
 
@@ -15,9 +15,9 @@ Contains registered user accounts for login simulation (minimum 3 accounts requi
 | Key | Type | Meaning / Purpose |
 |---|---|---|
 | `id` | `number` | Unique numeric identifier for the account (e.g. `1`, `2`, `3`). |
-| `name` | `string` | Full name of the user (e.g. `"Ahmed Benali"`). |
+| `name` | `string` | Full name of the user (e.g. `"Yacine Djadoune"`). |
 | `address` | `string` | Physical address / city of the user. |
-| `email` | `string` | User email address (e.g. `"ahmed.benali@ensia.edu.dz"`). |
+| `email` | `string` | User email address (e.g. `"yacine.djadoune@ensia.edu.dz"`). |
 | `username` | `string` | Login username. |
 | `password` | `string` | Account password. |
 | `role` | `string` | Role / profile category (`"student"`, `"company"`, `"admin"`). |
@@ -59,37 +59,37 @@ Contains active verified PFE and internship listings.
 
 ## 2. Dynamic List Generation & Events (Task 4 — `js/home.js`)
 Demonstrates Task 4 requirements:
-- Hand-written cards removed from HTML; replaced with empty container `<ul id="wilaya-list" class="wilaya"></ul>`.
-- Function `createWilayaElement(wilaya)` creates elements with `createElement`, `textContent`, `classList`, and `append()`.
-- Function `render()` clears the container and dynamically rebuilds the list from data.
+- Hand-written cards removed from HTML; replaced with empty containers `#wilaya-list`, `#internships-list`, and `#universities-list`.
+- Builder functions (`createWilayaElement`, `createInternshipCard`, `createUniversityCard`) create elements with `createElement`, `textContent`, `classList`, and `append()`.
+- `render()` clears each container and dynamically rebuilds all lists from `siteData`.
 - **Interactive Event & Rule for Testing**:
-  - *Wilaya Chip Selection (`click` event)*: Clicking any wilaya chip (such as Oran, Constantine, Setif) triggers an event listener that updates `item.active` in `siteData.wilayas` and calls `render()`. This dynamically updates the active `.is-active` class, the peach indicator dot, and the active wilaya details in the bar.
+  - *Wilaya Chip Selection (`click` event)*: Clicking any wilaya chip triggers an event listener that updates `item.active` in `siteData.wilayas` and calls `renderWilayas()`. This dynamically updates the `.is-active` class, the peach indicator dot, and the active wilaya stats in the bar.
 
 ---
 
 ## 3. Authentication Function (`js/auth.js`)
-- Function `findAccount(username, password)` returns the account object if both username and password match an entry in `siteData.accounts`, or `undefined` otherwise.
+- Function `findAccount(username, password)` returns the account object if both username/email and password match an entry in `siteData.accounts`, or `undefined` otherwise.
 - Tested and verified in console output.
 
 ---
 
-## 4. Login Simulation (Task 5 � js/login.js)
-- Form submission intercepts the submit event with preventDefault().
-- Validates credentials using indAccount(username, password).
-- If credentials are invalid, an inline error message is displayed inside <p id="login-error" role="alert"> without using lert().
-- Verifies profile role against active tab (Student vs Enterprise) and redirects to:
-  - ../student/dashboard.html for Student accounts.
-  - ../company/dashboard.html for Enterprise accounts.
+## 4. Login Simulation (Task 5 — `js/login.js`)
+- Form submission intercepts the submit event with `preventDefault()`.
+- Validates credentials using `findAccount(username, password)`.
+- If credentials are invalid, an inline error message is displayed inside `<p id="login-error" role="alert">` without using `alert()`.
+- Verifies profile role against the active tab (Student vs Company) and redirects to:
+  - `../student/dashboard.html` for Student accounts.
+  - `../company/dashboard.html` for Company accounts.
 
 ---
 
-## 5. Registration Simulation (Task 6 � js/signup.js)
+## 5. Registration Simulation (Task 6 — `js/signup.js`)
 - **Validation Rules**:
   1. **Password Length**: Passwords must be at least 6 characters long.
   2. **Password Confirmation**: Password and Confirm Password fields must match.
-  3. **Unique Email**: The email must not already exist in siteData.accounts.
+  3. **Unique Email & Username**: The email and generated username must not already exist in `siteData.accounts`.
 - **Submission Action**:
-  - Valid registration pushes a new account object to siteData.accounts.
+  - Valid registration pushes a new account object to `siteData.accounts`.
   - Automatically redirects to the corresponding portal:
-    - ../student/dashboard.html for new students.
-    - ../company/dashboard.html for new enterprises.
+    - `../student/dashboard.html` for new students.
+    - `../company/dashboard.html` for new companies.

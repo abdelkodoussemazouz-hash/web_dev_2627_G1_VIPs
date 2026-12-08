@@ -42,13 +42,15 @@ function populateWilayaSelects() {
   });
 }
 
-// Checks if an email is already registered in siteData.accounts
-function isEmailAlreadyRegistered(email) {
+// Checks if an email or generated username is already registered in siteData.accounts
+function isAccountAlreadyRegistered(email) {
   if (typeof siteData === "undefined" || !Array.isArray(siteData.accounts)) {
     return false;
   }
+  const username = email.split("@")[0].toLowerCase();
   return siteData.accounts.some(function (account) {
-    return account.email.toLowerCase() === email.toLowerCase();
+    return account.email.toLowerCase() === email.toLowerCase() ||
+      account.username.toLowerCase() === username;
   });
 }
 
@@ -93,9 +95,9 @@ function setupStudentSignup() {
       return;
     }
 
-    // Rule 3: Email must not already exist in siteData.accounts
-    if (isEmailAlreadyRegistered(email)) {
-      showError(errorElement, "An account with this email already exists.");
+    // Rule 3: Email and username must not already exist in siteData.accounts
+    if (isAccountAlreadyRegistered(email)) {
+      showError(errorElement, "An account with this email or username already exists.");
       emailInput.focus();
       return;
     }
@@ -150,9 +152,9 @@ function setupEnterpriseSignup() {
       return;
     }
 
-    // Rule 3: Email must not already exist in siteData.accounts
-    if (isEmailAlreadyRegistered(email)) {
-      showError(errorElement, "A company account with this email already exists.");
+    // Rule 3: Email and username must not already exist in siteData.accounts
+    if (isAccountAlreadyRegistered(email)) {
+      showError(errorElement, "A company account with this email or username already exists.");
       emailInput.focus();
       return;
     }

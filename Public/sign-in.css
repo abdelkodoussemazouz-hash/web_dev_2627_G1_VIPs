@@ -385,48 +385,6 @@ h1, h2, p { margin: 0; }
   text-align: center;
 }
 
-/* "OR WITH" divider */
-.or { position: relative; display: flex; justify-content: center; margin: 18px 0; }
-.or::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: var(--stroke-soft);
-}
-.or span {
-  position: relative;
-  padding: 3px 16px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  background: var(--navy-900);
-  border: 1px solid var(--stroke-soft);
-  border-radius: var(--r-pill);
-}
-
-/* PROGRES button */
-.btn--progres { position: relative; background: rgba(255, 255, 255, .06); }
-.pdot {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 800;
-  color: var(--white);
-  background: #3b3f9c;
-  border-radius: 50%;
-  transform: translateY(-50%);
-}
-
 /* create-account box */
 .note {
   margin-top: 12px;

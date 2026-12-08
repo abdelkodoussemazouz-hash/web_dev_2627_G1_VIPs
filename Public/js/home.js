@@ -76,13 +76,6 @@ function renderWilayas() {
   const moreLink = document.createElement("a");
   moreLink.href = "#internships";
   moreLink.textContent = "Explore Some Internships";
-  moreLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    const target = document.querySelector("#internships");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  });
 
   moreLi.append(moreLink);
   container.append(moreLi);
@@ -276,7 +269,6 @@ function setActiveNavLink(sectionId) {
  * Enables smooth auto-scrolling when clicking navigation bar links.
  */
 function setupAutoScroll() {
-  const scrollAnchors = document.querySelectorAll('a[href^="#"]');
   const sections = document.querySelectorAll("section[id]");
 
   // Temporarily pauses scroll spy during click-triggered smooth scrolling
@@ -290,24 +282,25 @@ function setupAutoScroll() {
     }, 150);
   }
 
-  // Smooth scroll click handler
-  scrollAnchors.forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      const targetId = this.getAttribute("href");
-      if (targetId === "#") return;
+  // Smooth scroll click handler for all section links (including dynamically rendered ones)
+  document.addEventListener("click", function (e) {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
 
-      const targetSection = document.querySelector(targetId);
-      if (targetSection) {
-        e.preventDefault();
+    const targetId = anchor.getAttribute("href");
+    if (targetId === "#") return;
 
-        // Keep the clicked link active without flickering over intermediate sections
-        isAutoScrolling = true;
-        setActiveNavLink(targetSection.getAttribute("id"));
-        resumeScrollSpyWhenIdle();
+    const targetSection = document.querySelector(targetId);
+    if (targetSection) {
+      e.preventDefault();
 
-        targetSection.scrollIntoView({ behavior: "smooth" });
-      }
-    });
+      // Keep the clicked link active without flickering over intermediate sections
+      isAutoScrolling = true;
+      setActiveNavLink(targetSection.getAttribute("id"));
+      resumeScrollSpyWhenIdle();
+
+      targetSection.scrollIntoView({ behavior: "smooth" });
+    }
   });
 
   // Scroll spy: highlights the active section link as the user scrolls manually
