@@ -4,11 +4,11 @@ const siteData = {
   accounts: [
     {
       id: 1,
-      name: "Yacine Djadoune",
-      address: "Algiers",
-      email: "yacine.djadoune@ensia.edu.dz",
-      username: "yacine",
-      password: "passwordyacine123",
+      name: "Abdelkodouss Mazouz",
+      address: "Oum El Bouaghi",
+      email: "abdelkodouss@ensia.edu.dz",
+      username: "abdelkodouss",
+      password: "abdelkodouss123",
       role: "student"
     },
     {
@@ -16,17 +16,17 @@ const siteData = {
       name: "Ziad Harbache",
       address: "Tizi ouzou",
       email: "zizou@techdz.com",
-      username: "zizou123",
+      username: "zizou",
       password: "zizou123",
       role: "company"
     },
     {
       id: 3,
-      name: "Aboud Mazouz",
-      address: "Oum el Baouaki",
-      email: "abdou.mazouz@dzbridge.gov.dz",
-      username: "abdou123",
-      password: "abdou123",
+      name: "Imad",
+      address: "Algiers",
+      email: "imad@dzbridge.gov.dz",
+      username: "imad",
+      password: "imad123",
       role: "admin"
     }
   ],
