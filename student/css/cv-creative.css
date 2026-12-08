@@ -1,0 +1,96 @@
+/* ===== Creative CV template (preview + PDF export) ===== */
+.cv-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.cv-toolbar-label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#94A3B8}
+
+.cv-preview.cv-creative{
+  --ink:#0B1530; --navy:#13224A; --peach:#F5B69E; --coral:#F07B52; --paper:#FFFFFF; --mute:#5B6478;
+  display:grid;grid-template-columns:34% 1fr;padding:0;overflow:hidden;
+  background:var(--paper);color:var(--ink);border-radius:14px;
+  font-family:"Inter",system-ui,sans-serif;
+  box-shadow:0 30px 60px -25px rgba(0,0,0,.55);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.cvc-side{
+  background:linear-gradient(165deg,var(--navy) 0%,var(--ink) 100%);color:#E6EAF5;
+  padding:34px 22px;display:flex;flex-direction:column;gap:22px;position:relative;
+}
+.cvc-side::after{content:"";position:absolute;top:0;right:0;width:4px;height:100%;
+  background:linear-gradient(var(--peach),var(--coral))}
+.cvc-monogram{
+  width:84px;height:84px;border-radius:50%;display:grid;place-items:center;align-self:center;
+  font-family:"Playfair Display",serif;font-size:32px;font-weight:900;color:var(--ink);
+  background:conic-gradient(from 210deg,var(--peach),var(--coral),var(--peach));
+  box-shadow:0 0 0 5px rgba(245,182,158,.18);
+}
+.cvc-side-title{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--peach);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}
+.cvc-contact{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cvc-contact li{display:flex;gap:8px;font-size:10.5px;line-height:1.4;word-break:break-all}
+.cvc-ico{color:var(--peach);flex-shrink:0;width:12px}
+.cvc-chips{display:flex;flex-wrap:wrap;gap:5px}
+.cvc-chip{font-size:10px;font-weight:500;padding:3px 9px;border-radius:999px;
+  background:rgba(245,182,158,.12);border:1px solid rgba(245,182,158,.35);color:#FBE3D9}
+.cvc-qr{margin-top:auto;text-align:center}
+.cvc-qr .cv-qr-box{width:56px;height:56px;margin:0 auto 8px;border-radius:6px;background:
+  repeating-conic-gradient(#E6EAF5 0 25%,transparent 0 50%) 0 0/14px 14px;border:3px solid #E6EAF5}
+.cvc-qr .cv-qr-title{font-size:9px;letter-spacing:1.5px;font-weight:700;color:var(--peach);margin:0}
+.cvc-qr .cv-qr-sub{font-size:8.5px;color:#A9B2C8;margin:3px 0 0}
+
+.cvc-main{padding:38px 32px 30px;display:flex;flex-direction:column;gap:20px}
+.cvc-name{font-family:"Playfair Display",serif;font-size:30px;line-height:1.05;font-weight:900;
+  letter-spacing:-.5px;margin:0;color:var(--ink)}
+.cvc-headline{margin:8px 0 0;font-size:12.5px;font-weight:600;color:var(--coral);letter-spacing:.3px}
+.cvc-accent-bar{display:block;width:56px;height:4px;border-radius:4px;margin-top:14px;
+  background:linear-gradient(90deg,var(--coral),var(--peach))}
+.cvc-title{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--ink);margin:0 0 12px}
+.cvc-title span{font-family:"Playfair Display",serif;font-size:18px;color:var(--coral);letter-spacing:0}
+.cvc-title::after{content:"";flex:1;height:1px;background:#E3E6EE}
+.cvc-summary{font-size:11.5px;line-height:1.65;color:var(--mute);margin:0;
+  padding-left:12px;border-left:3px solid var(--peach)}
+.cvc-timeline{position:relative;padding-left:18px;display:flex;flex-direction:column;gap:14px}
+.cvc-timeline::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:2px;background:#EEE1DA}
+.cvc-item{position:relative}
+.cvc-item::before{content:"";position:absolute;left:-18px;top:3px;width:10px;height:10px;border-radius:50%;
+  background:var(--paper);border:2.5px solid var(--coral)}
+.cvc-item-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cvc-item-title{font-size:12.5px;font-weight:700;margin:0;color:var(--ink)}
+.cvc-date{font-size:10px;font-weight:600;white-space:nowrap;color:var(--navy);background:#FDEEE7;
+  padding:2px 8px;border-radius:999px}
+.cvc-item-org{font-size:11px;color:var(--coral);font-weight:600;margin:3px 0 0}
+.cvc-item-detail{font-size:11px;color:var(--mute);margin:3px 0 0}
+.cvc-project{background:#F8F6F4;border-radius:10px;padding:14px 16px;border-top:3px solid var(--navy)}
+.cvc-bullets{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.cvc-bullets li{position:relative;padding-left:16px;font-size:11px;line-height:1.55;color:var(--mute)}
+.cvc-bullets li::before{content:"▸";position:absolute;left:0;color:var(--coral)}
+
+@media (max-width:640px){.cv-preview.cv-creative{grid-template-columns:1fr;aspect-ratio:auto}}
+
+/* ===== PDF export: only the CV, one A4 page, colours kept ===== */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  .cv-toolbar{display:none!important}
+  .page-wrapper,.main-wrapper,.content,.cv-layout,.cv-layout>div{display:block!important;margin:0!important;
+    padding:0!important;width:auto!important;max-width:none!important;background:none!important;box-shadow:none!important}
+  .cv-preview.cv-creative{display:grid!important;width:210mm!important;height:297mm!important;aspect-ratio:auto;
+    border-radius:0!important;box-shadow:none!important;margin:0!important;break-inside:avoid}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
+/* FINDZ watermark */
+.cvc-main{position:relative;overflow:hidden}
+.cvc-main > *:not(.cvc-watermark){position:relative;z-index:1}
+.cvc-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);
+  font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:120px;letter-spacing:12px;
+  color:#1B2440;opacity:.06;pointer-events:none;user-select:none;white-space:nowrap;z-index:0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* Fill the whole A4 page when exporting (no empty space at the bottom) */
+@media print{
+  .cv-preview.cv-creative{overflow:hidden!important}
+  .cvc-main{justify-content:space-evenly!important;gap:0!important;padding:30px 36px!important;height:297mm;box-sizing:border-box}
+  .cvc-main > *:not(.cvc-watermark){zoom:1.3}
+  .cvc-side{height:297mm;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:space-evenly!important;gap:0!important}
+  .cvc-side > *{zoom:1.2}
+}
