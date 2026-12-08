@@ -1,22 +1,44 @@
 "use strict";
 
-// Handles tab switching between Student and Enterprise profiles
-function setupProfileTabs() {
+// Selects a profile tab and updates its label and email placeholder
+function activateProfileTab(selectedTab) {
   const tabs = document.querySelectorAll(".tab");
   const emailLabel = document.getElementById("email-label");
+  const usernameInput = document.getElementById("login-username");
+
+  tabs.forEach(function (t) {
+    t.classList.remove("is-active");
+  });
+  selectedTab.classList.add("is-active");
+
+  if (emailLabel && selectedTab.dataset.label) {
+    emailLabel.textContent = selectedTab.dataset.label;
+  }
+  if (usernameInput && selectedTab.dataset.placeholder) {
+    usernameInput.placeholder = selectedTab.dataset.placeholder;
+  }
+}
+
+// Handles tab switching between Student and Company profiles
+function setupProfileTabs() {
+  const tabs = document.querySelectorAll(".tab");
 
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
-      tabs.forEach(function (t) {
-        t.classList.remove("is-active");
-      });
-      tab.classList.add("is-active");
-
-      if (emailLabel && tab.dataset.label) {
-        emailLabel.textContent = tab.dataset.label;
-      }
+      activateProfileTab(tab);
     });
   });
+
+  // Activate the matching tab when opening from a role link (e.g. ?role=company)
+  const params = new URLSearchParams(window.location.search);
+  const requestedRole = params.get("role");
+  if (requestedRole) {
+    tabs.forEach(function (tab) {
+      if (tab.dataset.role === requestedRole) {
+        activateProfileTab(tab);
+      }
+    });
+  }
 }
 
 // Toggles password visibility between dots and readable text
@@ -62,7 +84,7 @@ function setupLoginForm() {
       return;
     }
 
-    // Check which profile tab is active (Student or Enterprise)
+    // Check which profile tab is active (Student or Company)
     const activeTab = document.querySelector(".tab.is-active");
     const isStudentTab = activeTab ? activeTab.textContent.includes("Student") : true;
 
@@ -77,10 +99,10 @@ function setupLoginForm() {
       return;
     }
 
-    // Reject if trying to log in under Enterprise tab with a non-enterprise account
+    // Reject if trying to log in under Company tab with a non-company account
     if (!isStudentTab && matchedAccount.role !== "company") {
       if (errorElement) {
-        errorElement.textContent = "Access denied: This account is not an enterprise account.";
+        errorElement.textContent = "Access denied: This account is not a company account.";
         errorElement.style.display = "block";
       }
       passwordInput.value = "";
