@@ -1,9 +1,9 @@
 /* =========================================================
    FinDZ — sign-up.css
-   Page: sign-up.html  (role selection: Student / Enterprise)
+   Page: sign-up.html  (role selection: Student / Company)
    Load AFTER home.css (uses its tokens, .nav, .btn).
-   Also defines pieces shared with sign-up-student.html:
-   body.night background, .page wrapper, .peach, .btn--block.
+   Also defines pieces shared with sign-up-student.html and
+   sign-up-enterprise.html: body.night, .page, .peach, .btn--block.
    ========================================================= */
 
 /* ---------- 1. NIGHT BACKGROUND (shared by sign-up pages) ---------- */
@@ -17,12 +17,13 @@ body.night {
   background-attachment: fixed;
 }
 
-/* page wrapper replaces the hero padding used on the photo pages */
+/* page wrapper: matches navbar top offset (18px) and locks to 1 fixed screen */
 .page {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  padding: 22px var(--gutter) 40px;
+  height: 100vh;
+  overflow: hidden;
+  padding: 18px var(--gutter) 14px;
 }
 
 .peach { color: var(--peach); font-weight: 700; }
@@ -40,18 +41,19 @@ body.night {
 .btn--block {
   display: flex;
   width: 100%;
-  height: 54px;
+  height: 46px;
   font-size: 15px;
 }
 
 /* ---------- 2. JOIN SECTION ---------- */
 .join {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-top: clamp(40px, 7vh, 80px);
+  padding: clamp(16px, 3.2vh, 38px) 0 0;
 }
 
 .eyebrow {
@@ -63,8 +65,8 @@ body.night {
 }
 
 .join__title {
-  margin: 6px 0 0;
-  font-size: clamp(34px, 4.2vw, 52px);
+  margin: 4px 0 0;
+  font-size: clamp(28px, 3.6vw, 46px);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--white);
@@ -72,51 +74,52 @@ body.night {
 .join__title b { color: var(--peach); font-weight: 800; }
 
 .join__sub {
-  margin-top: 10px;
-  font-size: 16px;
+  margin-top: 6px;
+  font-size: clamp(14px, 1.1vw, 16px);
   color: var(--text-dim);
 }
 
 /* ---------- 3. ROLE CARDS ---------- */
 .roles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 470px));
+  grid-template-columns: repeat(2, minmax(0, 540px));
   justify-content: center;
-  gap: clamp(24px, 9vw, 176px);
+  gap: clamp(24px, 5vw, 96px);
   width: 100%;
-  margin-top: 28px;
+  margin: auto 0;
+  padding: clamp(14px, 2.2vh, 28px) 0;
 }
 
 .role {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 525px;
-  padding: 26px 26px 32px;
+  min-height: clamp(360px, 52vh, 465px);
+  padding: clamp(22px, 3vh, 34px) clamp(24px, 2.5vw, 36px);
   text-align: left;
   background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .04));
   border: 1.5px solid var(--stroke);
-  border-radius: 34px;
+  border-radius: 30px;
   box-shadow: var(--shadow);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .role:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: 0 22px 50px rgba(0, 0, 0, .45);
 }
 
-/* student = peach, enterprise = indigo */
+/* student = peach, company = indigo */
 .role--student { border-color: var(--peach); }
 .role--ent     { border-color: rgba(150, 156, 235, .75); }
 
 .avatar {
   display: grid;
   place-items: center;
-  width: 62px;
-  height: 62px;
-  font-size: 24px;
+  width: clamp(46px, 5.8vh, 62px);
+  height: clamp(46px, 5.8vh, 62px);
+  font-size: clamp(20px, 2.2vh, 25px);
   font-style: normal;
   font-weight: 800;
   border-radius: 50%;
@@ -133,15 +136,15 @@ body.night {
 }
 
 .role h2 {
-  margin: 22px 0 0;
-  font-size: 26px;
+  margin: clamp(12px, 1.8vh, 20px) 0 0;
+  font-size: clamp(22px, 1.9vw, 27px);
   font-weight: 800;
   color: var(--white);
 }
 
 .role__for {
-  margin-top: 8px;
-  font-size: 13px;
+  margin-top: 6px;
+  font-size: clamp(12.5px, 1vw, 14px);
   font-weight: 700;
 }
 .role--student .role__for { color: var(--peach); }
@@ -150,13 +153,14 @@ body.night {
 /* ---------- 4. TICK LIST ---------- */
 .ticks {
   display: grid;
-  gap: 14px;
-  margin: 24px 0 32px;
+  gap: clamp(9px, 1.5vh, 16px);
+  margin: auto 0;
+  padding: clamp(14px, 2vh, 24px) 0;
 }
 .ticks li {
   position: relative;
-  padding-left: 26px;
-  font-size: 13.5px;
+  padding-left: 25px;
+  font-size: clamp(13px, 1vw, 14.5px);
   font-weight: 600;
   line-height: 1.35;
   color: var(--text);
@@ -175,36 +179,49 @@ body.night {
 .role--ent .ticks li::before { border-color: #aab2ff; }
 
 /* push the button to the bottom of the card */
-.role .btn--block { margin-top: auto; }
+.role .btn--block {
+  margin-top: auto;
+  height: clamp(46px, 5.2vh, 52px);
+}
 
 /* ---------- 5. BOTTOM PILL ---------- */
 .pill {
-  margin-top: 56px;
-  padding: 14px 44px;
-  font-size: 14px;
+  width: fit-content;
+  margin-top: 0;
+  padding: 12px 38px;
+  font-size: 13.5px;
   font-weight: 700;
+  text-align: center;
   color: var(--white);
   background: var(--glass-strong);
   border: 1px solid var(--stroke-soft);
   border-radius: var(--r-pill);
 }
 
-/* ---------- 6. NAVBAR TWEAK (this page) ---------- */
-.page > .nav { background: rgba(19, 26, 51, .55); }
+/* ---------- 6. NAVBAR MATCH (same bar & logo size as landing/login) ---------- */
+.page > .nav { background: var(--glass); }
+.page > .nav .nav__logo img { height: 38px; width: auto; }
 
 /* ---------- 7. RESPONSIVE ---------- */
+@media (max-width: 1000px), (max-height: 630px) {
+  .page { height: auto; min-height: 100vh; overflow-y: auto; }
+}
+
 @media (max-width: 1000px) {
   .roles {
     grid-template-columns: minmax(0, 520px);
-    gap: 28px;
+    gap: 24px;
   }
-  .role { min-height: 0; }
+}
+
+@media (max-width: 860px) {
+  .page > .nav .nav__logo img { height: 32px; }
 }
 
 @media (max-width: 600px) {
   .page { padding: 14px 14px 30px; }
-  .join { padding-top: 34px; }
-  .role { padding: 22px 20px 26px; border-radius: 26px; }
+  .join { padding-top: 24px; }
+  .role { padding: 22px 20px 24px; border-radius: 26px; }
   .role h2 { font-size: 22px; }
-  .pill { margin-top: 36px; padding: 12px 22px; font-size: 13px; text-align: center; }
+  .pill { margin-top: 28px; padding: 12px 22px; font-size: 13px; text-align: center; }
 }
